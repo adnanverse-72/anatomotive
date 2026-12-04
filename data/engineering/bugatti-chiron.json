@@ -15,6 +15,12 @@
       "title": "Bugatti W16 engine: the last of its kind (2022)",
       "kind": "manufacturer",
       "accessed": "2026-12-04"
+    },
+    "bugatti-kit": {
+      "url": "https://www.bugatti.com/fileadmin/media/Media/MediaKit/180301_Bugatti_Chiron_en.pdf",
+      "title": "Bugatti Chiron press kit (2018)",
+      "kind": "manufacturer",
+      "accessed": "2026-12-04"
     }
   },
   "fields": {
@@ -208,6 +214,61 @@
       "source": "bugatti-2016",
       "confidence": "verified",
       "note": "Road-use limit."
+    },
+    "tyres": {
+      "value": "285/30 R20 front, 355/25 R21 rear",
+      "quote": "size 285 / 30 R20 at the front and 355 / 25 R21 at the rear",
+      "source": "bugatti-kit",
+      "confidence": "verified"
+    },
+    "dimensions.lengthMm": {
+      "value": 4544,
+      "quote": "4,544 mm",
+      "source": "bugatti-kit",
+      "confidence": "reported",
+      "note": "Read from the tail of the PDF via an extracted summary, not a verbatim passage; re-verify before quoting."
+    },
+    "dimensions.widthMm": {
+      "value": 2038,
+      "quote": "2,038 mm",
+      "source": "bugatti-kit",
+      "confidence": "reported",
+      "note": "Read from the tail of the PDF via an extracted summary, not a verbatim passage; re-verify before quoting."
+    },
+    "dimensions.heightMm": {
+      "value": 1212,
+      "quote": "1,212 mm",
+      "source": "bugatti-kit",
+      "confidence": "reported",
+      "note": "Read from the tail of the PDF via an extracted summary, not a verbatim passage; re-verify before quoting."
+    },
+    "dimensions.wheelbaseMm": {
+      "value": 2711,
+      "quote": "2,711 mm",
+      "source": "bugatti-kit",
+      "confidence": "reported",
+      "note": "Read from the tail of the PDF via an extracted summary, not a verbatim passage; re-verify before quoting."
+    },
+    "dimensions.trackMm": {
+      "value": "1,749 front / 1,661 rear",
+      "quote": "1,749 mm / 1,661 mm",
+      "source": "bugatti-kit",
+      "confidence": "reported",
+      "note": "Read from the tail of the PDF via an extracted summary, not a verbatim passage; re-verify before quoting."
+    },
+    "brakes.discMm": {
+      "value": "420 front / 400 rear",
+      "quote": "420 mm / 400 mm",
+      "source": "bugatti-kit",
+      "confidence": "reported",
+      "note": "Read from the tail of the PDF via an extracted summary, not a verbatim passage; re-verify before quoting."
+    },
+    "massKg": {
+      "value": 1995,
+      "quote": "1,995 kg",
+      "source": "bugatti-kit",
+      "confidence": "reported",
+      "note": "Read from the tail of the PDF via an extracted summary, not a verbatim passage; re-verify before quoting. DIN kerb."
     }
   },
   "notStated": [
@@ -215,9 +276,7 @@
     "stroke",
     "compression ratio",
     "suspension geometry",
-    "absolute brake disc sizes",
-    "dimensions",
-    "weight"
+    "positions of 7 of the 10 radiators"
   ],
   "conflicts": [
     "Cooling volumes differ: 2016 release 37 L HT / 12 L LT; 2022 W16 release 40 L / 15 L with three front coolers (general W16 text, not tied to Chiron). The 2016 Chiron figures are used."

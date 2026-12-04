@@ -1,0 +1,36 @@
+{
+  "slug": "ferrari-sf90-stradale", "name": "Ferrari SF90 Stradale", "style": "mid",
+  "paint": "#9e1016", "caliper": "#c9a227",
+  "dims": { "length": 4.710, "width": 1.972, "height": 1.186, "wheelbase": 2.650, "trackFront": 1.679, "trackRear": 1.652, "ride": 0.10 },
+  "bodyFacts": { "rear-deck": "chassis" },
+  "rearDeckLabel": "Engine cover",
+  "wheels": { "front": { "d": 0.687, "w": 0.255 }, "rear": { "d": 0.697, "w": 0.315 }, "spokes": 10, "tyreFact": "tyres" },
+  "brakes": { "front": { "d": 0.398, "t": 0.038, "fact": "brakes.discMm" }, "rear": { "d": 0.360, "t": 0.032, "fact": "brakes.discMm" } },
+  "suspension": { "front": { "type": "double-wishbone", "schematic": true }, "rear": { "type": "double-wishbone", "schematic": true } },
+  "chassis": { "type": "spaceframe", "label": "Multi-material chassis (aluminium alloys)", "fact": "chassis", "carbonBulkhead": true, "bulkheadFact": "chassis" },
+  "packaging": { "bulkheadX": -0.24, "engineFrontX": -0.28, "crankZ": 0.30, "gearboxX": -1.33, "tailpipes": [[0.16, 0.42], [-0.16, 0.42]] },
+  "engine": { "label": "3,990 cc 90° twin-turbo V8 (F154 family)", "fact": "engine.layout", "layout": "V", "cylinders": 8, "bankAngle": 90,
+    "bore": 0.088, "boreFact": "engine.boreMm", "induction": "turbo", "turbos": 2, "turboLabel": "Turbocharger", "turboFact": "engine.induction",
+    "turboPlacementSchematic": true, "wastegates": true, "wastegateFact": "engine.induction", "drySump": true, "sumpFact": "engine.lubrication", "camCover": "#8f1015" },
+  "gearbox": { "label": "8-speed oil-bath dual-clutch transmission (no reverse gear)", "type": "dct", "fact": "transmission.type", "length": 0.55, "clutchSide": 1 },
+  "drive": "awd-electric",
+  "electric": {
+    "motors": [
+      { "id": "front-motor-left", "label": "Front electric motor (left), one of two independent front motors", "pos": [1.325, 0.2, 0.34], "r": 0.11, "len": 0.22, "fact": "electric.motors" },
+      { "id": "front-motor-right", "label": "Front electric motor (right), one of two independent front motors", "pos": [1.325, -0.2, 0.34], "r": 0.11, "len": 0.22, "fact": "electric.motors" },
+      { "id": "mguk", "label": "MGUK: rear motor between engine and gearbox", "pos": [-0.95, 0, 0.30], "r": 0.16, "len": 0.1, "axis": "X", "fact": "electric.motors" }
+    ],
+    "inverters": [ { "id": "inverter-front", "label": "Inverters (position not published)", "pos": [1.0, 0, 0.42] } ],
+    "battery": { "label": "Li-ion battery, 7.9 kWh (position not published)", "fact": "battery.capacityKwh", "schematic": true,
+      "note": "Ferrari's sources consulted do not give the battery's location; it is drawn behind the cabin as a placeholder.",
+      "boxes": [ { "size": [0.28, 0.9, 0.16], "pos": [-0.08, 0, 0.2] } ] },
+    "hvCables": [ [[-0.08, 0.3, 0.22], [1.2, 0.3, 0.34]], [[-0.08, -0.3, 0.22], [-0.9, -0.2, 0.32]] ]
+  },
+  "cooling": [
+    { "id": "radiator-ice-left", "label": "Engine & gearbox radiator (left), ahead of front wheel", "pos": [1.9, 0.62, 0.36], "size": [0.05, 0.42, 0.32], "rot": [0, 0, -0.5], "fact": "cooling" },
+    { "id": "radiator-ice-right", "label": "Engine & gearbox radiator (right), ahead of front wheel", "pos": [1.9, -0.62, 0.36], "size": [0.05, 0.42, 0.32], "rot": [0, 0, 0.5], "fact": "cooling" },
+    { "id": "radiator-electric", "label": "E-motor & inverter radiator (separate front circuit)", "pos": [2.05, 0, 0.3], "size": [0.05, 0.5, 0.22], "fact": "cooling" }
+  ],
+  "fuelTank": { "label": "Fuel tank, 68 L (position not published)", "fact": "fuelTankL", "schematic": true, "size": [0.25, 1.0, 0.3], "pos": [-0.42, 0, 0.62] },
+  "aero": { "wing": "gurney", "wingLabel": "Shut-off Gurney: active rear flap (two electric actuators)", "wingFact": "aero.rearWing" }
+}

@@ -1,0 +1,42 @@
+{
+  "slug": "rimac-nevera", "name": "Rimac Nevera", "style": "gt", "beltline": 0.64,
+  "paint": "#2a3038", "caliper": "#2563eb",
+  "dims": { "length": 4.745, "width": 2.052, "height": 1.240, "wheelbase": 2.745, "ride": 0.11 },
+  "rearDeckLabel": "Rear deck",
+  "wheels": { "front": { "d": 0.69, "w": 0.275 }, "rear": { "d": 0.72, "w": 0.315 }, "spokes": 10, "rim": "#2a2c30" },
+  "brakes": { "front": { "d": 0.39, "t": 0.036, "pistons": 6, "ccb": true, "fact": "brakes" }, "rear": { "d": 0.39, "t": 0.036, "pistons": 6, "ccb": true, "fact": "brakes" } },
+  "suspension": { "front": { "type": "double-wishbone", "fact": "suspension.front", "damperLabel": "Electronically adjusted damper", "damperFact": "suspension.front" },
+                  "rear": { "type": "double-wishbone", "fact": "suspension.rear", "damperLabel": "Electronically adjusted damper", "damperFact": "suspension.rear" } },
+  "chassis": { "type": "carbon-tub", "label": "Carbon-fibre monocoque with structural battery", "fact": "chassis" },
+  "packaging": { "bulkheadX": -0.55, "crankZ": 0.3 },
+  "drive": "awd-electric", "frontShaftInner": 0.5,
+  "electric": {
+    "motors": [
+      { "id": "motor-fl", "label": "Front-left motor, 226 kW", "pos": [1.372, 0.36, 0.34], "r": 0.1, "len": 0.2, "fact": "electric.frontMotor" },
+      { "id": "motor-fr", "label": "Front-right motor, 226 kW", "pos": [1.372, -0.36, 0.34], "r": 0.1, "len": 0.2, "fact": "electric.frontMotor" },
+      { "id": "motor-rl", "label": "Rear-left motor, 450 kW", "pos": [-1.372, 0.34, 0.36], "r": 0.13, "len": 0.26, "fact": "electric.rearMotor" },
+      { "id": "motor-rr", "label": "Rear-right motor, 450 kW", "pos": [-1.372, -0.34, 0.36], "r": 0.13, "len": 0.26, "fact": "electric.rearMotor" }
+    ],
+    "gearboxes": [
+      { "id": "gearbox-fl", "label": "Front single-speed gearbox (left)", "size": [0.2, 0.14, 0.22], "pos": [1.372, 0.2, 0.34], "fact": "transmission.front" },
+      { "id": "gearbox-fr", "label": "Front single-speed gearbox (right)", "size": [0.2, 0.14, 0.22], "pos": [1.372, -0.2, 0.34], "fact": "transmission.front" },
+      { "id": "gearbox-rear", "label": "Rear double single-speed gearbox (one housing, between the motors)", "size": [0.3, 0.38, 0.3], "pos": [-1.372, 0, 0.36], "fact": "transmission.rear" }
+    ],
+    "inverters": [
+      { "id": "inverter-front-l", "label": "Inverter, 800 V (1 of 4)", "pos": [1.05, 0.22, 0.45], "fact": "electric.inverters" },
+      { "id": "inverter-front-r", "label": "Inverter, 800 V (2 of 4)", "pos": [1.05, -0.22, 0.45], "fact": "electric.inverters" },
+      { "id": "inverter-rear-l", "label": "Inverter, 800 V (3 of 4)", "pos": [-1.0, 0.25, 0.55], "fact": "electric.inverters" },
+      { "id": "inverter-rear-r", "label": "Inverter, 800 V (4 of 4)", "pos": [-1.0, -0.25, 0.55], "fact": "electric.inverters" }
+    ],
+    "battery": { "label": "120 kWh structural battery pack (6,960 cells) in the monocoque", "fact": "battery.capacityKwh",
+      "note": "Rimac describes the pack as integrated into the carbon monocoque; its exact outline is not published, so it is drawn as floor and tunnel blocks.",
+      "boxes": [ { "size": [1.7, 1.1, 0.12], "pos": [0.1, 0, 0.2] }, { "size": [1.5, 0.3, 0.2], "pos": [0.15, 0, 0.36] }, { "size": [0.3, 1.2, 0.36], "pos": [-0.72, 0, 0.36] } ] },
+    "hvCables": [ [[0.9, 0.1, 0.3], [1.05, 0.2, 0.42]], [[-0.6, 0.1, 0.4], [-1.0, 0.2, 0.52]] ]
+  },
+  "cooling": [
+    { "id": "radiator-front-left", "label": "Front heat exchanger (left), one of 5 cooling systems", "pos": [1.95, 0.55, 0.36], "size": [0.05, 0.42, 0.3], "rot": [0, 0, -0.4], "fact": "cooling", "schematic": true },
+    { "id": "radiator-front-centre", "label": "Front heat exchanger (centre)", "pos": [2.05, 0, 0.32], "size": [0.05, 0.6, 0.26], "fact": "cooling", "schematic": true },
+    { "id": "radiator-front-right", "label": "Front heat exchanger (right)", "pos": [1.95, -0.55, 0.36], "size": [0.05, 0.42, 0.3], "rot": [0, 0, 0.4], "fact": "cooling", "schematic": true }
+  ],
+  "aero": { "wing": "deck-active", "wingLabel": "Active rear wing", "wingFact": "aero.active", "diffuserLabel": "Active rear diffuser", "diffuserFact": "aero.active" }
+}

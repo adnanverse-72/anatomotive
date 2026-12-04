@@ -1,0 +1,31 @@
+{
+  "slug": "lamborghini-revuelto", "name": "Lamborghini Revuelto", "style": "mid", "beltline": 0.64,
+  "paint": "#c8560f", "caliper": "#1a1c20",
+  "dims": { "length": 4.947, "width": 2.033, "height": 1.160, "wheelbase": 2.779, "trackFront": 1.720, "trackRear": 1.701, "ride": 0.10 },
+  "wheels": { "front": { "d": 0.69, "w": 0.265 }, "rear": { "d": 0.72, "w": 0.345 }, "spokes": 10, "rim": "#2a2c30" },
+  "brakes": { "front": { "d": 0.41, "t": 0.038, "pistons": 10, "ccb": true, "fact": "brakes.front" }, "rear": { "d": 0.39, "t": 0.032, "pistons": 4, "ccb": true, "fact": "brakes.rear" } },
+  "suspension": { "front": { "type": "double-wishbone", "fact": "suspension", "damperLabel": "Magnetorheological damper", "damperFact": "suspension" },
+                  "rear": { "type": "double-wishbone", "fact": "suspension", "damperLabel": "Magnetorheological damper", "damperFact": "suspension" } },
+  "chassis": { "type": "carbon-tub", "label": "Carbon-fibre monofuselage", "fact": "chassis" },
+  "packaging": { "bulkheadX": -0.15, "engineFrontX": -0.18, "crankZ": 0.30, "gearboxX": -1.22, "tailpipes": [[0.0, 0.55]], "tailpipeR": 0.06 },
+  "engine": { "label": "6.5-litre naturally aspirated V12", "fact": "engine.layout", "layout": "V", "cylinders": 12, "bankAngle": 60,
+    "bankSchematic": true, "bankNote": "Lamborghini's pages do not state the V angle; 60° is drawn as a placeholder.",
+    "bore": 0.095, "stroke": 0.0764, "boreFact": "engine.boreMm", "induction": "na", "intakeLabel": "Intake plenum", "camCover": "#1e1f23" },
+  "gearbox": { "label": "8-speed dual-clutch, mounted transversely behind the engine", "type": "dct", "fact": "transmission.type", "orientation": "transverse", "clutchSide": 1 },
+  "drive": "awd-electric", "frontShaftInner": 0.3,
+  "electric": {
+    "motors": [
+      { "id": "front-motor-left", "label": "Front axial-flux motor (left), front e-axle", "pos": [1.39, 0.17, 0.35], "r": 0.14, "len": 0.08, "axial": true, "fact": "electric.front" },
+      { "id": "front-motor-right", "label": "Front axial-flux motor (right), front e-axle", "pos": [1.39, -0.17, 0.35], "r": 0.14, "len": 0.08, "axial": true, "fact": "electric.front" },
+      { "id": "rear-motor", "label": "Rear P2-P3 motor/generator, above the gearbox", "pos": [-1.22, 0, 0.66], "r": 0.12, "len": 0.3, "fact": "electric.rear" }
+    ],
+    "inverters": [ { "id": "inverter-front", "label": "Inverter (position not published)", "pos": [1.05, 0, 0.45] } ],
+    "battery": { "label": "Li-ion battery, 3.8 kWh, in the central tunnel", "fact": "battery.location", "boxes": [ { "size": [1.15, 0.26, 0.22], "pos": [0.5, 0, 0.26] } ] },
+    "hvCables": [ [[1.05, 0.12, 0.3], [1.3, 0.12, 0.35]], [[-0.08, -0.1, 0.26], [-1.1, -0.1, 0.6]] ]
+  },
+  "cooling": [
+    { "id": "radiator-left", "label": "Radiator (left), position not published", "pos": [-0.5, 0.86, 0.48], "size": [0.45, 0.05, 0.3], "schematic": true },
+    { "id": "radiator-right", "label": "Radiator (right), position not published", "pos": [-0.5, -0.86, 0.48], "size": [0.45, 0.05, 0.3], "schematic": true }
+  ],
+  "aero": { "wing": "deck-active", "wingLabel": "Active rear wing (three positions)", "wingFact": "aero.rearWing" }
+}

@@ -9,6 +9,12 @@
       "title": "Porsche presents the new 911 GT3 RS (17 Aug 2022)",
       "kind": "manufacturer",
       "accessed": "2026-12-04"
+    },
+    "porsche-config": {
+      "url": "https://configurator.porsche.com/en-WW/model/992850/technical-data",
+      "title": "Porsche configurator: 911 GT3 RS technical data",
+      "kind": "manufacturer",
+      "accessed": "2026-12-04"
     }
   },
   "fields": {
@@ -157,6 +163,30 @@
       "quote": "top speed of 296 km/h in seventh gear",
       "source": "porsche-2022",
       "confidence": "verified"
+    },
+    "dimensions.lengthMm": {
+      "value": 4572,
+      "quote": "Length 4,572 mm",
+      "source": "porsche-config",
+      "confidence": "verified"
+    },
+    "dimensions.widthMm": {
+      "value": 1900,
+      "quote": "Width 1,900 mm",
+      "source": "porsche-config",
+      "confidence": "verified"
+    },
+    "dimensions.heightMm": {
+      "value": 1322,
+      "quote": "Height 1,322 mm",
+      "source": "porsche-config",
+      "confidence": "verified"
+    },
+    "dimensions.wheelbaseMm": {
+      "value": 2457,
+      "quote": "Wheelbase 2,457 mm",
+      "source": "porsche-config",
+      "confidence": "verified"
     }
   },
   "notStated": [
@@ -165,6 +195,6 @@
     "compression ratio",
     "torque",
     "redline",
-    "dimensions"
+    "track widths"
   ]
 }

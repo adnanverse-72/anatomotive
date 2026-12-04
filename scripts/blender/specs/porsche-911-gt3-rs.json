@@ -1,0 +1,22 @@
+{
+  "slug": "porsche-911-gt3-rs", "name": "Porsche 911 GT3 RS (992)", "style": "rear", "beltline": 0.62,
+  "paint": "#c5c8cd", "caliper": "#9a1a1a",
+  "dims": { "length": 4.572, "width": 1.900, "height": 1.322, "wheelbase": 2.457, "ride": 0.11, "frontOverhang": 0.98 },
+  "bodyFacts": { "bonnet": "body.cfrp", "front-wing": "body.cfrp", "roof": "body.cfrp", "door-left": "body.cfrp", "door-right": "body.cfrp" },
+  "rearDeckLabel": "Engine lid",
+  "wheels": { "front": { "d": 0.691, "w": 0.275 }, "rear": { "d": 0.734, "w": 0.335 }, "spokes": 10, "tyreFact": "tyres", "rim": "#2b2d31" },
+  "brakes": { "front": { "d": 0.408, "t": 0.036, "pistons": 6, "fact": "brakes.front" }, "rear": { "d": 0.380, "t": 0.032, "pistons": 4, "fact": "brakes.rear" } },
+  "suspension": { "front": { "type": "double-wishbone", "fact": "suspension.front" }, "rear": { "type": "multi-link", "fact": "suspension.rear" } },
+  "chassis": { "type": "unibody", "label": "Aluminium and steel body-in-white", "fact": "body.cfrp" },
+  "packaging": { "bulkheadX": -0.42, "engineFrontX": -1.18, "crankZ": 0.40, "gearboxX": -0.82, "tailpipes": [[0.07, 0.34], [-0.07, 0.34]] },
+  "engine": { "label": "4.0-litre naturally aspirated flat-six (boxer), rear-mounted", "fact": "engine.layout", "layout": "flat", "cylinders": 6,
+    "induction": "na", "itb": true, "intakeLabel": "Single-throttle intake (one throttle per cylinder)", "intakeFact": "engine.induction", "camCover": "#1d1e22" },
+  "gearbox": { "label": "7-speed PDK dual-clutch", "type": "dct", "fact": "transmission.type", "length": 0.5, "clutchSide": -1,
+    "schematic": true, "note": "911 layout places the gearbox ahead of the rear-mounted engine; Porsche's release does not describe its position." },
+  "drive": "rwd",
+  "cooling": [
+    { "id": "radiator-centre", "label": "Large angled centre radiator in the nose", "pos": [1.75, 0, 0.42], "size": [0.05, 0.78, 0.42], "rot": [0, -0.85, 0], "fact": "cooling" }
+  ],
+  "fuelTank": { "label": "Fuel tank (position not in the sources consulted)", "schematic": true, "size": [0.35, 0.9, 0.22], "pos": [1.45, 0, 0.36] },
+  "aero": { "wing": "swan-neck", "wingFact": "aero.rearWing", "drsFact": "aero.drs", "splitter": true, "splitterFact": "aero.downforce", "diffuserFact": "aero.downforce" }
+}

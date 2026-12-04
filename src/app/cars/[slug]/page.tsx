@@ -9,6 +9,9 @@ import { Gallery, Credit } from "@/components/cars/gallery";
 import { Reveal } from "@/components/reveal";
 import { CompareButton } from "@/components/cars/compare-tray";
 import { MiniCard } from "@/components/cars/card";
+import { engineeringOf } from "@/lib/engineering";
+import { ExplodedViewLazy } from "@/components/exploded/lazy";
+import { ResearchTable } from "@/components/exploded/research-table";
 
 // Static per car, but the page awaits params, so it is allowed to block on first render.
 export const instant = false;
@@ -33,7 +36,8 @@ export default async function CarPage({ params }: PageProps<"/cars/[slug]">) {
   const tested = (Object.entries(c.tested ?? {}) as [FigureKey, NonNullable<Car["figures"][FigureKey]>][]).filter(([, f]) => f);
   const allRefs = [...new Set([...Object.values(c.figures).flatMap((f) => f?.refs ?? []), ...tested.flatMap(([, f]) => f.refs), ...c.engine.refs, ...c.engineering.flatMap((q) => q.refs), ...c.history.flatMap((q) => q.refs)])];
   const interiorPhotos = c.photos.filter((p) => p.view === "Interior");
-  const sections = [["overview", "Overview"], ["performance", "Performance"], ["engineering", "Engineering"], ["interior", "Interior"], ...(c.photos.length ? [["gallery", "Gallery"]] : []), ["specifications", "Specifications"], ["sources", "Sources"]];
+  const eng = engineeringOf(c.slug);
+  const sections = [["overview", "Overview"], ["performance", "Performance"], ...(eng ? [["exploded", "Exploded view"]] : []), ["engineering", "Engineering"], ["interior", "Interior"], ...(c.photos.length ? [["gallery", "Gallery"]] : []), ["specifications", "Specifications"], ["sources", "Sources"]];
 
   return (
     <article>
@@ -133,8 +137,21 @@ export default async function CarPage({ params }: PageProps<"/cars/[slug]">) {
           </p>
         </Block>
 
+        {eng && (
+          <Block id="exploded" eyebrow="Exploded view" title="Take it apart">
+            <ExplodedViewLazy slug={c.slug} name={c.name} eng={eng} />
+            <p className="mt-3 max-w-3xl text-[12px] leading-relaxed text-steel">Built in Blender from this car&apos;s sourced engineering record: the cylinder layout, turbo and motor count, gearbox, radiator positions, brake sizes, wing type and dimensions follow the cited sources below. Body shapes are proportional massing rather than the production surfaces, and any part whose placement is not published is marked as a placeholder.</p>
+          </Block>
+        )}
+
         {/* ── Engineering ── */}
         <Block id="engineering" eyebrow="Engineering" title="How it works">
+          {eng && (
+            <div className="mb-12">
+              <p className="eyebrow mb-3">Engineering record · {Object.keys(eng.fields).length} sourced facts</p>
+              <ResearchTable eng={eng} />
+            </div>
+          )}
           <div className="grid gap-px overflow-hidden border border-platinum bg-platinum md:grid-cols-2 lg:grid-cols-3">
             {[["Engine", c.engine.text], ["Configuration", c.engine.config], ["Induction", c.engine.aspiration ?? (c.engine.electric ? "Not applicable (electric)" : undefined)], ["Fuel / energy", fuelOf(c)], ["Electric drive", c.engine.motorText], ["Battery", c.engine.batteryText], ["Transmission", c.transmission], ["Drivetrain", c.drivetrain], ["Layout", c.layout]].filter(([, v]) => v !== undefined || true).map(([k, v]) => (
               <div key={k} className="bg-white p-5">
