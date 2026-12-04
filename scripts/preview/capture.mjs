@@ -74,6 +74,11 @@ async function capture(key) {
   }
   const result = await page.evaluate(({ isAnatomy }) => {
     const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+    // Exploded view: replaced by a placeholder that the preview's index.html mounts the real viewer into.
+    for (const sec of $$("#exploded")) {
+      const viewer = sec.querySelector("canvas")?.closest("div.grid") ?? [...sec.querySelectorAll("div")].find((d) => /Loading the 3D model/.test(d.textContent) && !d.children.length);
+      if (viewer) { const ph = document.createElement("div"); ph.className = "grid h-[62svh] min-h-[420px] place-items-center border border-platinum bg-[#f4f2ee] text-[12px] text-steel lg:h-[680px]"; ph.textContent = "Loading the 3D model…"; viewer.replaceWith(ph); }
+    }
     $$("script, nextjs-portal, next-route-announcer, [data-nextjs-toast], template, link, style, noscript").forEach((e) => e.remove());
     // Content that only works with the app server: search, unit toggle, compare tray and filters.
     $$("header form, form[role=search], aside[aria-label=Filters], [aria-label='Unit system'], [aria-label='Compare tray']").forEach((e) => e.remove());
@@ -124,13 +129,15 @@ async function capture(key) {
   return [...found];
 }
 
-await teardownShot();
-const queue = ["home"], seen = new Set(queue);
+// ONLY=car-a,car-b recaptures just those pages into an existing capture directory.
+const ONLY = process.env.ONLY ? process.env.ONLY.split(",") : null;
+if (!ONLY) await teardownShot();
+const queue = ONLY ? [...ONLY] : ["home"], seen = new Set(queue);
 while (queue.length) {
   const k = queue.shift();
   const next = await capture(k);
   process.stdout.write(`${k} `);
-  for (const n of next) if (!seen.has(n)) { seen.add(n); queue.push(n); }
+  if (!ONLY) for (const n of next) if (!seen.has(n)) { seen.add(n); queue.push(n); }
 }
 writeFileSync(join(OUT, "site.css"), css);
 
@@ -146,4 +153,4 @@ for (const p of photos) {
 }
 await browser.close();
 console.log(`\n${seen.size} pages, ${photos.size} photos referenced (${n} new)`);
-writeFileSync(join(OUT, "pages.json"), JSON.stringify([...seen]));
+if (!ONLY) writeFileSync(join(OUT, "pages.json"), JSON.stringify([...seen]));

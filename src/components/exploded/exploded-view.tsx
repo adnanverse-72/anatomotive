@@ -137,7 +137,7 @@ function Rig({ resetKey }: { resetKey: number }) {
   return null;
 }
 
-export default function ExplodedView({ slug, name, eng }: { slug: string; name: string; eng: Engineering }) {
+export default function ExplodedView({ slug, name, eng, url: urlProp }: { slug: string; name: string; eng: Engineering; url?: string }) {
   const prog = useRef(0);
   const [shown, setShown] = useState(0);
   const [playing, setPlaying] = useState(false);
@@ -148,7 +148,7 @@ export default function ExplodedView({ slug, name, eng }: { slug: string; name: 
   const [resetKey, setResetKey] = useState(0);
   const [present, setPresent] = useState<Set<string> | null>(null);
   const ev = eng.powertrain === "bev";
-  const url = `/models/${slug}.glb`;
+  const url = urlProp ?? `/models/${slug}.glb`;
 
   useEffect(() => {
     // Which systems this model actually contains (for the toggles).
