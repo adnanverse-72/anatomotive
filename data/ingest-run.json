@@ -1,0 +1,21 @@
+{
+  "startedAt": "2026-12-04T11:29:42.882Z",
+  "finishedAt": "2026-12-04T11:38:28.470Z",
+  "sources": [
+    "Wikidata SPARQL (CC0)",
+    "English Wikipedia sitelinks",
+    "US EPA fueleconomy.gov (model years 1990, 2000, 2010, 2015, 2020, 2025)"
+  ],
+  "counts": {
+    "modelItemsDiscovered": 13554,
+    "vehicles": 12369,
+    "manufacturers": 1089,
+    "engines": 306,
+    "issues": 227,
+    "epaModelsSeen": 4161,
+    "epaModelsMatched": 2430,
+    "epaModelsUnmatched": 1731,
+    "variants": 4012
+  },
+  "epaFinishedAt": "2026-12-04T12:15:33.417Z"
+}
