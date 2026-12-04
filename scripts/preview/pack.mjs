@@ -2,7 +2,7 @@
 //   index.html · site.css · anatomy.js · teardown.jpg · fonts/<latin woff2> · pages.json
 //   a/<marque>.json (anatomy models)   · m/<marque>.json (photos as base64, turned into blob URLs)
 // Usage: node scripts/preview/pack.mjs <captureDir> <publishDir>
-import { readFileSync, writeFileSync, readdirSync, mkdirSync, existsSync, copyFileSync, rmSync } from "node:fs";
+import { readFileSync, writeFileSync, readdirSync, mkdirSync, existsSync, copyFileSync, rmSync, cpSync } from "node:fs";
 import { join } from "node:path";
 
 const IN = process.argv[2] ?? "/tmp/claude-0/preview-out", OUT = process.argv[3] ?? "/tmp/claude-0/preview-pub";
@@ -31,5 +31,13 @@ const nm = group("m", (s) => {
   return Object.fromEntries(readdirSync(d).map((f) => [f.replace(/\.webp$/, ""), readFileSync(join(d, f)).toString("base64")]));
 });
 for (const f of readdirSync("/home/user/anatomotive/public/models")) writeFileSync(join(OUT, "g", f.replace(/\.glb$/, ".json")), JSON.stringify({ glb: readFileSync(join("/home/user/anatomotive/public/models", f)).toString("base64") }));
+// Original Blender renders (Anatomotive assets) are served as plain image files.
+const sharp = (await import("sharp")).default;
+const walk = (d) => readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(join(d, e.name)) : [join(d, e.name)]));
+if (existsSync("/home/user/anatomotive/public/assets")) for (const f of walk("/home/user/anatomotive/public/assets")) {
+  const dst = join(OUT, f.slice("/home/user/anatomotive/public/".length));
+  mkdirSync(join(dst, ".."), { recursive: true });
+  if (f.endsWith(".jpg")) await sharp(f).resize({ width: 1100 }).jpeg({ quality: 74 }).toFile(dst); else cpSync(f, dst);
+}
 writeFileSync(join(OUT, "marques.json"), JSON.stringify(marqueOf));
 console.log(`${Object.keys(pages).length} pages, ${na} anatomy bundles, ${nm} photo bundles`);

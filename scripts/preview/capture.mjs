@@ -23,6 +23,7 @@ function keyOf(href) {
   if (p === "/cars") return "cars";
   if (p === "/stories") return "stories";
   if (p === "/credits") return "credits";
+  if (p === "/progress") return "progress";
   if (p === "/compare") { const c = u.searchParams.get("cars"); return c ? "compare-" + c.split(",").join("--") : "compare"; }
   let m;
   if ((m = p.match(/^\/cars\/([a-z0-9-]+)\/anatomy$/))) return "anatomy-" + m[1];
