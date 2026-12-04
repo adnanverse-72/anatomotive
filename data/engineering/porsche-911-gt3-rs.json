@@ -1,0 +1,170 @@
+{
+  "slug": "porsche-911-gt3-rs",
+  "name": "Porsche 911 GT3 RS (992)",
+  "year": 2022,
+  "powertrain": "ice",
+  "sources": {
+    "porsche-2022": {
+      "url": "https://newsroom.porsche.com/en/2022/products/porsche-911-gt3-rs-world-premiere-29177.html",
+      "title": "Porsche presents the new 911 GT3 RS (17 Aug 2022)",
+      "kind": "manufacturer",
+      "accessed": "2026-12-04"
+    }
+  },
+  "fields": {
+    "engine.layout": {
+      "value": "flat-six (boxer), rear-mounted",
+      "quote": "High-revving four liter six-cylinder boxer engine",
+      "source": "porsche-2022",
+      "confidence": "verified"
+    },
+    "engine.position": {
+      "value": "rear",
+      "quote": "six-cylinder boxer engine",
+      "source": "porsche-2022",
+      "confidence": "derived",
+      "note": "911 rear-engine layout; the page does not use the word 'rear-mounted'."
+    },
+    "engine.cylinders": {
+      "value": 6,
+      "quote": "six-cylinder boxer engine",
+      "source": "porsche-2022",
+      "confidence": "verified"
+    },
+    "engine.displacementCc": {
+      "value": 4000,
+      "quote": "four liter six-cylinder",
+      "source": "porsche-2022",
+      "confidence": "verified",
+      "note": "Nominal 4.0 litres."
+    },
+    "engine.induction": {
+      "value": "naturally aspirated, individual throttle bodies",
+      "quote": "The single-throttle intake system and the rigid valve drive are derived from motorsport.",
+      "source": "porsche-2022",
+      "confidence": "verified"
+    },
+    "engine.powerKw": {
+      "value": 386,
+      "quote": "386 kW (525 PS)",
+      "source": "porsche-2022",
+      "confidence": "verified"
+    },
+    "transmission.type": {
+      "value": "7-speed PDK",
+      "quote": "The seven-speed Porsche Doppelkupplung (PDK) has a shorter overall gear ratio than the 911 GT3.",
+      "source": "porsche-2022",
+      "confidence": "verified"
+    },
+    "transmission.gears": {
+      "value": 7,
+      "quote": "seven-speed Porsche Doppelkupplung (PDK)",
+      "source": "porsche-2022",
+      "confidence": "verified"
+    },
+    "drivetrain.rearDiff": {
+      "value": "adjustable rear differential",
+      "quote": "The rear differential can also be adjusted via rotary controls on the steering wheel.",
+      "source": "porsche-2022",
+      "confidence": "verified"
+    },
+    "body.cfrp": {
+      "value": "doors, front wings, roof, front lid",
+      "quote": "The doors, front wings, roof and front lid, for example, are made from CFRP.",
+      "source": "porsche-2022",
+      "confidence": "verified"
+    },
+    "suspension.front": {
+      "value": "double wishbone, teardrop-profile links",
+      "quote": "double-wishbone front axle are designed with teardrop-shaped profiles",
+      "source": "porsche-2022",
+      "confidence": "verified"
+    },
+    "suspension.rear": {
+      "value": "multi-link",
+      "quote": "The multi-link rear axle has also been adjusted",
+      "source": "porsche-2022",
+      "confidence": "verified"
+    },
+    "steering.rearAxle": {
+      "value": "rear-axle steering",
+      "quote": "rear-axle steering also have an even more dynamic set-up",
+      "source": "porsche-2022",
+      "confidence": "verified"
+    },
+    "brakes.front": {
+      "value": "408 mm discs, 6-piston aluminium monobloc callipers",
+      "quote": "six pistons each and brake discs with a diameter of 408 mm",
+      "source": "porsche-2022",
+      "confidence": "verified"
+    },
+    "brakes.rear": {
+      "value": "380 mm discs, 4-piston fixed callipers",
+      "quote": "380-mm brake discs and four-piston fixed-calliper brakes",
+      "source": "porsche-2022",
+      "confidence": "verified"
+    },
+    "brakes.pccb": {
+      "value": "optional 410 mm front / 390 mm rear carbon-ceramic",
+      "quote": "410-mm discs on the front axle and 390-mm discs on the rear axle",
+      "source": "porsche-2022",
+      "confidence": "verified"
+    },
+    "cooling": {
+      "value": "single large angled centre radiator in the nose (replaces three-radiator layout)",
+      "quote": "a large, angled centre radiator in the car's nose",
+      "source": "porsche-2022",
+      "confidence": "verified"
+    },
+    "aero.drs": {
+      "value": "drag reduction system",
+      "quote": "A drag reduction system (DRS) is fitted in a production Porsche for the first time.",
+      "source": "porsche-2022",
+      "confidence": "verified"
+    },
+    "aero.rearWing": {
+      "value": "fixed main plane + hydraulically adjustable upper element",
+      "quote": "a fixed main wing and an upper, hydraulically adjustable wing element",
+      "source": "porsche-2022",
+      "confidence": "verified"
+    },
+    "aero.downforce": {
+      "value": "409 kg at 200 km/h; 860 kg at 285 km/h",
+      "quote": "At 285 km/h, total downforce is 860 kg.",
+      "source": "porsche-2022",
+      "confidence": "verified"
+    },
+    "tyres": {
+      "value": "275/35 R20 front, 335/30 R21 rear",
+      "quote": "275/35 R 20 at the front and 335/30 R21 at the rear",
+      "source": "porsche-2022",
+      "confidence": "verified"
+    },
+    "massKg": {
+      "value": 1450,
+      "quote": "1,450 kg (kerb weight according to DIN)",
+      "source": "porsche-2022",
+      "confidence": "verified"
+    },
+    "zeroTo100s": {
+      "value": 3.2,
+      "quote": "zero to 100 km/h in 3.2 seconds",
+      "source": "porsche-2022",
+      "confidence": "verified"
+    },
+    "topSpeedKmh": {
+      "value": 296,
+      "quote": "top speed of 296 km/h in seventh gear",
+      "source": "porsche-2022",
+      "confidence": "verified"
+    }
+  },
+  "notStated": [
+    "bore",
+    "stroke",
+    "compression ratio",
+    "torque",
+    "redline",
+    "dimensions"
+  ]
+}

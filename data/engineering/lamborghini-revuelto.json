@@ -1,0 +1,265 @@
+{
+  "slug": "lamborghini-revuelto",
+  "name": "Lamborghini Revuelto",
+  "year": 2023,
+  "powertrain": "phev",
+  "sources": {
+    "lambo": {
+      "url": "https://lamborghini.com/models/revuelto",
+      "title": "Lamborghini Revuelto model page and technical data",
+      "kind": "manufacturer",
+      "accessed": "2026-12-04"
+    },
+    "audi": {
+      "url": "https://www.audi.com/en/media-releases/lamborghini-revuelto-the-first-super-sports-v12-hybrid-hpev-15298",
+      "title": "Lamborghini Revuelto launch release (Audi media, 29 Mar 2023)",
+      "kind": "manufacturer",
+      "accessed": "2026-12-04"
+    },
+    "carexpert": {
+      "url": "https://carexpert.com.au/car-news/lamborghini-revuelto-hybrid-v12-flagship-revealed",
+      "title": "CarExpert: Lamborghini Revuelto revealed (29 Mar 2023)",
+      "kind": "secondary",
+      "accessed": "2026-12-04"
+    }
+  },
+  "fields": {
+    "engine.layout": {
+      "value": "naturally aspirated V12, mid-mounted",
+      "quote": "naturally-aspirated V12 engine",
+      "source": "audi",
+      "confidence": "verified"
+    },
+    "engine.position": {
+      "value": "mid",
+      "quote": "installed transversally behind the engine",
+      "source": "lambo",
+      "confidence": "derived",
+      "note": "Gearbox sits behind the engine, which sits behind the cabin."
+    },
+    "engine.cylinders": {
+      "value": 12,
+      "quote": "naturally-aspirated V12 engine",
+      "source": "lambo",
+      "confidence": "verified"
+    },
+    "engine.displacementCc": {
+      "value": 6498.5,
+      "quote": "Displacement6498.5 cm³",
+      "source": "lambo",
+      "confidence": "verified"
+    },
+    "engine.boreMm": {
+      "value": 95,
+      "quote": "bore x stroke95 mm x 76.4 mm",
+      "source": "lambo",
+      "confidence": "verified"
+    },
+    "engine.strokeMm": {
+      "value": 76.4,
+      "quote": "bore x stroke95 mm x 76.4 mm",
+      "source": "lambo",
+      "confidence": "verified"
+    },
+    "engine.compression": {
+      "value": "12.6:1",
+      "quote": "compression ratio12.6:1",
+      "source": "lambo",
+      "confidence": "verified"
+    },
+    "engine.induction": {
+      "value": "naturally aspirated",
+      "quote": "naturally-aspirated V12 engine",
+      "source": "audi",
+      "confidence": "verified"
+    },
+    "engine.powerCv": {
+      "value": 825,
+      "quote": "825 CV (607 kW) @ 9250 rpm",
+      "source": "lambo",
+      "confidence": "verified"
+    },
+    "engine.powerRpm": {
+      "value": 9250,
+      "quote": "@ 9250 rpm",
+      "source": "lambo",
+      "confidence": "verified"
+    },
+    "engine.torqueNm": {
+      "value": 725,
+      "quote": "max. torque725 Nm @ 6750 rpm",
+      "source": "lambo",
+      "confidence": "verified"
+    },
+    "engine.torqueRpm": {
+      "value": 6750,
+      "quote": "725 Nm @ 6750 rpm",
+      "source": "lambo",
+      "confidence": "verified"
+    },
+    "engine.massKg": {
+      "value": 218,
+      "quote": "weighing in at just 218kg",
+      "source": "carexpert",
+      "confidence": "reported"
+    },
+    "electric.motors": {
+      "value": "3: two front (e-axle) + one rear P2-P3 motor on the gearbox",
+      "quote": "Front e-axle (220kW @3500rpm)",
+      "source": "lambo",
+      "confidence": "verified"
+    },
+    "electric.front": {
+      "value": "front e-axle, 2 axial-flux motors, 220 kW combined",
+      "quote": "Front e-axle (220kW @3500rpm)",
+      "source": "lambo",
+      "confidence": "verified"
+    },
+    "electric.rear": {
+      "value": "rear P2-P3 motor/generator above the gearbox, 110 kW",
+      "quote": "Rear P2-P3 eMotor (110kW @10000rpm)",
+      "source": "lambo",
+      "confidence": "verified"
+    },
+    "battery.chemistry": {
+      "value": "Li-ion pouch cells",
+      "quote": "Lithium-ion high specific power battery with pouch cells",
+      "source": "lambo",
+      "confidence": "verified"
+    },
+    "battery.capacityKwh": {
+      "value": 3.8,
+      "quote": "3.8kWh lithium-ion battery pack",
+      "source": "carexpert",
+      "confidence": "reported"
+    },
+    "battery.location": {
+      "value": "central tunnel",
+      "quote": "located along the central tunnel",
+      "source": "carexpert",
+      "confidence": "reported"
+    },
+    "transmission.type": {
+      "value": "8-speed dual-clutch, transverse, behind the engine",
+      "quote": "installed transversally behind the engine",
+      "source": "lambo",
+      "confidence": "verified"
+    },
+    "transmission.gears": {
+      "value": 8,
+      "quote": "gearbox8 gears",
+      "source": "lambo",
+      "confidence": "verified"
+    },
+    "drivetrain": {
+      "value": "AWD (electric front axle), AWD available in EV mode",
+      "quote": "Città (fully electric,also AWD on demand)",
+      "source": "lambo",
+      "confidence": "verified"
+    },
+    "drivetrain.torqueVectoring": {
+      "value": "electric torque vectoring",
+      "quote": "There's also electric torque vectoring",
+      "source": "carexpert",
+      "confidence": "reported"
+    },
+    "steering.rear": {
+      "value": "four-wheel steering",
+      "quote": "a four-wheel steering system",
+      "source": "carexpert",
+      "confidence": "reported"
+    },
+    "chassis": {
+      "value": "carbon monofuselage; forged-composite front structure",
+      "quote": "Multi-technology carbon fiber monocoque, front structure in Forged Composites",
+      "source": "lambo",
+      "confidence": "verified"
+    },
+    "suspension": {
+      "value": "double wishbone front and rear, magnetorheological dampers",
+      "quote": "Front and rear double wishbone with LMR dampers - Lamborghini Magneride",
+      "source": "lambo",
+      "confidence": "verified"
+    },
+    "brakes.front": {
+      "value": "410 × 38 mm carbon-ceramic, 10-piston",
+      "quote": "Carbon ceramic brakes (front)410x38mm discs",
+      "source": "lambo",
+      "confidence": "verified"
+    },
+    "brakes.rear": {
+      "value": "390 × 32 mm carbon-ceramic, 4-piston",
+      "quote": "Carbon ceramic brakes (rear)390x32mm discs",
+      "source": "lambo",
+      "confidence": "verified"
+    },
+    "aero.rearWing": {
+      "value": "active wing, 3 positions",
+      "quote": "Active rear wing featuring 3 positions",
+      "source": "lambo",
+      "confidence": "verified"
+    },
+    "system.powerCv": {
+      "value": 1015,
+      "quote": "POWER (combined ICE+EE)1015 CV",
+      "source": "lambo",
+      "confidence": "verified"
+    },
+    "zeroTo100s": {
+      "value": 2.5,
+      "quote": "acceleration 0-100 km/h (0-62 mph)2.5 s",
+      "source": "lambo",
+      "confidence": "verified"
+    },
+    "topSpeedKmh": {
+      "value": ">350",
+      "quote": "top speed>350 km/h",
+      "source": "lambo",
+      "confidence": "verified"
+    },
+    "dimensions.lengthMm": {
+      "value": 4947,
+      "quote": "length4947 mm",
+      "source": "lambo",
+      "confidence": "verified"
+    },
+    "dimensions.widthMm": {
+      "value": 2033,
+      "quote": "width (excluding mirrors)2033 mm",
+      "source": "lambo",
+      "confidence": "verified"
+    },
+    "dimensions.heightMm": {
+      "value": 1160,
+      "quote": "height1160 mm",
+      "source": "lambo",
+      "confidence": "verified"
+    },
+    "dimensions.wheelbaseMm": {
+      "value": 2779,
+      "quote": "wheelbase2779 mm",
+      "source": "lambo",
+      "confidence": "verified"
+    },
+    "massKg": {
+      "value": 1772,
+      "quote": "dry weight1772 kg",
+      "source": "lambo",
+      "confidence": "verified",
+      "note": "Dry weight."
+    },
+    "weightDistribution": {
+      "value": "44/56",
+      "quote": "weight distribution% 44/56",
+      "source": "lambo",
+      "confidence": "verified"
+    }
+  },
+  "notStated": [
+    "V angle",
+    "redline",
+    "EV range figure",
+    "cooling layout",
+    "downforce figures (only +66% vs Aventador Ultimae, CarExpert)"
+  ]
+}

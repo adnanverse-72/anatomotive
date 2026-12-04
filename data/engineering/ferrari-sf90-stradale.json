@@ -1,0 +1,39 @@
+{
+  "slug": "ferrari-sf90-stradale",
+  "name": "Ferrari SF90 Stradale",
+  "year": 2019,
+  "powertrain": "phev",
+  "sources": {
+    "ferrari-pr": { "url": "https://conceptcarz.com/view/z31304/news.aspx", "title": "Ferrari SF90 Stradale launch press release (reprinted by Conceptcarz)", "kind": "manufacturer-reprint", "accessed": "2026-12-04" }
+  },
+  "fields": {
+    "engine.layout": { "value": "90° V8, mid-mounted", "quote": "The SF90 Stradale has a 90° V8 turbo engine capable of delivering 780 cv", "source": "ferrari-pr", "confidence": "verified" },
+    "engine.family": { "value": "F154", "quote": "the F154 family engine", "source": "ferrari-pr", "confidence": "verified" },
+    "engine.position": { "value": "mid", "quote": "the mid-mounted engine", "source": "ferrari-pr", "confidence": "verified" },
+    "engine.cylinders": { "value": 8, "quote": "90° V8 turbo engine", "source": "ferrari-pr", "confidence": "verified" },
+    "engine.bankAngleDeg": { "value": 90, "quote": "90° V8 turbo engine", "source": "ferrari-pr", "confidence": "verified" },
+    "engine.displacementCc": { "value": 3990, "quote": "increasing its capacity from 3,902 cc to 3,990 cc thanks to a larger bore of 88 mm", "source": "ferrari-pr", "confidence": "verified" },
+    "engine.boreMm": { "value": 88, "quote": "a larger bore of 88 mm", "source": "ferrari-pr", "confidence": "verified" },
+    "engine.induction": { "value": "twin-turbo", "quote": "The turbos are now equipped with electronically-controlled wastegates", "source": "ferrari-pr", "confidence": "verified", "note": "Plural 'turbos' on a V8; the count of two is not written out." },
+    "engine.powerCv": { "value": 780, "quote": "capable of delivering 780 cv", "source": "ferrari-pr", "confidence": "verified" },
+    "engine.torqueNm": { "value": 800, "quote": "800 Nm of torque at 6,000 rpm", "source": "ferrari-pr", "confidence": "verified" },
+    "engine.torqueRpm": { "value": 6000, "quote": "800 Nm of torque at 6,000 rpm", "source": "ferrari-pr", "confidence": "verified" },
+    "system.powerCv": { "value": 1000, "quote": "1,000 cv", "source": "ferrari-pr", "confidence": "verified" },
+    "electric.motors": { "value": "3: two independent on the front axle, one (MGUK) at the rear between engine and gearbox", "quote": "three electric motors, two of which are independent and located on the front axle, with the third at the rear", "source": "ferrari-pr", "confidence": "verified" },
+    "electric.powerCv": { "value": 220, "quote": "a total of 220 cv (162 kW)", "source": "ferrari-pr", "confidence": "verified" },
+    "battery.chemistry": { "value": "Li-ion", "quote": "A high performance Li-ion battery", "source": "ferrari-pr", "confidence": "verified" },
+    "battery.evRangeKm": { "value": 25, "quote": "25-kilometre range in all-electric eDrive mode", "source": "ferrari-pr", "confidence": "verified" },
+    "transmission.type": { "value": "8-speed oil-bath dual-clutch", "quote": "a completely redesigned 8-speed, oil-bath, dual-clutch transmission", "source": "ferrari-pr", "confidence": "verified" },
+    "transmission.gears": { "value": 8, "quote": "8-speed dual-clutch transmission", "source": "ferrari-pr", "confidence": "verified" },
+    "transmission.reverse": { "value": "No reverse gear; the front motors reverse the car", "quote": "Reverse is handled by the front motors", "source": "ferrari-pr", "confidence": "verified" },
+    "drivetrain": { "value": "AWD (electric front axle)", "quote": "the first Ferrari sports car to be equipped with 4WD", "source": "ferrari-pr", "confidence": "verified" },
+    "drivetrain.torqueVectoring": { "value": "front axle", "quote": "Torque Vectoring: available on the front axle", "source": "ferrari-pr", "confidence": "verified" },
+    "chassis": { "value": "Multi-material with carbon-fibre bulkhead and new aluminium alloys", "quote": "an all-carbon-fibre bulkhead", "source": "ferrari-pr", "confidence": "verified" },
+    "cooling": { "value": "Two ICE/gearbox radiators ahead of the front wheels; a separate front radiator for e-motors and inverters", "quote": "cooled by two radiators located ahead of the front wheels", "source": "ferrari-pr", "confidence": "verified" },
+    "aero.rearWing": { "value": "Active 'shut-off Gurney' moved by two electric actuators", "quote": "shut-off Gurney", "source": "ferrari-pr", "confidence": "verified" },
+    "aero.downforceKg": { "value": 390, "quote": "390 kg of downforce at 250 km/h", "source": "ferrari-pr", "confidence": "verified", "note": "At 250 km/h." },
+    "brakes.front": { "value": "New Brembo front calliper", "quote": "a new brake calliper for the front", "source": "ferrari-pr", "confidence": "verified" },
+    "massKg": { "value": 1570, "quote": "overall weight was kept to 1,570 kg", "source": "ferrari-pr", "confidence": "verified", "note": "Dry/kerb not specified." }
+  },
+  "notStated": ["stroke", "compression ratio", "crankshaft type", "redline", "battery capacity and location", "suspension types", "brake disc sizes and piston counts", "dimensions"]
+}
