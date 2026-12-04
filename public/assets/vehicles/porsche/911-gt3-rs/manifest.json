@@ -1,0 +1,50 @@
+{
+  "slug": "porsche-911-gt3-rs",
+  "kind": "engineering-visualisation",
+  "generator": "Blender (Cycles) via scripts/blender/build_vehicle.py",
+  "provenance": "Original Anatomotive render of a procedural model built from data/engineering/porsche-911-gt3-rs.json. Not a photograph and not a manufacturer image.",
+  "qc": "Architecture (layout, counts, positions where published) checked against the engineering record; body surfaces are proportional massing, not the production design.",
+  "views": [
+    {
+      "file": "exterior/exterior-front-three-quarter.jpg",
+      "category": "exterior",
+      "view": "exterior-front-three-quarter"
+    },
+    {
+      "file": "exterior/exterior-rear-three-quarter.jpg",
+      "category": "exterior",
+      "view": "exterior-rear-three-quarter"
+    },
+    {
+      "file": "exterior/exterior-side.jpg",
+      "category": "exterior",
+      "view": "exterior-side"
+    },
+    {
+      "file": "exterior/exterior-top.jpg",
+      "category": "exterior",
+      "view": "exterior-top"
+    },
+    {
+      "file": "engineering/engineering-chassis-top.jpg",
+      "category": "engineering",
+      "view": "engineering-chassis-top"
+    },
+    {
+      "file": "engineering/engineering-exploded.jpg",
+      "category": "engineering",
+      "view": "engineering-exploded"
+    },
+    {
+      "file": "engineering/engineering-powertrain.jpg",
+      "category": "engineering",
+      "view": "engineering-powertrain"
+    }
+  ],
+  "missing": [
+    "interior views",
+    "detail close-ups",
+    "photographic exterior views (licensed Commons photos are shown separately)"
+  ],
+  "rendered": "2026-12-04"
+}
