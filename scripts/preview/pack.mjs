@@ -7,11 +7,11 @@ import { join } from "node:path";
 
 const IN = process.argv[2] ?? "/tmp/claude-0/preview-out", OUT = process.argv[3] ?? "/tmp/claude-0/preview-pub";
 rmSync(OUT, { recursive: true, force: true });
-for (const d of ["fonts", "a", "m", "g"]) mkdirSync(join(OUT, d), { recursive: true });
+for (const d of ["fonts", "a", "m", "l"]) mkdirSync(join(OUT, d), { recursive: true });
 const collection = JSON.parse(readFileSync("/home/user/anatomotive/data/collection.json", "utf8"));
 const marqueOf = Object.fromEntries(collection.map((c) => [c.slug, c.marque.toLowerCase().replace(/[^a-z0-9]+/g, "-")]));
 
-for (const f of ["index.html", "site.css", "anatomy.js", "exploded.js", "teardown.jpg"]) copyFileSync(join(IN, f), join(OUT, f));
+for (const f of ["index.html", "site.css", "anatomy.js", "lab.js", "teardown.jpg"]) copyFileSync(join(IN, f), join(OUT, f));
 for (const f of readdirSync(join(IN, "fonts"))) if (/-(latin|latin-ext)-.*\.woff2$/.test(f)) copyFileSync(join(IN, "fonts", f), join(OUT, "fonts", f));
 
 const pages = {};
@@ -30,7 +30,7 @@ const nm = group("m", (s) => {
   if (!existsSync(d)) return null;
   return Object.fromEntries(readdirSync(d).map((f) => [f.replace(/\.webp$/, ""), readFileSync(join(d, f)).toString("base64")]));
 });
-for (const f of readdirSync("/home/user/anatomotive/public/models")) writeFileSync(join(OUT, "g", f.replace(/\.glb$/, ".json")), JSON.stringify({ glb: readFileSync(join("/home/user/anatomotive/public/models", f)).toString("base64") }));
+for (const f of readdirSync(join(IN, "l"))) copyFileSync(join(IN, "l", f), join(OUT, "l", f));
 // Original Blender renders (Anatomotive assets) are served as plain image files.
 const sharp = (await import("sharp")).default;
 const walk = (d) => readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(join(d, e.name)) : [join(d, e.name)]));

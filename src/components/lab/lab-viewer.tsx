@@ -137,7 +137,7 @@ export default function LabViewer({ lab, initialTab = "vehicle" }: { lab: LabMet
   const firing = kin ? kin.firingOrder.map((i) => kin.cylinders.find((c) => c.index === i)!).filter(Boolean) : [];
 
   return (
-    <div ref={box} className="overflow-hidden rounded-[6px] border border-platinum bg-white">
+    <div ref={box} data-lab-viewer={initialTab} className="overflow-hidden rounded-[6px] border border-platinum bg-white">
       {/* Mode tabs */}
       <div className="flex flex-wrap items-center gap-x-6 gap-y-2 border-b border-platinum px-4 py-3 sm:px-5">
         <div role="tablist" aria-label="3D model" className="flex gap-1 rounded-full bg-porcelain p-1">

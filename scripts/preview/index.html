@@ -15,7 +15,7 @@
 <div id="pv-note"><b>Anatomotive preview</b> · a snapshot of the curated site. Search, filters, unit switching and the compare picker need the full app; every anatomy lab is fully interactive.</div>
 <div id="app" class="flex min-h-full flex-1 flex-col"><p id="pv-load">Loading the site…</p></div>
 <script src="anatomy.js" defer></script>
-<script src="exploded.js" defer></script>
+<script src="lab.js" defer></script>
 <script>
 {
   const app = document.getElementById("app");
@@ -47,27 +47,28 @@
     const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
     return head + `<main id="main" class="flex-1"><div class="flex flex-wrap items-center gap-3 border-b border-platinum bg-white px-4 py-2 text-[12px]"><a class="text-steel hover:text-graphite" href="#car-${slug}">← ${esc(notes.name)}</a><span class="text-titanium">/</span><span>Anatomy laboratory</span><span class="ml-auto rounded-full border border-[#e3d3bf] bg-ice px-2 py-0.5 text-[11px] text-signal-deep">Representative illustration · ${esc(notes.accuracy.short)}</span></div><div id="studio-root"><p id="pv-load">Loading the 3D anatomy lab…</p></div></main>` + foot;
   }
-  // Exploded view: the model ships as base64 in g/<slug>.json and becomes a blob URL.
-  const glbs = new Map();
-  async function explodedFor(slug, root) {
-    const sec = root.querySelector("#exploded");
-    if (!sec) return;
-    const holder = [...sec.querySelectorAll("div")].find((d) => /Loading the 3D model/.test(d.textContent) && !d.children.length);
-    if (!holder) return;
-    holder.textContent = "Loading the 3D model…";
+  // Vehicle labs: metadata and both GLBs ship in l/<slug>.json; the GLBs become blob URLs.
+  const labs = new Map();
+  async function labFor(slug, root) {
+    const holders = [...root.querySelectorAll("[data-lab-viewer]")];
+    if (!holders.length) return;
     try {
-      if (!glbs.has(slug)) {
-        const b64 = (await json("g/" + slug + ".json")).glb;
-        const bin = atob(b64), u8 = new Uint8Array(bin.length);
-        for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
-        glbs.set(slug, URL.createObjectURL(new Blob([u8], { type: "model/gltf-binary" })));
+      if (!labs.has(slug)) {
+        const d = await json("l/" + slug + ".json");
+        const blob = (b64) => { const bin = atob(b64), u8 = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i); return URL.createObjectURL(new Blob([u8], { type: "model/gltf-binary" })); };
+        d.meta.vehicle.glb = blob(d.vehicle);
+        d.meta.engine.glb = blob(d.engine);
+        labs.set(slug, d.meta);
       }
-      const name = root.querySelector("h1")?.textContent?.trim() || slug;
-      const box = document.createElement("div");
-      holder.replaceWith(box);
-      const mount = () => (window.mountExploded ? window.mountExploded(box, slug, sec.dataset.name || name, glbs.get(slug)) : setTimeout(mount, 100));
-      mount();
-    } catch { holder.textContent = "The 3D model could not be loaded in this preview."; }
+      const meta = labs.get(slug);
+      for (const h of holders) {
+        const box = document.createElement("div");
+        const tab = h.getAttribute("data-lab-viewer") === "engine" ? "engine" : "vehicle";
+        h.replaceWith(box);
+        const mount = () => (window.mountLab ? window.mountLab(box, meta, tab) : setTimeout(mount, 100));
+        mount();
+      }
+    } catch { holders.forEach((h) => (h.textContent = "The 3D lab could not be loaded in this preview.")); }
   }
   async function show() {
     const key = (location.hash || "#home").slice(1);
@@ -92,7 +93,7 @@
       document.title = (app.querySelector("h1")?.textContent?.trim() || "Anatomotive") + " · Anatomotive preview";
       window.scrollTo(0, 0);
       photos(app, marques);
-      if (key.startsWith("car-")) explodedFor(key.slice(4), app);
+      if (key.startsWith("car-")) labFor(key.slice(4), app);
     } catch (e) {
       app.innerHTML = '<main class="mx-auto max-w-xl p-10"><h1 class="display text-4xl">Not in this preview</h1><p class="mt-4 text-steel">This page is part of the full site only.</p><p class="mt-6"><a class="underline" href="#home">Back to the homepage</a></p></main>';
     }

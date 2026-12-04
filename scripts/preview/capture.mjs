@@ -75,10 +75,13 @@ async function capture(key) {
   }
   const result = await page.evaluate(({ isAnatomy }) => {
     const $$ = (s, r = document) => [...r.querySelectorAll(s)];
-    // Exploded view: replaced by a placeholder that the preview's index.html mounts the real viewer into.
-    for (const sec of $$("#exploded")) {
-      const viewer = sec.querySelector("canvas")?.closest("div.grid") ?? [...sec.querySelectorAll("div")].find((d) => /Loading the 3D model/.test(d.textContent) && !d.children.length);
-      if (viewer) { const ph = document.createElement("div"); ph.className = "grid h-[62svh] min-h-[420px] place-items-center border border-platinum bg-[#f4f2ee] text-[12px] text-steel lg:h-[680px]"; ph.textContent = "Loading the 3D model…"; viewer.replaceWith(ph); }
+    // Vehicle labs: replaced by placeholders that the preview's index.html mounts the real LabViewer into.
+    for (const v of $$("[data-lab-viewer]")) {
+      const ph = document.createElement("div");
+      ph.setAttribute("data-lab-viewer", v.getAttribute("data-lab-viewer") || "vehicle");
+      ph.className = "grid h-[560px] place-items-center rounded-[6px] border border-platinum bg-white text-[12px] text-steel";
+      ph.textContent = "Loading the 3D lab…";
+      v.replaceWith(ph);
     }
     $$("script, nextjs-portal, next-route-announcer, [data-nextjs-toast], template, link, style, noscript").forEach((e) => e.remove());
     // Content that only works with the app server: search, unit toggle, compare tray and filters.
