@@ -37,7 +37,7 @@ export default async function Search({ searchParams }: PageProps<"/search">) {
         {!q && <div className="mt-5 flex flex-wrap gap-2">{EXAMPLES.map((e) => <Link key={e} href={`/search?q=${encodeURIComponent(e)}`} className="rounded-full border border-platinum bg-white px-3 py-1 text-[12px] hover:border-graphite">{e}</Link>)}</div>}
         {parsed && (
           <div className="mt-6 space-y-2 text-[13px]">
-            <div className="flex flex-wrap items-center gap-2"><span className="eyebrow">Understood as</span>{parsed.understood.length ? parsed.understood.map((u) => <span key={u} className="rounded-full border border-[#cfe0ff] bg-ice px-2.5 py-0.5 text-signal-deep">{u}</span>) : <span className="text-steel">nothing structured; matching names</span>}</div>
+            <div className="flex flex-wrap items-center gap-2"><span className="eyebrow">Understood as</span>{parsed.understood.length ? parsed.understood.map((u) => <span key={u} className="rounded-full border border-[#e3d3bf] bg-ice px-2.5 py-0.5 text-signal-deep">{u}</span>) : <span className="text-steel">nothing structured; matching names</span>}</div>
             {parsed.unsupported.map((u) => <p key={u} className="text-amber">Note: {u}.</p>)}
           </div>
         )}

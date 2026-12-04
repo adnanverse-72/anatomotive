@@ -45,7 +45,7 @@
     const head = carHtml.slice(0, carHtml.indexOf("<main"));
     const foot = carHtml.slice(carHtml.indexOf("</main>") + 7);
     const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
-    return head + `<main id="main" class="flex-1"><div class="flex flex-wrap items-center gap-3 border-b border-platinum bg-white px-4 py-2 text-[12px]"><a class="text-steel hover:text-graphite" href="#car-${slug}">← ${esc(notes.name)}</a><span class="text-titanium">/</span><span>Anatomy laboratory</span><span class="ml-auto rounded-full border border-[#cfe0ff] bg-ice px-2 py-0.5 text-[11px] text-signal-deep">Representative illustration · ${esc(notes.accuracy.short)}</span></div><div id="studio-root"><p id="pv-load">Loading the 3D anatomy lab…</p></div></main>` + foot;
+    return head + `<main id="main" class="flex-1"><div class="flex flex-wrap items-center gap-3 border-b border-platinum bg-white px-4 py-2 text-[12px]"><a class="text-steel hover:text-graphite" href="#car-${slug}">← ${esc(notes.name)}</a><span class="text-titanium">/</span><span>Anatomy laboratory</span><span class="ml-auto rounded-full border border-[#e3d3bf] bg-ice px-2 py-0.5 text-[11px] text-signal-deep">Representative illustration · ${esc(notes.accuracy.short)}</span></div><div id="studio-root"><p id="pv-load">Loading the 3D anatomy lab…</p></div></main>` + foot;
   }
   // Exploded view: the model ships as base64 in g/<slug>.json and becomes a blob URL.
   const glbs = new Map();

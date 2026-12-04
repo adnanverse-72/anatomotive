@@ -23,10 +23,10 @@ export function CrankSlider2D({ r, l, theta }: { r: number; l: number; theta: nu
       <svg viewBox="0 0 200 260" className="w-full max-w-[220px]" role="img" aria-label={`Slider-crank at ${th.toFixed(0)} degrees, ${stroke} stroke`}>
         <rect x={cx - 26} y={cy - (r + l) * S - 30} width={52} height={(2 * r) * S + 50} fill="none" stroke="#a1a1aa" strokeDasharray="3 3" />
         <circle cx={cx} cy={cy} r={r * S} fill="none" stroke="#e5e7eb" />
-        <line x1={cx} y1={cy} x2={px} y2={py} stroke="#171717" strokeWidth={4} strokeLinecap="round" />
-        <line x1={px} y1={py} x2={cx} y2={pistonY} stroke="#6b6e76" strokeWidth={3} />
-        <rect x={cx - 24} y={pistonY - 14} width={48} height={22} rx={3} fill={stroke === "Power" ? "#2563EB" : "#c9ccd2"} />
-        <circle cx={cx} cy={cy} r={4} fill="#171717" />
+        <line x1={cx} y1={cy} x2={px} y2={py} stroke="#222326" strokeWidth={4} strokeLinecap="round" />
+        <line x1={px} y1={py} x2={cx} y2={pistonY} stroke="#6c6861" strokeWidth={3} />
+        <rect x={cx - 24} y={pistonY - 14} width={48} height={22} rx={3} fill={stroke === "Power" ? "#8c5f35" : "#cdc8bd"} />
+        <circle cx={cx} cy={cy} r={4} fill="#222326" />
       </svg>
       <figcaption className="flex items-center gap-2 text-[11px] text-steel">
         <span className="num">θ {th.toFixed(0)}° · {stroke}</span>

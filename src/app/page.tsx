@@ -39,7 +39,7 @@ export default function Home() {
       {slides.length > 0 && <ShowroomHero slides={slides} stats={{ cars: cars.length, marques: new Set(cars.map((c) => c.marque)).size, records: vehicles.length }} />}
 
       {/* ── Featured ── */}
-      <section className="bg-[#0b0b0c] pb-20 pt-16 text-white">
+      <section className="bg-[#1c1d20] pb-20 pt-16 text-white">
         <div className="mx-auto max-w-[1440px] px-5 md:px-8">
           <Reveal className="flex flex-wrap items-end justify-between gap-4">
             <div><p className="eyebrow !text-white/50">Featured</p><h2 className="display mt-2 text-[clamp(2.2rem,5vw,4.2rem)]">The headline acts.</h2></div>

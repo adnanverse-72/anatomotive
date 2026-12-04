@@ -183,14 +183,14 @@ export default function Studio({ model, notes }: { model: AnatomyModel; notes: V
 
         <div className="mt-5">
           <label className="eyebrow flex justify-between" htmlFor="explode">Explosion <span className="num">{Math.round(explode * 100)}%</span></label>
-          <input id="explode" type="range" min={0} max={1} step={0.01} value={explode} onChange={(e) => setExplode(Number(e.target.value))} className="mt-2 w-full accent-[#2563EB]" />
+          <input id="explode" type="range" min={0} max={1} step={0.01} value={explode} onChange={(e) => setExplode(Number(e.target.value))} className="mt-2 w-full accent-[#8c5f35]" />
           <details className="mt-2">
             <summary className="cursor-pointer text-[12px] text-steel">Per-assembly explosion</summary>
             <div className="mt-2 space-y-2">
               {topAssemblies.map((a) => (
                 <label key={a.id} className="block text-[11px]">
                   <span className="flex justify-between"><span>{a.name}</span><span className="num text-steel">{Math.round((asmExplode[a.id] ?? 1) * 100)}%</span></span>
-                  <input type="range" min={0} max={2} step={0.05} value={asmExplode[a.id] ?? 1} onChange={(e) => setAsmExplode((s) => ({ ...s, [a.id]: Number(e.target.value) }))} className="w-full accent-[#2563EB]" aria-label={`${a.name} explosion`} />
+                  <input type="range" min={0} max={2} step={0.05} value={asmExplode[a.id] ?? 1} onChange={(e) => setAsmExplode((s) => ({ ...s, [a.id]: Number(e.target.value) }))} className="w-full accent-[#8c5f35]" aria-label={`${a.name} explosion`} />
                 </label>
               ))}
             </div>
@@ -250,8 +250,8 @@ export default function Studio({ model, notes }: { model: AnatomyModel; notes: V
               <button onClick={() => setPlaying(!playing)} className="rounded-full bg-graphite px-4 py-1.5 text-white">{playing ? "Pause" : "Play"}</button>
               <button onClick={() => { thetaRef.current = (thetaRef.current - 10 + 720) % 720; setReadout(thetaRef.current); }} className="rounded-full border border-platinum px-3 py-1.5" aria-label="Step back 10 degrees">−10°</button>
               <button onClick={() => { thetaRef.current = (thetaRef.current + 10) % 720; setReadout(thetaRef.current); }} className="rounded-full border border-platinum px-3 py-1.5" aria-label="Step forward 10 degrees">+10°</button>
-              <label className="flex items-center gap-2">RPM <input type="range" min={600} max={9000} step={100} value={rpm} onChange={(e) => setRpm(Number(e.target.value))} className="w-32 accent-[#2563EB]" /><span className="num w-12">{rpm}</span></label>
-              <label className="flex items-center gap-2">Playback <input type="range" min={-0.5} max={1} step={0.01} value={speed} onChange={(e) => setSpeed(Number(e.target.value))} className="w-28 accent-[#2563EB]" /><span className="num w-14">{speed < 0 ? "rewind " : ""}{Math.abs(speed).toFixed(2)}×</span></label>
+              <label className="flex items-center gap-2">RPM <input type="range" min={600} max={9000} step={100} value={rpm} onChange={(e) => setRpm(Number(e.target.value))} className="w-32 accent-[#8c5f35]" /><span className="num w-12">{rpm}</span></label>
+              <label className="flex items-center gap-2">Playback <input type="range" min={-0.5} max={1} step={0.01} value={speed} onChange={(e) => setSpeed(Number(e.target.value))} className="w-28 accent-[#8c5f35]" /><span className="num w-14">{speed < 0 ? "rewind " : ""}{Math.abs(speed).toFixed(2)}×</span></label>
               <span className="num text-steel">θ = {readout.toFixed(0)}°</span>
             </div>
             {engine && (
@@ -357,7 +357,7 @@ function ComponentPanel({ part, notes, engineLabel, depth, setDepth, onIsolate, 
       <p className="mt-3 text-[14px] leading-relaxed">{depth === "beginner" ? d.beginner : d.engineering}</p>
       {part.note && <p className="mt-3 rounded-md border border-[#f3d9b5] bg-[#fff7ed] p-2 text-[12px] text-amber">{part.note}</p>}
       {specific.length > 0 && (
-        <div className="mt-4 rounded-md border border-[#cfe0ff] bg-ice p-3">
+        <div className="mt-4 rounded-md border border-[#e3d3bf] bg-ice p-3">
           <p className="eyebrow mb-1 text-signal-deep">This vehicle (from sourced data)</p>
           <ul className="space-y-1 text-[12px]">{specific.map((s) => <li key={s}>{s}</li>)}</ul>
         </div>

@@ -55,3 +55,22 @@ export const FIELD_LABEL: Record<string, string> = {
   "weightDistribution": "Weight distribution (F/R)", "zeroTo100s": "0–100 km/h (s)", "topSpeedKmh": "Top speed (km/h)", "powerKw": "Power (kW)", "torqueNm": "Torque (N·m)",
   "fuelTankL": "Fuel tank (L)", "brakes.front.": "Front brakes",
 };
+
+export interface RenderView { src: string; category: "exterior" | "engineering"; view: string; caption: string }
+const VIEW_CAPTION: Record<string, string> = {
+  "exterior-front-three-quarter": "Front three-quarter", "exterior-rear-three-quarter": "Rear three-quarter", "exterior-side": "Side elevation",
+  "exterior-top": "Plan view", "engineering-exploded": "Exploded view", "engineering-powertrain": "Powertrain, body removed", "engineering-chassis-top": "Chassis and packaging, from above",
+};
+/** Original Anatomotive Blender renders listed in public/assets/vehicles/<marque>/<model>/manifest.json. */
+export async function rendersOf(slug: string): Promise<RenderView[]> {
+  const { readFile } = await import("node:fs/promises");
+  const { join } = await import("node:path");
+  const [marque, ...rest] = slug.split("-");
+  const dir = `/assets/vehicles/${marque}/${rest.join("-")}`;
+  try {
+    const m = JSON.parse(await readFile(join(process.cwd(), "public", dir, "manifest.json"), "utf8")) as { views: { file: string; category: "exterior" | "engineering"; view: string }[] };
+    return m.views.map((v) => ({ src: `${dir}/${v.file}`, category: v.category, view: v.view, caption: VIEW_CAPTION[v.view] ?? v.view }));
+  } catch {
+    return [];
+  }
+}

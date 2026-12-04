@@ -2,16 +2,16 @@
 
 /* ───────── Anatomotive design system: porcelain, platinum, graphite, one restrained blue ───────── */
 @theme {
-  --color-porcelain: #f8f9fb;
-  --color-white: #ffffff;
-  --color-platinum: #e5e7eb;
-  --color-platinum-2: #d4d6db;
-  --color-titanium: #a1a1aa;
-  --color-steel: #6b6e76;
-  --color-graphite: #171717;
-  --color-ice: #eaf2ff;
-  --color-signal: #2563eb;
-  --color-signal-deep: #1d4ed8;
+  --color-porcelain: #f3f1ec; /* warm off-white */
+  --color-white: #fdfcfa;
+  --color-platinum: #e2ded6; /* warm silver hairline */
+  --color-platinum-2: #cdc8bd;
+  --color-titanium: #a29d93;
+  --color-steel: #6c6861;
+  --color-graphite: #222326; /* graphite, not black */
+  --color-ice: #f1e9de;
+  --color-signal: #8c5f35; /* burnished bronze: the one accent */
+  --color-signal-deep: #6b4524;
   --color-amber: #b45309; /* reserved for data warnings (conflicts), never decoration */
 
   --font-sans: "Inter Tight Variable", "Inter Tight", ui-sans-serif, system-ui, sans-serif;

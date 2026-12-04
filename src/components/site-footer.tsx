@@ -8,7 +8,7 @@ const COLS: [string, [string, string][]][] = [
 
 export function SiteFooter() {
   return (
-    <footer className="bg-[#0b0b0c] text-white">
+    <footer className="bg-[#1c1d20] text-white">
       <div className="mx-auto grid max-w-[1440px] gap-12 px-5 py-16 md:px-8 lg:grid-cols-[1.4fr_repeat(3,1fr)]">
         <div>
           <p className="display text-[34px] leading-none">Anatomotive</p>

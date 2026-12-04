@@ -9,7 +9,8 @@ import { Gallery, Credit } from "@/components/cars/gallery";
 import { Reveal } from "@/components/reveal";
 import { CompareButton } from "@/components/cars/compare-tray";
 import { MiniCard } from "@/components/cars/card";
-import { engineeringOf } from "@/lib/engineering";
+import { engineeringOf, rendersOf } from "@/lib/engineering";
+import { GalleryTabs } from "@/components/cars/gallery-tabs";
 import { ExplodedViewLazy } from "@/components/exploded/lazy";
 import { ResearchTable } from "@/components/exploded/research-table";
 
@@ -37,16 +38,17 @@ export default async function CarPage({ params }: PageProps<"/cars/[slug]">) {
   const allRefs = [...new Set([...Object.values(c.figures).flatMap((f) => f?.refs ?? []), ...tested.flatMap(([, f]) => f.refs), ...c.engine.refs, ...c.engineering.flatMap((q) => q.refs), ...c.history.flatMap((q) => q.refs)])];
   const interiorPhotos = c.photos.filter((p) => p.view === "Interior");
   const eng = engineeringOf(c.slug);
-  const sections = [["overview", "Overview"], ["performance", "Performance"], ...(eng ? [["exploded", "Exploded view"]] : []), ["engineering", "Engineering"], ["interior", "Interior"], ...(c.photos.length ? [["gallery", "Gallery"]] : []), ["specifications", "Specifications"], ["sources", "Sources"]];
+  const renders = eng ? await rendersOf(c.slug) : [];
+  const sections = [["performance", "Specifications"], ["engineering", "Anatomy"], ...(eng ? [["exploded", "Exploded view"]] : []), ...(c.photos.length || renders.length ? [["gallery", "Gallery"]] : []), ["interior", "Interior"], ["history", "History"], ["sources", "Sources"]];
 
   return (
     <article>
       {/* ── Hero ── */}
-      <header className="relative isolate overflow-hidden bg-[#0b0b0c] text-white">
+      <header className="relative isolate overflow-hidden bg-[#1c1d20] text-white">
         {lead ? (
           <div className="absolute inset-0 -z-10">
             <Image src={lead.src} alt={`${c.name}: ${lead.caption}`} fill priority sizes="100vw" placeholder="blur" blurDataURL={lead.blur} className="object-cover animate-[hero-zoom_14s_var(--ease-precise)_both] motion-reduce:animate-none" />
-            <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(11,11,12,0.35)_0%,rgba(11,11,12,0)_30%,rgba(11,11,12,0.15)_55%,rgba(11,11,12,0.92)_100%)]" />
+            <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(28,29,32,0.35)_0%,rgba(28,29,32,0)_30%,rgba(28,29,32,0.15)_55%,rgba(28,29,32,0.92)_100%)]" />
           </div>
         ) : <div className="absolute inset-0 -z-10 surface-grid opacity-[0.06]" />}
         <div className="mx-auto flex min-h-[min(88svh,920px)] max-w-[1440px] flex-col justify-end px-5 pb-10 pt-28 md:px-8">
@@ -57,7 +59,10 @@ export default async function CarPage({ params }: PageProps<"/cars/[slug]">) {
           <p className="eyebrow !text-white/70">{c.marque} · {CATEGORY_LABEL[c.category]} · {c.status}</p>
           <h1 className="display mt-3 max-w-5xl text-[clamp(3rem,9vw,8.5rem)] leading-[0.92]">{c.name.replace(c.marque + " ", "")}</h1>
           <div className="mt-6 flex flex-wrap items-end justify-between gap-6">
-            <p className="max-w-xl text-[15px] leading-relaxed text-white/80">{c.production ? <>Production: {c.production}</> : "Production dates not yet confirmed."}</p>
+            <div className="max-w-xl">
+              <p className="text-[15px] leading-relaxed text-white/85">{c.summary.split("\n\n")[0].split(/(?<=\.)\s/)[0]}</p>
+              <p className="mt-2 text-[13px] text-white/60">{c.production ? <>Production: {c.production}</> : "Production dates not yet confirmed."}</p>
+            </div>
             {lead && <p className="max-w-md text-right text-[11px] text-white/55"><Credit p={lead} /></p>}
           </div>
         </div>
@@ -75,7 +80,7 @@ export default async function CarPage({ params }: PageProps<"/cars/[slug]">) {
       </div>
 
       {/* ── Key figures ── */}
-      <section aria-label="Key figures" className="bg-[#0b0b0c] text-white">
+      <section aria-label="Key figures" className="bg-[#1c1d20] text-white">
         <div className="mx-auto max-w-[1440px] px-5 py-12 md:px-8">
           <dl className="grid grid-cols-2 gap-x-6 gap-y-8 md:grid-cols-3 lg:grid-cols-6">
             {([["powerKw", "Power"], ["torqueNm", "Torque"], [c.figures.zeroTo100s ? "zeroTo100s" : "zeroTo60mphS", c.figures.zeroTo100s || !c.figures.zeroTo60mphS ? "0–100 km/h" : "0–60 mph"], ["topSpeedKmh", "Top speed"], ["massKg", "Weight"]] as [FigureKey, string][]).map(([k, l]) => (
@@ -89,32 +94,18 @@ export default async function CarPage({ params }: PageProps<"/cars/[slug]">) {
               <dd className="mt-3">{pw ? <><span className="num text-[clamp(1.8rem,3.2vw,2.6rem)] leading-none">{pw.psPerTonne}</span><span className="ml-1 text-[14px] text-white/60">PS/t</span><p className="mt-1 text-[11px] text-white/45">Computed from the figures shown{pw.massNote ? ` (${pw.massNote.split(".")[0].toLowerCase()})` : ""}</p></> : <span className="text-[13px] italic text-white/45">Needs power and weight</span>}</dd>
             </div>
           </dl>
+          <dl className="mt-10 grid grid-cols-2 gap-x-6 gap-y-6 border-t border-white/15 pt-6 text-[14px] md:grid-cols-4">
+            {[["Engine", c.engine.text], ["Transmission", c.transmission], ["Drivetrain", c.drivetrain], ["Category", CATEGORY_LABEL[c.category]]].map(([k, v]) => (
+              <div key={k}><dt className="eyebrow !text-white/50">{k}</dt><dd className="mt-1.5 leading-snug text-white/90">{v || <span className="italic text-white/45">Not yet confirmed</span>}</dd></div>
+            ))}
+          </dl>
           <div className="mt-8"><ClaimLegend tone="dark" /></div>
         </div>
       </section>
 
       <div className="mx-auto max-w-[1440px] px-5 md:px-8">
-        {/* ── Overview ── */}
-        <Block id="overview" eyebrow="Overview" title="The car">
-          <div className="grid gap-12 lg:grid-cols-[1fr_380px]">
-            <div>
-              {c.research && <p className="mb-5 max-w-3xl border-l-2 border-signal pl-4 text-[13px] leading-relaxed text-steel">The background text on this page describes the wider {c.article.title} family, because no separate encyclopedia article exists for this derivative. All figures and specifications shown for the {c.name} come from the cited manufacturer sources.</p>}
-              {c.summary.split("\n\n").map((p, i) => <p key={i} className={`max-w-3xl leading-relaxed ${i === 0 ? "text-[19px] text-graphite" : "mt-4 text-[15px] text-steel"}`}>{p}</p>)}
-              <p className="mt-4 text-[11px] text-steel">Excerpt from <a className="underline" href={`${c.article.url}?oldid=${c.article.revid}`} target="_blank" rel="noreferrer">“{c.article.title}”</a> on Wikipedia, CC BY-SA 4.0.</p>
-              {c.history.length > 0 && <Quotes title="Historical background" quotes={c.history} />}
-            </div>
-            <dl className="self-start border-t border-platinum text-[14px]">
-              {[["Manufacturer", c.marque], ["Category", CATEGORY_LABEL[c.category]], ["Status", c.status], ["Production", c.production], ["Body style", c.bodyStyle], ["Layout", c.layout], ["Designer", c.designer], ["Assembly", c.assembly], ["Predecessor", c.predecessor], ["Successor", c.successor]].map(([k, v]) => (
-                <div key={k} className="grid grid-cols-[120px_1fr] gap-3 border-b border-platinum py-2.5">
-                  <dt className="text-steel">{k}</dt><dd>{v || <span className="text-[12px] italic text-titanium">Not yet confirmed</span>}</dd>
-                </div>
-              ))}
-            </dl>
-          </div>
-        </Block>
-
         {/* ── Performance ── */}
-        <Block id="performance" eyebrow="Performance" title="What it does">
+        <Block id="performance" eyebrow="Specifications" title="Performance">
           <p className="eyebrow mb-3">Published figures</p>
           <FigTable c={c} keys={["powerKw", "torqueNm", "zeroTo100s", "zeroTo60mphS", "zeroTo200s", "topSpeedKmh", "massKg"]} />
           {tested.length > 0 && (
@@ -137,15 +128,12 @@ export default async function CarPage({ params }: PageProps<"/cars/[slug]">) {
           </p>
         </Block>
 
-        {eng && (
-          <Block id="exploded" eyebrow="Exploded view" title="Take it apart">
-            <ExplodedViewLazy slug={c.slug} name={c.name} eng={eng} />
-            <p className="mt-3 max-w-3xl text-[12px] leading-relaxed text-steel">Built in Blender from this car&apos;s sourced engineering record: the cylinder layout, turbo and motor count, gearbox, radiator positions, brake sizes, wing type and dimensions follow the cited sources below. Body shapes are proportional massing rather than the production surfaces, and any part whose placement is not published is marked as a placeholder.</p>
-          </Block>
-        )}
+        <Block id="specifications" eyebrow="Specifications" title="Dimensions">
+          <FigTable c={c} keys={["displacementCc", "lengthMm", "widthMm", "heightMm", "wheelbaseMm"]} />
+        </Block>
 
         {/* ── Engineering ── */}
-        <Block id="engineering" eyebrow="Engineering" title="How it works">
+        <Block id="engineering" eyebrow="Anatomy" title="How it is built">
           {eng && (
             <div className="mb-12">
               <p className="eyebrow mb-3">Engineering record · {Object.keys(eng.fields).length} sourced facts</p>
@@ -169,21 +157,42 @@ export default async function CarPage({ params }: PageProps<"/cars/[slug]">) {
           </Reveal>
         </Block>
 
+        {eng && (
+          <Block id="exploded" eyebrow="Exploded view" title="Take it apart">
+            <ExplodedViewLazy slug={c.slug} name={c.name} eng={eng} />
+            <p className="mt-3 max-w-3xl text-[12px] leading-relaxed text-steel">Built in Blender from this car&apos;s sourced engineering record: the cylinder layout, turbo and motor count, gearbox, radiator positions, brake sizes, wing type and dimensions follow the cited sources below. Body shapes are proportional massing rather than the production surfaces, and any part whose placement is not published is marked as a placeholder.</p>
+          </Block>
+        )}
+
+        {(c.photos.length > 0 || renders.length > 0) && (
+          <Block id="gallery" eyebrow="Gallery" title="Gallery">
+            <GalleryTabs photos={c.photos} renders={renders} name={c.name} />
+          </Block>
+        )}
+
         {/* ── Interior ── */}
         <Block id="interior" eyebrow="Interior" title="Inside">
           {c.interior.length > 0 ? <Quotes quotes={c.interior} /> : <p className="max-w-2xl text-[14px] text-steel">Interior, infotainment and driver-assistance details for this car have not been confirmed from our sources yet, so nothing is shown rather than a guess.</p>}
           {interiorPhotos.length > 0 && <div className="mt-6 max-w-3xl"><Gallery photos={interiorPhotos} name={c.name} /></div>}
         </Block>
 
-        {c.photos.length > 0 && (
-          <Block id="gallery" eyebrow="Gallery" title={`${c.photos.length} photographs`}>
-            <Gallery photos={c.photos} name={c.name} />
-            <p className="mt-3 text-[11px] text-steel">Freely licensed photographs from Wikimedia Commons, credited to their authors. They are not Anatomotive originals and not manufacturer press images. View labels come from each photo&apos;s own title or description.</p>
-          </Block>
-        )}
-
-        <Block id="specifications" eyebrow="Specifications" title="Technical data">
-          <FigTable c={c} keys={["displacementCc", "lengthMm", "widthMm", "heightMm", "wheelbaseMm"]} />
+        {/* ── Overview ── */}
+        <Block id="history" eyebrow="History" title="Story and context">
+          <div className="grid gap-12 lg:grid-cols-[1fr_380px]">
+            <div>
+              {c.research && <p className="mb-5 max-w-3xl border-l-2 border-signal pl-4 text-[13px] leading-relaxed text-steel">The background text on this page describes the wider {c.article.title} family, because no separate encyclopedia article exists for this derivative. All figures and specifications shown for the {c.name} come from the cited manufacturer sources.</p>}
+              {c.summary.split("\n\n").map((p, i) => <p key={i} className={`max-w-3xl leading-relaxed ${i === 0 ? "text-[19px] text-graphite" : "mt-4 text-[15px] text-steel"}`}>{p}</p>)}
+              <p className="mt-4 text-[11px] text-steel">Excerpt from <a className="underline" href={`${c.article.url}?oldid=${c.article.revid}`} target="_blank" rel="noreferrer">“{c.article.title}”</a> on Wikipedia, CC BY-SA 4.0.</p>
+              {c.history.length > 0 && <Quotes title="Historical background" quotes={c.history} />}
+            </div>
+            <dl className="self-start border-t border-platinum text-[14px]">
+              {[["Manufacturer", c.marque], ["Category", CATEGORY_LABEL[c.category]], ["Status", c.status], ["Production", c.production], ["Body style", c.bodyStyle], ["Layout", c.layout], ["Designer", c.designer], ["Assembly", c.assembly], ["Predecessor", c.predecessor], ["Successor", c.successor]].map(([k, v]) => (
+                <div key={k} className="grid grid-cols-[120px_1fr] gap-3 border-b border-platinum py-2.5">
+                  <dt className="text-steel">{k}</dt><dd>{v || <span className="text-[12px] italic text-titanium">Not yet confirmed</span>}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
         </Block>
 
         <Block id="sources" eyebrow="Sources" title="Where this comes from">

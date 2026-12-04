@@ -31,7 +31,7 @@ export default async function AnatomyPage({ params }: PageProps<"/vehicles/[slug
         <Link href={`/vehicles/${v.slug}`} className="text-steel hover:text-graphite">← {v.name}</Link>
         <span className="text-titanium">/</span>
         <span>Anatomy laboratory</span>
-        <span className="ml-auto rounded-full border border-[#cfe0ff] bg-ice px-2 py-0.5 text-[11px] text-signal-deep">{acc.title}</span>
+        <span className="ml-auto rounded-full border border-[#e3d3bf] bg-ice px-2 py-0.5 text-[11px] text-signal-deep">{acc.title}</span>
       </div>
       <Studio
         model={model}

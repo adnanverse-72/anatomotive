@@ -26,7 +26,7 @@ export default async function CarAnatomyPage({ params }: PageProps<"/cars/[slug]
         <Link href={`/cars/${c.slug}`} className="text-steel hover:text-graphite">← {c.name}</Link>
         <span className="text-titanium">/</span>
         <span>Anatomy laboratory</span>
-        <span className="ml-auto rounded-full border border-[#cfe0ff] bg-ice px-2 py-0.5 text-[11px] text-signal-deep">Representative illustration · {accuracy.short}</span>
+        <span className="ml-auto rounded-full border border-[#e3d3bf] bg-ice px-2 py-0.5 text-[11px] text-signal-deep">Representative illustration · {accuracy.short}</span>
       </div>
       <Studio model={model} notes={notes} />
     </>

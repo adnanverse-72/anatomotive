@@ -66,7 +66,7 @@ function Model({ url, prog, hidden, selected, onSelect, run, ev }: {
       for (const m of p.meshes) {
         const mat = m.material as THREE.MeshStandardMaterial;
         if (!mat.emissive) continue;
-        mat.emissive.set(on ? "#2563eb" : "#000000");
+        mat.emissive.set(on ? "#8c5f35" : "#000000");
         mat.emissiveIntensity = on ? 0.55 : 0;
         const ghost = run && p.group === "body";
         mat.transparent = ghost || mat.userData.wasTransparent || m.name.startsWith("body-glass");
@@ -203,7 +203,7 @@ export default function ExplodedView({ slug, name, eng, url: urlProp }: { slug: 
           <button type="button" onClick={() => go(1)} className={`rounded-full border px-3 py-1.5 ${shown > 0.99 ? "border-graphite" : "border-platinum"}`}>Exploded</button>
           <label className="flex min-w-[160px] flex-1 items-center gap-2">
             <span className="sr-only">Explosion progress</span>
-            <input type="range" min={0} max={1} step={0.005} value={shown} onChange={(e) => scrub(Number(e.target.value))} className="w-full accent-[#2563eb]" />
+            <input type="range" min={0} max={1} step={0.005} value={shown} onChange={(e) => scrub(Number(e.target.value))} className="w-full accent-[#8c5f35]" />
             <span className="num w-9 text-right text-steel">{Math.round(shown * 100)}%</span>
           </label>
           <button type="button" onClick={() => setRun((r) => !r)} className={`rounded-full border px-3 py-1.5 ${run ? "border-signal bg-ice text-signal-deep" : "border-platinum"}`}>
