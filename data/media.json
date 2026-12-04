@@ -1112,5 +1112,65 @@
    "modified": false,
    "note": "Resized and converted to WebP by Anatomotive"
   }
+ ],
+ "bugatti-tourbillon": [
+  {
+   "src": "/media/bugatti-tourbillon/2.webp",
+   "width": 1600,
+   "height": 1068,
+   "blur": "data:image/webp;base64,UklGRrgAAABXRUJQVlA4IKwAAABwBACdASoYABAAPu1iqU2ppaOiMAgBMB2JZQAD5aIv+lmmtSWIMpEmLL1aAADNxlYfQvWlUebh5ujg0WbJ62+YRfwaXXTzsEeSHiLNzW0vv2Hm7Zzggo3sWbki368+sywBaOpL++ATn38tfm7BbJc/Tr/onUx9XSbngd8CQoVEI/GGSWWWch3Bo+UfcQPZJU/5SptbjnpjNzsguEVQAYJfVr8Sgafux5M4PwAA",
+   "view": "Exterior",
+   "caption": "Bugatti Tourbillon",
+   "author": "Francisco Antunes from Manchester, United Kingdom",
+   "licence": "CC BY 2.0",
+   "filePage": "https://commons.wikimedia.org/wiki/File:Bugatti_Tourbillon_(53865256200).jpg",
+   "lead": false,
+   "modified": false,
+   "note": "Resized and converted to WebP by Anatomotive"
+  },
+  {
+   "src": "/media/bugatti-tourbillon/3.webp",
+   "width": 1600,
+   "height": 939,
+   "blur": "data:image/webp;base64,UklGRroAAABXRUJQVlA4IK4AAAAQBACdASoYAA4APu1iqU2ppaOiMAgBMB2JQBdgMWvRibCwlNLEU9xxKAD+g1MRC2bVRZSk95CLfpZl9WUNtEfKlrI1ZEmn844KlLw+1LfMKEexiA0r0l7gixr2+K/ejSwo/0HdJUUX3s1v7od/mRE+KjTiN7srmW2V1h2S2vODEol0tkOH3vLhB4+GfjZL2uNdi6q3seIx64t35LdZQHd9NZa4rspZUhy8kj8TgAA=",
+   "view": "Exterior",
+   "caption": "A 2024 Bugatti Tourbillon; taken at the 2024 Goodwood Festival of Speed.",
+   "author": "MrWalkr",
+   "licence": "CC BY-SA 4.0",
+   "filePage": "https://commons.wikimedia.org/wiki/File:Bugatti_Tourbillon.jpg",
+   "lead": false,
+   "modified": false,
+   "note": "Resized and converted to WebP by Anatomotive"
+  }
+ ],
+ "bugatti-divo": [
+  {
+   "src": "/media/bugatti-divo/1.webp",
+   "width": 1600,
+   "height": 900,
+   "blur": "data:image/webp;base64,UklGRrwAAABXRUJQVlA4ILAAAADwAwCdASoYAA4APu1iqU2ppaOiMAgBMB2JYwC7ABnk1EopPlQ9x4QgAP7l+AuJ7q7xyYw5NomgyxYAsnrCPtVVh29eT4s0MAQBOPSZiCKtdrSjtwaGIk05FTpO/gfv0s92QgcwVTIbzi6+gz9WK5gnLybw6YK19STTF3n1Yrk4335Ye67QxCD0SM8Q2rwDCRjW3UkOVfDf8Njf+cgCgPFtEEaLGuEIoSLNf+/wDgAAAA==",
+   "view": "Engine",
+   "caption": "Bugatti Divo at Geneva International Motor Show 2019, Le Grand-Saconnex",
+   "author": "Matti Blume",
+   "licence": "CC BY-SA 4.0",
+   "filePage": "https://commons.wikimedia.org/wiki/File:Bugatti_Divo,_GIMS_2019,_Le_Grand-Saconnex_(GIMS0029).jpg",
+   "lead": false,
+   "modified": false,
+   "note": "Resized and converted to WebP by Anatomotive"
+  },
+  {
+   "src": "/media/bugatti-divo/2.webp",
+   "width": 1600,
+   "height": 900,
+   "blur": "data:image/webp;base64,UklGRqwAAABXRUJQVlA4IKAAAABwBACdASoYAA4APu1iqU2ppaOiMAgBMB2JYwCdAYw6oUfL+9kqShyT4PN1AAD+M0N1vuva0Um9Y1QaW+BorDZjEODmReWtxFQoVd7zv9gPe8fkiD9C83NyHsdt4q98+kWI5zrWZJsbFqyWGxCq9abwODDn48zgE4x+2lINUYI/CNHp8B/A9BOMKm+7c5HbkaLq2p7S8Mb7LZp7qwlBgAAA",
+   "view": "Engine",
+   "caption": "Bugatti Divo at Geneva International Motor Show 2019, Le Grand-Saconnex",
+   "author": "Matti Blume",
+   "licence": "CC BY-SA 4.0",
+   "filePage": "https://commons.wikimedia.org/wiki/File:Bugatti_Divo,_GIMS_2019,_Le_Grand-Saconnex_(GIMS9981).jpg",
+   "lead": false,
+   "modified": false,
+   "note": "Resized and converted to WebP by Anatomotive"
+  }
  ]
 }
