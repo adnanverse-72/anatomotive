@@ -7,6 +7,8 @@ import { labMeta } from "../../src/lib/lab/meta";
 
 const OUT = process.argv[2] ?? "/tmp/claude-0/preview-out";
 mkdirSync(join(OUT, "l"), { recursive: true });
+// The lab's reflection environment (a CC0 studio HDRI) as base64, so the preview needs no extra file type.
+writeFileSync(join(OUT, "l", "env.json"), JSON.stringify({ hdr: readFileSync("public/lab/env/studio.hdr").toString("base64") }));
 for (const lab of LABS) {
   const meta = labMeta(lab);
   const glb = (u: string) => readFileSync(join("public", u)).toString("base64");

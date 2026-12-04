@@ -61,6 +61,9 @@
         labs.set(slug, d.meta);
       }
       const meta = labs.get(slug);
+      if (!window.__LAB_ENV__) {
+        try { window.__LAB_ENV__ = "data:application/hdr;base64," + (await json("l/env.json")).hdr; } catch { /* lights only */ }
+      }
       for (const h of holders) {
         const box = document.createElement("div");
         const tab = h.getAttribute("data-lab-viewer") === "engine" ? "engine" : "vehicle";

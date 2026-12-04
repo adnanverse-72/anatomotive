@@ -5,7 +5,7 @@
 #
 # Frames: rig coordinates are x forward, y up, z left. Blender is Z-up: (x, y, z) -> (x, -z, y).
 # The glTF exporter's +Y-up conversion maps that back to the rig frame exactly.
-import bpy, bmesh, json, math, sys, os
+import bpy, bmesh, json, math, sys, os, importlib.util
 from mathutils import Vector, Matrix, Quaternion
 
 argv = sys.argv[sys.argv.index("--") + 1:]
@@ -67,6 +67,25 @@ def material(key):
         except Exception:
             pass
     _mat_cache[key] = m
+    return m
+
+def new_mat(name, col, metal=0.0, rough=0.5, coat=0.0, emit=None, strength=0.0, alpha=1.0):
+    """A named material for detailed bodies (scripts/lab/bodies/<slug>.py)."""
+    if name in _mat_cache:
+        return _mat_cache[name]
+    m = bpy.data.materials.new(name)
+    m.use_nodes = True
+    bsdf = m.node_tree.nodes.get("Principled BSDF")
+    bsdf.inputs["Base Color"].default_value = hex_rgb(col)
+    bsdf.inputs["Metallic"].default_value = metal
+    bsdf.inputs["Roughness"].default_value = rough
+    if coat:
+        bsdf.inputs["Coat Weight"].default_value = coat
+        bsdf.inputs["Coat Roughness"].default_value = 0.03
+    if emit:
+        bsdf.inputs["Emission Color"].default_value = hex_rgb(emit)
+        bsdf.inputs["Emission Strength"].default_value = strength
+    _mat_cache[name] = m
     return m
 
 # ───────────────────────── mesh builders (rig frame) ─────────────────────────
@@ -386,8 +405,32 @@ scene = bpy.context.scene
 root = bpy.data.objects.new(rig["id"], None)
 scene.collection.objects.link(root)
 objs = {}
-FULL = body_full(rig["body"]) if rig.get("body") else None
+# A car may ship a detailed body: scripts/lab/bodies/<slug>.py with body() and overrides().
+DETAIL = os.path.join(os.path.dirname(os.path.abspath(__file__)), "bodies", rig.get("slug", "") + ".py")
+OVR = {}
+if rig["id"] == "vehicle" and os.path.exists(DETAIL):
+    spec = importlib.util.spec_from_file_location("detail_body", DETAIL)
+    detail = importlib.util.module_from_spec(spec); spec.loader.exec_module(detail)
+    FULL, surf = detail.body(C, material, new_mat)
+    OVR = detail.overrides(rig, surf, new_mat)
+    print("DETAILED BODY", DETAIL, len(OVR), "overrides")
+else:
+    FULL = body_full(rig["body"]) if rig.get("body") else None
 for part in rig["parts"]:
+    if part["id"] in OVR:
+        bm, mats_o, axis = (OVR[part["id"]] + (False,))[:3]
+        if axis:
+            bm.transform(rot_to(part.get("dir"), part.get("roll", 0)))
+        bm.transform(C)
+        me = bpy.data.meshes.new(part["id"])
+        bm.to_mesh(me); bm.free()
+        for m_ in mats_o: me.materials.append(m_)
+        ob = bpy.data.objects.new(part["id"], me)
+        ob.location = C @ Vector(part["pos"])
+        ob.parent = root
+        scene.collection.objects.link(ob)
+        objs[part["id"]] = ob
+        continue
     if part["prim"]["t"] == "panel":
         me = body_panel(FULL, part["prim"], part["id"])
         ob = bpy.data.objects.new(part["id"], me)
@@ -459,13 +502,24 @@ if RENDER_DIR and VIEWS:
         scene.cycles.device = "GPU"
     except Exception as e:
         print("GPU unavailable", e)
-    scene.cycles.samples = 96
+    scene.cycles.samples = int(os.environ.get("SAMPLES", 96))
     scene.cycles.use_denoising = True
     scene.render.film_transparent = False
     scene.view_settings.view_transform = "AgX"
     scene.view_settings.look = "AgX - Medium High Contrast"
     world = bpy.data.worlds.new("w"); scene.world = world; world.use_nodes = True
     bg = world.node_tree.nodes["Background"]; bg.inputs[0].default_value = (0.82, 0.8, 0.77, 1); bg.inputs[1].default_value = 0.55
+    hdr = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "public", "lab", "env", "studio.hdr")
+    if os.path.exists(hdr):
+        # Reflections from a CC0 studio HDRI; the camera still sees the plain warm-grey backdrop.
+        nt = world.node_tree
+        env = nt.nodes.new("ShaderNodeTexEnvironment"); env.image = bpy.data.images.load(hdr)
+        bg2 = nt.nodes.new("ShaderNodeBackground"); bg2.inputs[1].default_value = 0.7
+        nt.links.new(env.outputs[0], bg2.inputs[0])
+        lp = nt.nodes.new("ShaderNodeLightPath"); mix = nt.nodes.new("ShaderNodeMixShader")
+        nt.links.new(lp.outputs["Is Camera Ray"], mix.inputs[0])
+        nt.links.new(bg2.outputs[0], mix.inputs[1]); nt.links.new(bg.outputs[0], mix.inputs[2])
+        nt.links.new(mix.outputs[0], nt.nodes["World Output"].inputs[0])
     # floor: warm grey studio cyclorama
     bpy.ops.mesh.primitive_plane_add(size=60, location=(0, 0, 0))
     floor = bpy.context.active_object
@@ -489,6 +543,11 @@ if RENDER_DIR and VIEWS:
     R = {
         "hero": ((5.6, 1.15, 4.9), (0, 0.45, 0), 55, 0, (2400, 1350)),
         "front34": ((5.2, 1.35, 4.2), (0, 0.5, 0), 50, 0, (2000, 1250)),
+        "front34-low": ((4.3, 0.62, 3.3), (0.35, 0.52, 0), 36, 0, (2000, 1125)),
+        "side-right": ((0, 0.75, -8.6), (0, 0.55, 0), 60, 0, (2000, 1000)),
+        "detail-wheel": ((2.45, 0.5, 2.35), (1.285, 0.36, 0.84), 50, 0, (1600, 1000)),
+        "detail-lamps": ((3.7, 0.95, 1.7), (2.1, 0.48, 0.55), 55, 0, (1600, 1000)),
+        "detail-aero": ((-4.3, 0.55, -2.7), (-1.9, 0.45, 0), 42, 0, (1600, 1000)),
         "rear34": ((-5.0, 1.5, 4.4), (0, 0.5, 0), 50, 0, (2000, 1250)),
         "side": ((0, 0.75, 8.6), (0, 0.55, 0), 60, 0, (2000, 1000)),
         "front": ((8.5, 0.8, 0), (0, 0.55, 0), 85, 0, (1600, 1000)),
@@ -511,6 +570,7 @@ if RENDER_DIR and VIEWS:
             floor.location.z = -0.32 if rig.get("kin") else 0
         cam.location = C @ Vector(cp); tgt.location = C @ Vector(tg); cam_d.lens = lens
         scene.render.resolution_x, scene.render.resolution_y = res
+        scene.render.resolution_percentage = int(os.environ.get("RES_PCT", 100))
         scene.render.filepath = os.path.join(RENDER_DIR, view + ".png")
         bpy.ops.render.render(write_still=True)
         print("RENDERED", view)

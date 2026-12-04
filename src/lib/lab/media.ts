@@ -23,7 +23,7 @@ export const manifestUrl = (slug: string) => (DIR[slug] ? `/assets/vehicles/${DI
 export function renderPhotos(slug: string, name: string): (Photo & { tab: string })[] {
   const m = renderManifest(slug);
   if (!m) return [];
-  const tab = (v: RenderView) => (v.folder === "engineering" ? (v.id === "exploded" ? "details" : "engine") : v.id === "hero" ? "cinematic" : v.folder);
+  const tab = (v: RenderView) => (v.folder === "engineering" ? (v.id === "exploded" ? "details" : "engine") : v.id === "hero" ? "cinematic" : v.id.startsWith("detail-") ? "details" : v.folder);
   return m.views.filter((v) => v.qc.automated === "pass").map((v) => ({
     src: v.src, width: v.width, height: v.height, blur: v.blur, view: v.caption, caption: `${name}, conceptual model: ${v.caption.toLowerCase()}`,
     author: "Anatomotive", licence: "render", filePage: manifestUrl(slug)!, lead: false, note: "Rendered in Blender from Anatomotive's conceptual 3D model. Not a photograph.",

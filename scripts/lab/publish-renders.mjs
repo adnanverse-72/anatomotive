@@ -22,6 +22,8 @@ const PLAN = {
 };
 const CAPTION = {
   hero: "Studio three-quarter view", front34: "Front three-quarter", rear34: "Rear three-quarter", side: "Profile", front: "Front", rear: "Rear", top: "Plan view",
+  "front34-low": "Low front three-quarter", "side-right": "Profile, right side", "detail-wheel": "Wheel, tyre and brake caliper",
+  "detail-lamps": "Headlamp, bonnet vents and front intake", "detail-aero": "Tail, exhaust and rear diffuser",
   exploded: "Exploded vehicle: body, chassis, powertrain and running gear separated", engine: "Engine / powertrain", "engine-exploded": "Engine / powertrain, exploded",
 };
 
@@ -66,7 +68,7 @@ for (const [slug, [marque, model, name]] of Object.entries(VEHICLES)) {
     provenance: {
       type: "render",
       statement: "Rendered by Anatomotive in Blender (Cycles) from its own conceptual 3D model of this car. The model is built from published dimensions, specifications and reference photographs. It is not a photograph, not manufacturer imagery and not manufacturer CAD data.",
-      model: `/lab/${slug}/vehicle.glb`, engineModel: `/lab/${slug}/engine.glb`, renderer: "Blender Cycles, AgX view transform, studio area lights",
+      model: `/lab/${slug}/vehicle.glb`, engineModel: `/lab/${slug}/engine.glb`, renderer: "Blender Cycles, AgX view transform, studio area lights and a CC0 studio HDRI (Poly Haven) for reflections",
       generated: new Date().toISOString().slice(0, 10),
     },
     planned: Object.values(PLAN).flat().length, present: views.length, views, missing,

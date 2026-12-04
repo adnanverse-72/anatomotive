@@ -239,6 +239,12 @@ function CameraRig({ s }: { s: LabSceneState }) {
   return null;
 }
 
+// Reflection environment: a CC0 studio HDRI (public/lab/env). The in-Claude preview swaps in a data URL.
+function envFiles(): string {
+  const w = typeof window !== "undefined" ? (window as unknown as { __LAB_ENV__?: string }).__LAB_ENV__ : undefined;
+  return w ?? "/lab/env/studio.hdr";
+}
+
 export default function LabCanvas({ s }: { s: LabSceneState }) {
   const isEngine = !!s.rig.kin;
   const floorY = isEngine ? -0.3 : 0;
@@ -252,20 +258,19 @@ export default function LabCanvas({ s }: { s: LabSceneState }) {
       onCreated={({ gl }) => { gl.toneMapping = THREE.AgXToneMapping; }}
     >
       <color attach="background" args={["#e9e6e0"]} />
-      <ambientLight intensity={0.35} />
+      <ambientLight intensity={0.12} />
       <directionalLight position={[4, 7, 3]} intensity={1.6} castShadow shadow-mapSize={[2048, 2048]} shadow-camera-left={-5} shadow-camera-right={5} shadow-camera-top={5} shadow-camera-bottom={-5} />
-      <Environment resolution={256}>
-        <Lightformer form="rect" intensity={2.4} position={[0, 6, 0]} rotation-x={Math.PI / 2} scale={[12, 5, 1]} />
-        <Lightformer form="rect" intensity={1.2} position={[-7, 2, 0]} rotation-y={Math.PI / 2} scale={[10, 2, 1]} color="#f3ece2" />
-        <Lightformer form="rect" intensity={1.2} position={[7, 2, 0]} rotation-y={-Math.PI / 2} scale={[10, 2, 1]} />
-        <Lightformer form="rect" intensity={0.8} position={[0, 2, 8]} scale={[10, 2, 1]} />
+      <Environment files={envFiles()} resolution={512} environmentIntensity={0.55}>
+        <Lightformer form="rect" intensity={1.6} position={[0, 6, 0]} rotation-x={Math.PI / 2} scale={[12, 4, 1]} />
+        <Lightformer form="rect" intensity={0.9} position={[-7, 2, 0]} rotation-y={Math.PI / 2} scale={[10, 1.5, 1]} color="#f3ece2" />
+        <Lightformer form="rect" intensity={0.9} position={[7, 2, 0]} rotation-y={-Math.PI / 2} scale={[10, 1.5, 1]} />
       </Environment>
       <RigModel s={s} />
       {s.flows.map((f) => <FlowLine key={f.id} f={f} r={isEngine ? 0.005 : 0.012} />)}
       <ContactShadows position={[0, floorY + 0.001, 0]} opacity={0.42} scale={14} blur={2.2} far={3} />
       <mesh rotation-x={-Math.PI / 2} position={[0, floorY - 0.002, 0]} receiveShadow>
         <circleGeometry args={[14, 64]} />
-        <meshStandardMaterial color="#dedad2" roughness={0.6} metalness={0} />
+        <meshStandardMaterial color="#dedad2" roughness={0.6} metalness={0} envMapIntensity={0.25} />
       </mesh>
       <OrbitControls makeDefault enableDamping dampingFactor={0.08} minDistance={0.2} maxDistance={18} target={s.rig.camera.target} maxPolarAngle={Math.PI * 0.495} />
       <CameraRig s={s} />

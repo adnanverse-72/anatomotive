@@ -6,11 +6,11 @@
     "statement": "Rendered by Anatomotive in Blender (Cycles) from its own conceptual 3D model of this car. The model is built from published dimensions, specifications and reference photographs. It is not a photograph, not manufacturer imagery and not manufacturer CAD data.",
     "model": "/lab/ferrari-sf90-stradale/vehicle.glb",
     "engineModel": "/lab/ferrari-sf90-stradale/engine.glb",
-    "renderer": "Blender Cycles, AgX view transform, studio area lights",
+    "renderer": "Blender Cycles, AgX view transform, studio area lights and a CC0 studio HDRI (Poly Haven) for reflections",
     "generated": "2026-12-04"
   },
   "planned": 24,
-  "present": 10,
+  "present": 15,
   "views": [
     {
       "id": "hero",
@@ -18,14 +18,14 @@
       "src": "/assets/vehicles/ferrari/sf90-stradale/hero/hero.webp",
       "width": 2000,
       "height": 1125,
-      "blur": "data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAADwAQCdASoQAAkAA4BaJYgCdADM1PsVgEAA/mEQC9v8ax2VYu9Imcg0x0HLNpgv936Fr8feISP45gsWg5dmyl0dMLa5mdoK01MNtxc4AAAAAA==",
+      "blur": "data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAAAwAgCdASoQAAkAA4BaJQBOgMWWtp3SzaBuAAD+mPjkoQWeNb5zviFLA2EhBbKQlv+YSR464vmSXvn6VTtC6q5v1o2iMlXw2pJF8Hyzv8AAAA==",
       "caption": "Studio three-quarter view",
       "kind": "render",
       "qc": {
         "automated": "pass",
         "issues": [],
-        "contrast": 55,
-        "meanLuma": 162
+        "contrast": 64,
+        "meanLuma": 168
       }
     },
     {
@@ -34,14 +34,14 @@
       "src": "/assets/vehicles/ferrari/sf90-stradale/exterior/front34.webp",
       "width": 2000,
       "height": 1250,
-      "blur": "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAADwAQCdASoQAAoAA4BaJZACdADwfDUwYAAA/o+dYvrMPPqU8XVcutSKdOx2qZqNVohOdpgryjWiX9nynDKS28oNnmXd0IeQrqTlE5nTJUGkAAAA",
+      "blur": "data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAADwAQCdASoQAAoAA4BaJQBdgB9EOm8F8AAA/sdVLhAc6zlBrlFAIKw85GCEVwwYAShZKWI0sIqGDMfHq7uj9aBIYWp9DQ3a8BbRhdtgFZybeRWk/jTOAAAA",
       "caption": "Front three-quarter",
       "kind": "render",
       "qc": {
         "automated": "pass",
         "issues": [],
-        "contrast": 52,
-        "meanLuma": 164
+        "contrast": 60,
+        "meanLuma": 171
       }
     },
     {
@@ -50,14 +50,14 @@
       "src": "/assets/vehicles/ferrari/sf90-stradale/exterior/rear34.webp",
       "width": 2000,
       "height": 1250,
-      "blur": "data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAAAQAgCdASoQAAoAA4BaJYgCdADxNKlkNWgAAP6O/HR8pNTEGb1YhoeUZBu030YvbbEdc8PG/SS5tW6JcoARumpC6WwdOPLYpr7csI9x/hSAAA==",
+      "blur": "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAADQAQCdASoQAAoAA4BaJYwAAsVDjp7poAD+1LiCnpKFXSCG1JvodFvIgfi9lrc7z7icRwL4X9F84qrsyjf+XbsxMKYysAVI1T+0cPuzXPlfoAAA",
       "caption": "Rear three-quarter",
       "kind": "render",
       "qc": {
         "automated": "pass",
         "issues": [],
-        "contrast": 53,
-        "meanLuma": 163
+        "contrast": 59,
+        "meanLuma": 173
       }
     },
     {
@@ -66,14 +66,14 @@
       "src": "/assets/vehicles/ferrari/sf90-stradale/exterior/side.webp",
       "width": 2000,
       "height": 1000,
-      "blur": "data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAADwAQCdASoQAAgAA4BaJZACdAEVTLSm6SAA999Xc/WGbRSSUC7HlW8z3ioVv5O4c493YmYwobDSNkQoq+/LkgGDlUmpzYAIAAA=",
+      "blur": "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAADQAQCdASoQAAgAA4BaJQBYdh0k2HjL8AD33qCz/EyG+gTbVrj3KhBR4tJlcY1BSOij5/OgPJSzEF+gHjh23KNSlVUhreaRXACByRlAAAA=",
       "caption": "Profile",
       "kind": "render",
       "qc": {
         "automated": "pass",
         "issues": [],
-        "contrast": 63,
-        "meanLuma": 152
+        "contrast": 67,
+        "meanLuma": 161
       }
     },
     {
@@ -82,14 +82,14 @@
       "src": "/assets/vehicles/ferrari/sf90-stradale/exterior/front.webp",
       "width": 1600,
       "height": 1000,
-      "blur": "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAADwAQCdASoQAAoAA4BaJQBOgBozHHByUAAA/q7h6oWDoPM8S/v0JtqmzV/djdGnFBTyfSl2r8VmmWCpZGBs5AQNTvLpcw7J/ZLpoAAA",
+      "blur": "data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAAAQAgCdASoQAAoAA4BaJQBOgCL2mwpXvogAAP6M8q7jAb2pVlruakw6BtYQXeWNIih7x5lSOjGDa23OlfCJSzpCylYBf4QeorwMqPtaAwAAAA==",
       "caption": "Front",
       "kind": "render",
       "qc": {
         "automated": "pass",
         "issues": [],
-        "contrast": 52,
-        "meanLuma": 165
+        "contrast": 63,
+        "meanLuma": 161
       }
     },
     {
@@ -98,14 +98,14 @@
       "src": "/assets/vehicles/ferrari/sf90-stradale/exterior/rear.webp",
       "width": 1600,
       "height": 1000,
-      "blur": "data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAADwAQCdASoQAAoAA4BaJaACdACxssKWQAAA/q7h6nRz3IwRuCvNCrstmE/8NmxdVDG+suMrA/uHUXDdd6gODwlTSVHnniIK7dB3mF4lUL8z5wTAAAA=",
+      "blur": "data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAADwAQCdASoQAAoAA4BaJYgCdACyu3U0QAAA/o9gbN8bPeTgoG7lerrgEEVge30FxwF/64lvrc4uIwHPdFA32lOWw2XVhXzrGTZfIxzq3zXtoR54AAA=",
       "caption": "Rear",
       "kind": "render",
       "qc": {
         "automated": "pass",
         "issues": [],
-        "contrast": 63,
-        "meanLuma": 150
+        "contrast": 65,
+        "meanLuma": 161
       }
     },
     {
@@ -114,14 +114,94 @@
       "src": "/assets/vehicles/ferrari/sf90-stradale/exterior/top.webp",
       "width": 1600,
       "height": 1600,
-      "blur": "data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAAAwAgCdASoQABAAA4BaJYgCdDiAASjdPp0HAAD+79dIJk80d6krXSrb1m8LAih1InEqeq2wUihd+n9aU6YhFaL1HmFAZPrtACIht40+yToiG/uLb1gaAAAA",
+      "blur": "data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAACwAQCdASoQABAAA4BaJQAAS4YF0tzgAP72E0Jt/ulnNUGs760eFA+nYuaDtxfR1CNfqMnIaThne05MPkp8K+oYBl9LqLvQPvhGfsPFrkbAW/RrsQn0FwAA",
       "caption": "Plan view",
       "kind": "render",
       "qc": {
         "automated": "pass",
         "issues": [],
-        "contrast": 49,
-        "meanLuma": 197
+        "contrast": 54,
+        "meanLuma": 211
+      }
+    },
+    {
+      "id": "front34-low",
+      "folder": "exterior",
+      "src": "/assets/vehicles/ferrari/sf90-stradale/exterior/front34-low.webp",
+      "width": 2000,
+      "height": 1125,
+      "blur": "data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAADwAQCdASoQAAkAA4BaJYwCdADM0f/KTAAA/pRJqeKYfY/oM4KCA7WjgCCBKxFG135q+njLB4sm3X6h75K/iyY2NtsZM0AdeDAAAA==",
+      "caption": "Low front three-quarter",
+      "kind": "render",
+      "qc": {
+        "automated": "pass",
+        "issues": [],
+        "contrast": 61,
+        "meanLuma": 169
+      }
+    },
+    {
+      "id": "side-right",
+      "folder": "exterior",
+      "src": "/assets/vehicles/ferrari/sf90-stradale/exterior/side-right.webp",
+      "width": 2000,
+      "height": 1000,
+      "blur": "data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAADQAQCdASoQAAgAA4BaJQBdgBmVHMc4AAD+lEmp55LYORSgZPuMUjeDjDcL8xFrX1MCzGisqMGd9ymElYX9dfDCAUE9XfwAAAA=",
+      "caption": "Profile, right side",
+      "kind": "render",
+      "qc": {
+        "automated": "pass",
+        "issues": [],
+        "contrast": 58,
+        "meanLuma": 171
+      }
+    },
+    {
+      "id": "detail-wheel",
+      "folder": "exterior",
+      "src": "/assets/vehicles/ferrari/sf90-stradale/exterior/detail-wheel.webp",
+      "width": 1600,
+      "height": 1000,
+      "blur": "data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAAAQAgCdASoQAAoAA4BaJbACdAEMkTmzVYbAAP7kI+oVXyjSRhO97DfDjLCtBsIDNdXRIurVVakUvrXSbkT7VQcztoFLcZWZWYdJ23OFfpa59BP7fKUzxLx4AAA=",
+      "caption": "Wheel, tyre and brake caliper",
+      "kind": "render",
+      "qc": {
+        "automated": "pass",
+        "issues": [],
+        "contrast": 63,
+        "meanLuma": 95
+      }
+    },
+    {
+      "id": "detail-lamps",
+      "folder": "exterior",
+      "src": "/assets/vehicles/ferrari/sf90-stradale/exterior/detail-lamps.webp",
+      "width": 1600,
+      "height": 1000,
+      "blur": "data:image/webp;base64,UklGRnYAAABXRUJQVlA4IGoAAAAQAgCdASoQAAoAA4BaJbACdAERF7wx1HIAAPlfUYH7IO1NmWrYCmFbwTg5Nu1pz76j5fDhLmx8K8f0I240LjMBWQvBqLGjv3nYwnYnSuim59rlZ8ixmoi9+v5x3qpNDoq9sC8TXsxAAAAA",
+      "caption": "Headlamp, bonnet vents and front intake",
+      "kind": "render",
+      "qc": {
+        "automated": "pass",
+        "issues": [],
+        "contrast": 69,
+        "meanLuma": 148
+      }
+    },
+    {
+      "id": "detail-aero",
+      "folder": "exterior",
+      "src": "/assets/vehicles/ferrari/sf90-stradale/exterior/detail-aero.webp",
+      "width": 1600,
+      "height": 1000,
+      "blur": "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAAAQAgCdASoQAAoAA4BaJZgCdADxCdSg4w7gAOJlRN0k0bePYH+cticoMrOdPas8LNrCvDb18gIhxbwkgl44FGpGyI5j9Mee/5Ob4ImQOSQPwAAA",
+      "caption": "Tail, exhaust and rear diffuser",
+      "kind": "render",
+      "qc": {
+        "automated": "pass",
+        "issues": [],
+        "contrast": 65,
+        "meanLuma": 173
       }
     },
     {
@@ -130,14 +210,14 @@
       "src": "/assets/vehicles/ferrari/sf90-stradale/engineering/exploded.webp",
       "width": 2000,
       "height": 1125,
-      "blur": "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAAAwAgCdASoQAAkAA4BaJYwC7AYuv25ngrkMAAD+1ROBFLAO4/o6ZhLpTZUMbpvvKqlDcc24f8KW9iqHTO4bIqkdfcjg+iqnyy8QJSkrjUCpyMAA",
+      "blur": "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAADwAQCdASoQAAkAA4BaJZwAD5Ar1cnLnQAA/vIuKvFqLPHVAThufsTmqiSwf4dN4qncSXT1YJrtPrGokHtWPCpwCNfEEuLIrDCZbH+AAAA=",
       "caption": "Exploded vehicle: body, chassis, powertrain and running gear separated",
       "kind": "render",
       "qc": {
         "automated": "pass",
         "issues": [],
-        "contrast": 50,
-        "meanLuma": 181
+        "contrast": 56,
+        "meanLuma": 205
       }
     },
     {
@@ -146,14 +226,14 @@
       "src": "/assets/vehicles/ferrari/sf90-stradale/engineering/engine.webp",
       "width": 2000,
       "height": 1250,
-      "blur": "data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAADwAQCdASoQAAoAA4BaJaQAAurVA5LagAAA/vYS8tfr+/yHdL92jMRVq6iIlChsi0GOx2CMW99B+ImK8K4qBIzLWCjLhLvEAAA=",
+      "blur": "data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAADQAQCdASoQAAoAA4BaJaQAAurfTlrkgAD+9xCQdre5cixsEVvo4iB2QAhmI3sIn0ri9s6KCeglc31qRS0km5LjGMAAAA==",
       "caption": "Engine / powertrain",
       "kind": "render",
       "qc": {
         "automated": "pass",
         "issues": [],
-        "contrast": 55,
-        "meanLuma": 196
+        "contrast": 54,
+        "meanLuma": 211
       }
     },
     {
@@ -162,23 +242,18 @@
       "src": "/assets/vehicles/ferrari/sf90-stradale/engineering/engine-exploded.webp",
       "width": 2000,
       "height": 1250,
-      "blur": "data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAADwAQCdASoQAAoAA4BaJaQAD4uu4C9DcAAA/uHyLe51Y9vvNE3mauGokWAXmVZE4arlcGjKCaX4LE1NkmYc14a9wkfRIeZp9FAAAA==",
+      "blur": "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAADwAQCdASoQAAoAA4BaJaQAD4wMDY2FEgAA/uuQhhHut0H8VJQhv5TG4MT85ZEqN75pW81yzEDgIJ927vvmiFgrmqb7SfuKyqZoAAAA",
       "caption": "Engine / powertrain, exploded",
       "kind": "render",
       "qc": {
         "automated": "pass",
         "issues": [],
-        "contrast": 43,
-        "meanLuma": 200
+        "contrast": 42,
+        "meanLuma": 219
       }
     }
   ],
   "missing": [
-    "exterior/front34-low",
-    "exterior/side-right",
-    "exterior/detail-wheel",
-    "exterior/detail-lamps",
-    "exterior/detail-aero",
     "interior/dashboard",
     "interior/steering-wheel",
     "interior/seats",
