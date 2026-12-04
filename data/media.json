@@ -1692,5 +1692,91 @@
    "modified": false,
    "note": "Resized and converted to WebP by Anatomotive"
   }
+ ],
+ "mclaren-720s": [
+  {
+   "src": "/media/mclaren-720s/1.webp",
+   "width": 1600,
+   "height": 1069,
+   "blur": "data:image/webp;base64,UklGRtgAAABXRUJQVlA4IMwAAACQBACdASoYABAAPu1iqU2ppaOiMAgBMB2JagCdIHAqQPdKbi0eYBd52xwpikAA/phT8jylbPUjRoCYiBQIUhLyXD04OEKRcb58krcna+LGzb/LeXUSxWwgDe2uarTqTaSOfsxMaDNm+Px2bwTkLsa6I3JNwvfx2Tyf+gXHNnKr78moouFJPzM+1or3tvcdkmjja2hOvvgTKaW/5GkM5WQ7+xlP8cJpWsgXDpOY45ZtYihvgikcoLv3fDOYmZGwg6rTVnsnec6cHJjDwAA=",
+   "view": "Engine",
+   "caption": "McLaren 720S Spider at Geneva Motor Show 2019",
+   "author": "Alexander Migl",
+   "licence": "CC BY-SA 4.0",
+   "filePage": "https://commons.wikimedia.org/wiki/File:McLaren_720S_Spider_Genf_2019_1Y7A5614.jpg",
+   "lead": false,
+   "modified": false,
+   "note": "Resized and converted to WebP by Anatomotive"
+  },
+  {
+   "src": "/media/mclaren-720s/2.webp",
+   "width": 1600,
+   "height": 1067,
+   "blur": "data:image/webp;base64,UklGRtoAAABXRUJQVlA4IM4AAACwBACdASoYABAAPu1iqU2ppaOiMAgBMB2JbACdMoJYAIIMYBcboFlCn/P8HKWAAP6+fWkLJX2gYCfdxBa0g9tKKXT6C/cSvjGn+H4YXn8w9TwVzWhIQIhsLskz/CHkQOa/5yIV9Yw8efI3xrDflZpya78sR8FGq0eP8OcncZBe1aojAjvuL1leBnt3Aa1Gk7eEe26stWKvMPeS4FH7u5x57a5HK1HjpT/eFtdfSAgBs02kyGMcEI9nXQq8D+AuK/1fehoE/X6XXxyyTAAAAA==",
+   "view": "Engine",
+   "caption": "McLaren 720S Spider at Geneva International Motor Show 2019, Le Grand-Saconnex",
+   "author": "Matti Blume",
+   "licence": "CC BY-SA 4.0",
+   "filePage": "https://commons.wikimedia.org/wiki/File:McLaren_720S_Spider,_GIMS_2019,_Le_Grand-Saconnex_(GIMS1234).jpg",
+   "lead": false,
+   "modified": false,
+   "note": "Resized and converted to WebP by Anatomotive"
+  },
+  {
+   "src": "/media/mclaren-720s/3.webp",
+   "width": 1600,
+   "height": 797,
+   "blur": "data:image/webp;base64,UklGRqgAAABXRUJQVlA4IJwAAABQBACdASoYAAwAPu1iqU2ppaQiMAgBMB2JZgCdACPQTSl97m8/XQK78pCgAN5fkSoPWLhXdGoDPw3GtXK2hmBgMnICcX3qZaUAXymaUqupamCsxvZivGUaLJntfxGsRQt5pKpu18BWIOapNP9xoJgAFtEJbMm4JeX30tVnL6JmeO3GboeY5HTv/c2OToZa2AX0gU3eO6OCcGuxgAA=",
+   "view": "Rear",
+   "caption": "A 2018 McLaren 720S photographed in Greenwich Concours d'Elégance Hagerty parking lot, Connecticut, USA",
+   "author": "Kevauto",
+   "licence": "CC BY-SA 4.0",
+   "filePage": "https://commons.wikimedia.org/wiki/File:2018_McLaren_720S_rear,_Hagerty_6.1.19.jpg",
+   "lead": false,
+   "modified": false,
+   "note": "Resized and converted to WebP by Anatomotive"
+  },
+  {
+   "src": "/media/mclaren-720s/4.webp",
+   "width": 1600,
+   "height": 1067,
+   "blur": "data:image/webp;base64,UklGRqIAAABXRUJQVlA4IJYAAADwAwCdASoYABAAPu1iqU2ppaQiMAgBMB2JQAALfQrCL4eV91ZmkHosAP7I+oq2ynKc2C9mREoI2OUrX1Xsnxyi0LlrjzmsjIoI5NYFlmGVdq0+a1fQhVoa1I3UW5wLZ9D3lQmbhDcNg+bxh0iY+Ho/5lwMe8xq3ztcqjwLVnOPUO97JpOpOCYKrsWpsfRRMXZv1Pj8sAA=",
+   "view": "Exterior",
+   "caption": "McLaren 720S",
+   "author": "Motor Verso",
+   "licence": "CC BY 2.0",
+   "filePage": "https://commons.wikimedia.org/wiki/File:McLaren_720S-doors_open.jpg",
+   "lead": false,
+   "modified": false,
+   "note": "Resized and converted to WebP by Anatomotive"
+  },
+  {
+   "src": "/media/mclaren-720s/5.webp",
+   "width": 1600,
+   "height": 1063,
+   "blur": "data:image/webp;base64,UklGRqQAAABXRUJQVlA4IJgAAAAwBACdASoYABAAPu1iqU2ppaOiMAgBMB2JZwAAXlewqNmvHDpA/C5KooAA/urrKFWttiFRV/iV+lkZx03+D9CzKWq7M7xqY/3mP01iqezZ2pXptpe2YAUbQaxDwP8I7AE5RdZnCuoj53AfqsFa7CwJj0ZVeCZ/Y+4F8LQXT9OpcSAELAYdYrAOiOdOskbuWmEn+HEv6/AoAA==",
+   "view": "Exterior",
+   "caption": "McLaren_720S_Spider in Böblingen",
+   "author": "Alexander Migl",
+   "licence": "CC BY-SA 4.0",
+   "filePage": "https://commons.wikimedia.org/wiki/File:McLaren_720S_Spider_IMG_3285.jpg",
+   "lead": false,
+   "modified": false,
+   "note": "Resized and converted to WebP by Anatomotive"
+  },
+  {
+   "src": "/media/mclaren-720s/6.webp",
+   "width": 1600,
+   "height": 797,
+   "blur": "data:image/webp;base64,UklGRpQAAABXRUJQVlA4IIgAAADwAwCdASoYAAwAPu1iqU2ppaOiMAgBMB2JagAAXKYy50W1VmNsQrrgAP7csTHokgsfwQPy+QaRUI24giJalQUrngwgNNThJXz6nHaEUH3C0BGHEWxPVQAfEg80qOdZuy/Br4lqbJrG2kWtjHWcQ7dnmJzXv24mB2rC83Gf3981wbhzTHwHhA4A",
+   "view": "Exterior",
+   "caption": "Lewis and Stewart Proctor's British GT McLaren 720S GT3 competing for Balfe Motorsport at Brands Hatch.",
+   "author": "BrokenGearbox",
+   "licence": "CC BY-SA 4.0",
+   "filePage": "https://commons.wikimedia.org/wiki/File:720GT3.png",
+   "lead": false,
+   "modified": false,
+   "note": "Resized and converted to WebP by Anatomotive"
+  }
  ]
 }
