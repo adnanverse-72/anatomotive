@@ -32,8 +32,9 @@ async function get(url: string): Promise<Buffer> {
   for (let a = 0; a < 10; a++) {
     const wait = last + 2500 - Date.now(); if (wait > 0) await new Promise((r) => setTimeout(r, wait));
     last = Date.now();
-    const r = await fetch(url, { headers: { "User-Agent": USER_AGENT } });
-    if (r.status === 429 || r.status >= 500) { const ra = Number(r.headers.get("retry-after")) || 10; await new Promise((res) => setTimeout(res, (ra + 2) * 1000)); continue; }
+    const r = await fetch(url, { headers: { "User-Agent": USER_AGENT }, signal: AbortSignal.timeout(60_000) }).catch((err) => { console.log("  fetch failed, retrying:", String(err).slice(0, 80)); return null; });
+    if (!r) continue;
+    if (r.status === 429 || r.status >= 500) { const ra = Math.min(Number(r.headers.get("retry-after")) || 10, 120); console.log(`  ${r.status}: waiting ${ra + 2}s`); await new Promise((res) => setTimeout(res, (ra + 2) * 1000)); continue; }
     if (!r.ok) throw new Error(`${r.status} ${url}`);
     return Buffer.from(await r.arrayBuffer());
   }
