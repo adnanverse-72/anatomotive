@@ -1590,5 +1590,21 @@
    "modified": false,
    "note": "Resized and converted to WebP by Anatomotive"
   }
+ ],
+ "mclaren-w1": [
+  {
+   "src": "/media/mclaren-w1/1.webp",
+   "width": 1600,
+   "height": 837,
+   "blur": "data:image/webp;base64,UklGRrQAAABXRUJQVlA4IKgAAACQBACdASoYAA0APu1iqU2ppaOiMAgBMB2JbACdFKATheRG4w5xAa67Il1gRmQA/tH1/Yog2jebb6m5buf1TMPxEWiR8+U0I47fcbyNjFuxGMzXkNfZ+/48Oa52wss8nG3unddso+ASyvMasf84D0ot0kPn1kGNAj+TswV/Qp4gT3VqgW0RI1Eo879jLLNr9k+bQlFyNUmhMU4ew5M9ln5hrLXl7fwAAAA=",
+   "view": "Exterior",
+   "caption": "2024 McLaren W1 taken at Salon Prive 2025.",
+   "author": "MrWalkr",
+   "licence": "CC BY-SA 4.0",
+   "filePage": "https://commons.wikimedia.org/wiki/File:2024_McLaren_W1_SP25.jpg",
+   "lead": false,
+   "modified": false,
+   "note": "Resized and converted to WebP by Anatomotive"
+  }
  ]
 }
