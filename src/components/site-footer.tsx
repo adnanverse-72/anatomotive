@@ -3,7 +3,7 @@ import Link from "next/link";
 const COLS: [string, [string, string][]][] = [
   ["Explore", [["/cars", "The Collection"], ["/compare", "Compare cars"], ["/stories", "Stories"], ["/garage", "Your garage"]]],
   ["Encyclopedia", [["/vehicles", "All vehicles"], ["/manufacturers", "Manufacturers"], ["/engines", "Engine library"], ["/timeline", "Timeline"], ["/collections", "Collections"]]],
-  ["About", [["/methodology", "Methodology"], ["/coverage", "Coverage & data quality"], ["/credits", "Photo credits & licences"], ["/compare/records", "Compare encyclopedia records"]]],
+  ["About", [["/methodology", "Methodology"], ["/coverage", "Coverage & data quality"], ["/credits", "Photo credits & licences"], ["/progress", "Build progress per vehicle"], ["/compare/records", "Compare encyclopedia records"]]],
 ];
 
 export function SiteFooter() {

@@ -1,0 +1,11 @@
+{
+  "note": "Browser checks of each vehicle-specific profile (Playwright, Chromium with SwiftShader WebGL): page loads with no errors, exploded view explodes, a part can be selected, engine/e-drive mode runs.",
+  "tested": {
+    "ferrari-sf90-stradale": "2026-12-04",
+    "bugatti-chiron": "2026-12-04",
+    "rimac-nevera": "2026-12-04",
+    "porsche-911-gt3-rs": "2026-12-04",
+    "koenigsegg-jesko": "2026-12-04",
+    "lamborghini-revuelto": "2026-12-04"
+  }
+}

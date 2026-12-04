@@ -174,7 +174,8 @@ export default function ExplodedView({ slug, name, eng, url: urlProp }: { slug: 
 
   return (
     <div className="grid overflow-hidden border border-platinum bg-[#f4f2ee] lg:grid-cols-[1fr_360px]">
-      <div className="relative h-[62svh] min-h-[420px] lg:h-[680px]">
+      <div className="relative">
+        <div className="h-[52svh] min-h-[340px] lg:h-[680px]">
         <Canvas shadows dpr={[1, 1.75]} camera={{ position: [5.4, 2.6, 5.6], fov: 32, near: 0.05, far: 80 }} gl={{ antialias: true, preserveDrawingBuffer: true }}>
           <color attach="background" args={["#f4f2ee"]} />
           <ambientLight intensity={0.35} />
@@ -192,10 +193,11 @@ export default function ExplodedView({ slug, name, eng, url: urlProp }: { slug: 
           <Driver prog={prog} target={target} playing={playing} setPlaying={setPlaying} setShown={setShown} />
           <Rig resetKey={resetKey} />
         </Canvas>
-        <div className="pointer-events-none absolute left-3 top-3 max-w-[70%] rounded-sm bg-white/85 px-2.5 py-1.5 text-[11px] leading-snug text-steel">
+        </div>
+        <div className="pointer-events-none absolute left-3 top-3 max-w-[85%] lg:max-w-[70%] rounded-sm bg-white/85 px-2.5 py-1.5 text-[11px] leading-snug text-steel">
           Engineering visualisation of the {name}, built from cited specifications. Proportions follow published dimensions; shapes are not factory CAD.
         </div>
-        <div className="absolute inset-x-3 bottom-3 flex flex-wrap items-center gap-2 rounded-sm bg-white/92 p-2 text-[12px] shadow-sm">
+        <div className="flex flex-wrap items-center gap-2 border-t border-platinum bg-white p-2 text-[12px] lg:absolute lg:inset-x-3 lg:bottom-3 lg:rounded-sm lg:border-0 lg:bg-white/92 lg:shadow-sm">
           <button type="button" onClick={() => (playing ? setPlaying(false) : go(shown >= 0.999 ? 0 : 1))} className="rounded-full bg-graphite px-3 py-1.5 text-white hover:bg-black" aria-label={playing ? "Pause" : "Play"}>
             {playing ? "Pause" : shown >= 0.999 ? "Play: reassemble" : "Play: explode"}
           </button>
