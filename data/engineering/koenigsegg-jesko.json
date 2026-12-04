@@ -1,0 +1,198 @@
+{
+  "slug": "koenigsegg-jesko",
+  "name": "Koenigsegg Jesko",
+  "year": 2019,
+  "powertrain": "ice",
+  "sources": {
+    "koenigsegg-spec": {
+      "url": "https://www.koenigsegg.com/technical-specifications-jesko-attack",
+      "title": "Jesko Attack technical specifications",
+      "kind": "manufacturer",
+      "accessed": "2026-12-04"
+    },
+    "koenigsegg-lst": {
+      "url": "https://www.koenigsegg.com/lst",
+      "title": "Light Speed Transmission",
+      "kind": "manufacturer",
+      "accessed": "2026-12-04"
+    }
+  },
+  "fields": {
+    "engine.layout": {
+      "value": "twin-turbo V8, aluminium, mid-mounted",
+      "quote": "twin turbo aluminum 5.0 L V8",
+      "source": "koenigsegg-spec",
+      "confidence": "verified"
+    },
+    "engine.position": {
+      "value": "mid",
+      "quote": "twin turbo aluminum 5.0 L V8",
+      "source": "koenigsegg-spec",
+      "confidence": "derived",
+      "note": "Mid-engine layout of the Jesko is not spelled out on the spec page."
+    },
+    "engine.cylinders": {
+      "value": 8,
+      "quote": "5.0 L V8",
+      "source": "koenigsegg-spec",
+      "confidence": "verified"
+    },
+    "engine.displacementCc": {
+      "value": 5000,
+      "quote": "5.0 L V8",
+      "source": "koenigsegg-spec",
+      "confidence": "verified",
+      "note": "Nominal 5.0 litres."
+    },
+    "engine.boreMm": {
+      "value": 92,
+      "quote": "Bore 92 mm",
+      "source": "koenigsegg-spec",
+      "confidence": "verified"
+    },
+    "engine.strokeMm": {
+      "value": 95.25,
+      "quote": "stroke 95.25 mm",
+      "source": "koenigsegg-spec",
+      "confidence": "verified"
+    },
+    "engine.compression": {
+      "value": "9.0:1",
+      "quote": "9.0:1",
+      "source": "koenigsegg-spec",
+      "confidence": "verified"
+    },
+    "engine.crankshaft": {
+      "value": "flat-plane",
+      "quote": "flat-plane crankshaft, double overhead camshafts, dry sump lubrication",
+      "source": "koenigsegg-spec",
+      "confidence": "verified"
+    },
+    "engine.lubrication": {
+      "value": "dry sump",
+      "quote": "dry sump lubrication",
+      "source": "koenigsegg-spec",
+      "confidence": "verified"
+    },
+    "engine.induction": {
+      "value": "twin-turbo, ceramic ball-bearing turbos",
+      "quote": "twin ceramic ball bearing turbochargers with Koenigsegg response system",
+      "source": "koenigsegg-spec",
+      "confidence": "verified"
+    },
+    "engine.boostBar": {
+      "value": "1.7 (2.2 on E85)",
+      "quote": "1.7 bar",
+      "source": "koenigsegg-spec",
+      "confidence": "verified"
+    },
+    "engine.powerHp": {
+      "value": "1,280 hp at 7,800 rpm (petrol); 1,600 hp (E85)",
+      "quote": "1280 hp at 7800 rpm",
+      "source": "koenigsegg-spec",
+      "confidence": "verified"
+    },
+    "engine.torqueNm": {
+      "value": 1500,
+      "quote": "1500 Nm at 5100 rpm",
+      "source": "koenigsegg-spec",
+      "confidence": "verified"
+    },
+    "engine.redlineRpm": {
+      "value": 8500,
+      "quote": "redline at 8500 rpm",
+      "source": "koenigsegg-spec",
+      "confidence": "verified"
+    },
+    "transmission.type": {
+      "value": "9-speed Light Speed Transmission, seven wet multi-disc clutches",
+      "quote": "nine forward gears and seven wet, multidisc clutches",
+      "source": "koenigsegg-lst",
+      "confidence": "verified"
+    },
+    "transmission.gears": {
+      "value": 9,
+      "quote": "Koenigsegg 9-speed Light Speed Transmission (LST)",
+      "source": "koenigsegg-spec",
+      "confidence": "verified"
+    },
+    "drivetrain": {
+      "value": "rear-wheel drive with Koenigsegg Electronic Differential (KED)",
+      "quote": "KED",
+      "source": "koenigsegg-spec",
+      "confidence": "derived",
+      "note": "KED is listed; 'RWD' is not written on the page."
+    },
+    "chassis": {
+      "value": "carbon monocoque with aluminium honeycomb and integrated fuel tanks",
+      "quote": "Carbon fiber monocoque with aluminum honeycomb and integrated fuel tanks",
+      "source": "koenigsegg-spec",
+      "confidence": "verified"
+    },
+    "suspension": {
+      "value": "double wishbones, pushrod dampers, Triplex dampers front and rear",
+      "quote": "Triplex dampers front and rear",
+      "source": "koenigsegg-spec",
+      "confidence": "verified"
+    },
+    "brakes.front": {
+      "value": "410 × 38 mm ceramic, 6-piston",
+      "quote": "410 mm",
+      "source": "koenigsegg-spec",
+      "confidence": "verified"
+    },
+    "brakes.rear": {
+      "value": "395 × 32 mm ceramic, 4-piston",
+      "quote": "395 mm",
+      "source": "koenigsegg-spec",
+      "confidence": "verified"
+    },
+    "aero.rearWing": {
+      "value": "active, top-mounted twin-profile wing",
+      "quote": "Dynamic, active and top-mounted twin profile rear wing",
+      "source": "koenigsegg-spec",
+      "confidence": "verified"
+    },
+    "aero.downforce": {
+      "value": "700 kg at 250 km/h; 1,000 kg at 290 km/h; 1,400 kg max",
+      "quote": "1400 kg",
+      "source": "koenigsegg-spec",
+      "confidence": "verified"
+    },
+    "dimensions.lengthMm": {
+      "value": 4626,
+      "quote": "4626 mm",
+      "source": "koenigsegg-spec",
+      "confidence": "verified"
+    },
+    "dimensions.widthMm": {
+      "value": 2030,
+      "quote": "2030 mm",
+      "source": "koenigsegg-spec",
+      "confidence": "verified"
+    },
+    "dimensions.heightMm": {
+      "value": 1210,
+      "quote": "1210 mm",
+      "source": "koenigsegg-spec",
+      "confidence": "verified"
+    },
+    "dimensions.wheelbaseMm": {
+      "value": 2700,
+      "quote": "2700 mm",
+      "source": "koenigsegg-spec",
+      "confidence": "verified"
+    },
+    "massKg": {
+      "value": "1,320 dry / 1,420 kerb",
+      "quote": "1420 kg",
+      "source": "koenigsegg-spec",
+      "confidence": "verified"
+    }
+  },
+  "notStated": [
+    "V angle",
+    "cooling layout",
+    "top speed"
+  ]
+}

@@ -1,0 +1,284 @@
+{
+  "slug": "bugatti-chiron",
+  "name": "Bugatti Chiron",
+  "year": 2016,
+  "powertrain": "ice",
+  "sources": {
+    "bugatti-2016": {
+      "url": "https://newsroom.bugatti.com/press-releases/geneva-international-motor-show-2016",
+      "title": "Bugatti Chiron world premiere, Geneva 2016",
+      "kind": "manufacturer",
+      "accessed": "2026-12-04"
+    },
+    "bugatti-w16": {
+      "url": "https://newsroom.bugatti.com/press-releases/bugatti-w16-engine-the-last-of-its-kind",
+      "title": "Bugatti W16 engine: the last of its kind (2022)",
+      "kind": "manufacturer",
+      "accessed": "2026-12-04"
+    },
+    "bugatti-kit": {
+      "url": "https://www.bugatti.com/fileadmin/media/Media/MediaKit/180301_Bugatti_Chiron_en.pdf",
+      "title": "Bugatti Chiron press kit (2018)",
+      "kind": "manufacturer",
+      "accessed": "2026-12-04"
+    }
+  },
+  "fields": {
+    "engine.layout": {
+      "value": "W16: two V8 blocks at 90° to each other, longitudinal mid-engine",
+      "quote": "Two eight-cylinder blocks are set at an angle of 90 degrees to one another",
+      "source": "bugatti-w16",
+      "confidence": "verified"
+    },
+    "engine.position": {
+      "value": "mid",
+      "quote": "longitudinally mounted mid-engine",
+      "source": "bugatti-w16",
+      "confidence": "verified"
+    },
+    "engine.cylinders": {
+      "value": 16,
+      "quote": "the eight-litre W16 engine",
+      "source": "bugatti-2016",
+      "confidence": "verified"
+    },
+    "engine.bankAngleDeg": {
+      "value": 90,
+      "quote": "set at an angle of 90 degrees to one another",
+      "source": "bugatti-w16",
+      "confidence": "verified",
+      "note": "Angle between the two eight-cylinder blocks; the narrow-angle offset within each block is not stated."
+    },
+    "engine.displacementCc": {
+      "value": 8000,
+      "quote": "Displacement of 8 liters",
+      "source": "bugatti-w16",
+      "confidence": "verified",
+      "note": "Nominal 8 litres."
+    },
+    "engine.massKg": {
+      "value": 400,
+      "quote": "weighing around 400kg",
+      "source": "bugatti-w16",
+      "confidence": "verified"
+    },
+    "engine.induction": {
+      "value": "quad-turbo, two-stage sequential",
+      "quote": "four larger, higher-performance turbochargers. They are operated in a two-stage configuration.",
+      "source": "bugatti-2016",
+      "confidence": "verified"
+    },
+    "engine.turboArrangement": {
+      "value": "two turbochargers on each bank; second pair joins at about 3,800 rpm",
+      "quote": "two on each bank of cylinders",
+      "source": "bugatti-w16",
+      "confidence": "verified"
+    },
+    "engine.turboStagingRpm": {
+      "value": 3800,
+      "quote": "The other two units are only activated at about 3,800 rpm.",
+      "source": "bugatti-2016",
+      "confidence": "verified"
+    },
+    "engine.chargeCooling": {
+      "value": "two charge-air heat exchangers on the engine",
+      "quote": "two heat exchangers on the engine",
+      "source": "bugatti-w16",
+      "confidence": "verified"
+    },
+    "engine.injection": {
+      "value": "duplex injection, 32 injectors",
+      "quote": "duplex fuel injection with 32 injectors",
+      "source": "bugatti-2016",
+      "confidence": "verified"
+    },
+    "engine.firingIntervalDeg": {
+      "value": 45,
+      "quote": "of just 45 degrees",
+      "source": "bugatti-w16",
+      "confidence": "verified"
+    },
+    "engine.powerPs": {
+      "value": 1500,
+      "quote": "With a power output of 1,500 HP",
+      "source": "bugatti-2016",
+      "confidence": "verified",
+      "note": "The 2022 W16 release gives 1,500 PS for Chiron and later 1,600 PS for derivatives."
+    },
+    "engine.torqueNm": {
+      "value": 1600,
+      "quote": "torque value of 1,600 Nm between 2,000 and 6,000 rpm",
+      "source": "bugatti-2016",
+      "confidence": "verified"
+    },
+    "engine.torqueRpm": {
+      "value": "2000–6000",
+      "quote": "between 2,000 and 6,000 rpm",
+      "source": "bugatti-2016",
+      "confidence": "verified"
+    },
+    "transmission.type": {
+      "value": "7-speed dual-clutch",
+      "quote": "a seven-speed dual-clutch gearbox designed for a torque of 1,600 Nm",
+      "source": "bugatti-2016",
+      "confidence": "verified"
+    },
+    "transmission.gears": {
+      "value": 7,
+      "quote": "a seven-speed dual-clutch gearbox",
+      "source": "bugatti-2016",
+      "confidence": "verified"
+    },
+    "transmission.position": {
+      "value": "in front of the engine",
+      "quote": "seven-speed dual-clutch transmission located in front of the engine",
+      "source": "bugatti-w16",
+      "confidence": "reported",
+      "note": "Stated in the W16 release in Veyron context; Chiron keeps the same layout per Bugatti's wording but this is not said explicitly."
+    },
+    "drivetrain": {
+      "value": "permanent AWD",
+      "quote": "the Chiron has permanent four-wheel drive",
+      "source": "bugatti-2016",
+      "confidence": "verified"
+    },
+    "drivetrain.differentials": {
+      "value": "front differential with integrated inter-axle lock; rear differential",
+      "quote": "front-axle differential with integrated inter-axle lock and a rear-axle differential",
+      "source": "bugatti-2016",
+      "confidence": "verified"
+    },
+    "chassis": {
+      "value": "carbon-fibre monocoque",
+      "quote": "The monocoque of the Chiron is made entirely from carbon fibre",
+      "source": "bugatti-2016",
+      "confidence": "verified"
+    },
+    "suspension.dampers": {
+      "value": "electronically controlled dampers",
+      "quote": "electronically controlled shock absorbers",
+      "source": "bugatti-2016",
+      "confidence": "verified"
+    },
+    "brakes.discs": {
+      "value": "carbon-ceramic (CSiC)",
+      "quote": "carbon ceramic brake discs made from carbon silicon carbide (CSiC)",
+      "source": "bugatti-2016",
+      "confidence": "verified"
+    },
+    "brakes.frontPistons": {
+      "value": 8,
+      "quote": "eight titanium pistons",
+      "source": "bugatti-2016",
+      "confidence": "verified"
+    },
+    "brakes.rearPistons": {
+      "value": 6,
+      "quote": "six titanium pistons on each caliper of the rear axle",
+      "source": "bugatti-2016",
+      "confidence": "verified"
+    },
+    "cooling.radiators": {
+      "value": 10,
+      "quote": "the cooling system of the Chiron has a total of 10 radiators",
+      "source": "bugatti-2016",
+      "confidence": "verified"
+    },
+    "cooling.htLoop": {
+      "value": "one main and two auxiliary radiators, 37 L",
+      "quote": "one main and two auxiliary radiators with 37 litres of cooling water",
+      "source": "bugatti-2016",
+      "confidence": "verified"
+    },
+    "cooling.ltLoop": {
+      "value": "one radiator, 12 L",
+      "quote": "one radiator and has a water volume of 12 litres",
+      "source": "bugatti-2016",
+      "confidence": "verified"
+    },
+    "aero.airBrake": {
+      "value": "active air brake",
+      "quote": "the active air brake",
+      "source": "bugatti-2016",
+      "confidence": "verified"
+    },
+    "aero.spoilerPositions": {
+      "value": 4,
+      "quote": "the spoiler can adopt four positions",
+      "source": "bugatti-2016",
+      "confidence": "verified"
+    },
+    "topSpeedKmh": {
+      "value": 420,
+      "quote": "420 km/h",
+      "source": "bugatti-2016",
+      "confidence": "verified",
+      "note": "Road-use limit."
+    },
+    "tyres": {
+      "value": "285/30 R20 front, 355/25 R21 rear",
+      "quote": "size 285 / 30 R20 at the front and 355 / 25 R21 at the rear",
+      "source": "bugatti-kit",
+      "confidence": "verified"
+    },
+    "dimensions.lengthMm": {
+      "value": 4544,
+      "quote": "4,544 mm",
+      "source": "bugatti-kit",
+      "confidence": "reported",
+      "note": "Read from the tail of the PDF via an extracted summary, not a verbatim passage; re-verify before quoting."
+    },
+    "dimensions.widthMm": {
+      "value": 2038,
+      "quote": "2,038 mm",
+      "source": "bugatti-kit",
+      "confidence": "reported",
+      "note": "Read from the tail of the PDF via an extracted summary, not a verbatim passage; re-verify before quoting."
+    },
+    "dimensions.heightMm": {
+      "value": 1212,
+      "quote": "1,212 mm",
+      "source": "bugatti-kit",
+      "confidence": "reported",
+      "note": "Read from the tail of the PDF via an extracted summary, not a verbatim passage; re-verify before quoting."
+    },
+    "dimensions.wheelbaseMm": {
+      "value": 2711,
+      "quote": "2,711 mm",
+      "source": "bugatti-kit",
+      "confidence": "reported",
+      "note": "Read from the tail of the PDF via an extracted summary, not a verbatim passage; re-verify before quoting."
+    },
+    "dimensions.trackMm": {
+      "value": "1,749 front / 1,661 rear",
+      "quote": "1,749 mm / 1,661 mm",
+      "source": "bugatti-kit",
+      "confidence": "reported",
+      "note": "Read from the tail of the PDF via an extracted summary, not a verbatim passage; re-verify before quoting."
+    },
+    "brakes.discMm": {
+      "value": "420 front / 400 rear",
+      "quote": "420 mm / 400 mm",
+      "source": "bugatti-kit",
+      "confidence": "reported",
+      "note": "Read from the tail of the PDF via an extracted summary, not a verbatim passage; re-verify before quoting."
+    },
+    "massKg": {
+      "value": 1995,
+      "quote": "1,995 kg",
+      "source": "bugatti-kit",
+      "confidence": "reported",
+      "note": "Read from the tail of the PDF via an extracted summary, not a verbatim passage; re-verify before quoting. DIN kerb."
+    }
+  },
+  "notStated": [
+    "bore",
+    "stroke",
+    "compression ratio",
+    "suspension geometry",
+    "positions of 7 of the 10 radiators"
+  ],
+  "conflicts": [
+    "Cooling volumes differ: 2016 release 37 L HT / 12 L LT; 2022 W16 release 40 L / 15 L with three front coolers (general W16 text, not tied to Chiron). The 2016 Chiron figures are used."
+  ]
+}

@@ -12,6 +12,8 @@ import { MiniCard } from "@/components/cars/card";
 import { TabbedGallery, type GalleryItem } from "@/components/cars/tabbed-gallery";
 import LabViewer from "@/components/lab/lab-viewer";
 import { getLab } from "@/lib/lab";
+import { engineeringOf } from "@/lib/engineering";
+import { ResearchTable } from "@/components/engineering/research-table";
 import { labMeta } from "@/lib/lab/meta";
 import { renderManifest, renderPhotos, manifestUrl } from "@/lib/lab/media";
 
@@ -38,6 +40,7 @@ export default async function CarPage({ params }: PageProps<"/cars/[slug]">) {
   const allRefs = [...new Set([...Object.values(c.figures).flatMap((f) => f?.refs ?? []), ...tested.flatMap(([, f]) => f.refs), ...c.engine.refs, ...c.engineering.flatMap((q) => q.refs), ...c.history.flatMap((q) => q.refs)])];
   const interiorPhotos = c.photos.filter((p) => p.view === "Interior");
   const lab = getLab(c.slug);
+  const eng = engineeringOf(c.slug);
   const meta = lab ? labMeta(lab) : undefined;
   const manifest = lab ? renderManifest(c.slug) : undefined;
   const photoTab = (v: string) => (v === "Interior" ? "interior" : v === "Engine" ? "engine" : v === "Detail" ? "details" : "exterior");
@@ -200,6 +203,12 @@ export default async function CarPage({ params }: PageProps<"/cars/[slug]">) {
                 </li>
               ))}
             </ul>
+            {eng && (
+              <details className="mt-10 border-t border-graphite pt-4">
+                <summary className="cursor-pointer text-[15px] font-semibold tracking-tight">Engineering record: {Object.keys(eng.fields).length} facts with verbatim manufacturer quotes</summary>
+                <div className="mt-5"><ResearchTable eng={eng} /></div>
+              </details>
+            )}
           </Block>
         )}
         {!lab && (

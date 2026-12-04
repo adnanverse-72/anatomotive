@@ -37,7 +37,7 @@ export function Unknown({ children = "Not yet sourced" }: { children?: React.Rea
 export function Badge({ children, tone = "neutral" }: { children: React.ReactNode; tone?: "neutral" | "blue" | "warn" | "dark" }) {
   const cls = {
     neutral: "border-platinum bg-porcelain text-steel",
-    blue: "border-[#cfe0ff] bg-ice text-signal-deep",
+    blue: "border-[#e3d3bf] bg-ice text-signal-deep",
     warn: "border-[#f3d9b5] bg-[#fff7ed] text-amber",
     dark: "border-graphite bg-graphite text-white",
   }[tone];

@@ -92,10 +92,10 @@ function Mark() {
   // Monogram: a crank throw inside a wheel — the site's original mark.
   return (
     <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden className="translate-y-[3px]">
-      <circle cx="12" cy="12" r="10.5" fill="none" stroke="#171717" strokeWidth="1.5" />
-      <circle cx="12" cy="12" r="2.2" fill="#2563EB" />
-      <path d="M12 12 L17.5 6.5" stroke="#171717" strokeWidth="1.5" strokeLinecap="round" />
-      <circle cx="17.5" cy="6.5" r="1.6" fill="#171717" />
+      <circle cx="12" cy="12" r="10.5" fill="none" stroke="#222326" strokeWidth="1.5" />
+      <circle cx="12" cy="12" r="2.2" fill="#8c5f35" />
+      <path d="M12 12 L17.5 6.5" stroke="#222326" strokeWidth="1.5" strokeLinecap="round" />
+      <circle cx="17.5" cy="6.5" r="1.6" fill="#222326" />
     </svg>
   );
 }

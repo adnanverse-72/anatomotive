@@ -28,16 +28,16 @@ export interface SceneState {
 const MAT: Record<Mat, { color: string; metalness: number; roughness: number; opacity?: number; emissive?: string }> = {
   paint: { color: "#eef0f3", metalness: 0.35, roughness: 0.32 },
   glass: { color: "#9fb0c4", metalness: 0.2, roughness: 0.05, opacity: 0.45 },
-  alu: { color: "#c9ccd2", metalness: 0.85, roughness: 0.32 },
+  alu: { color: "#cdc8bd", metalness: 0.85, roughness: 0.32 },
   steel: { color: "#8d9199", metalness: 0.9, roughness: 0.38 },
   dark: { color: "#2a2b2e", metalness: 0.3, roughness: 0.6 },
   rubber: { color: "#1c1c1e", metalness: 0, roughness: 0.9 },
   copper: { color: "#b87333", metalness: 0.9, roughness: 0.35 },
-  signal: { color: "#2563eb", metalness: 0.4, roughness: 0.35 },
+  signal: { color: "#a8743f", metalness: 0.4, roughness: 0.35 },
   ghost: { color: "#dfe3ea", metalness: 0.2, roughness: 0.4, opacity: 0.28 },
   hot: { color: "#7c3a2d", metalness: 0.6, roughness: 0.5 },
   trim: { color: "#3a3b3f", metalness: 0.1, roughness: 0.7 },
-  light: { color: "#ffffff", metalness: 0, roughness: 0.1, emissive: "#eaf2ff" },
+  light: { color: "#ffffff", metalness: 0, roughness: 0.1, emissive: "#f1e9de" },
   cell: { color: "#4b5563", metalness: 0.5, roughness: 0.4 },
 };
 
@@ -81,7 +81,7 @@ function PartMesh({ p, model, s }: { p: Part; model: AnatomyModel; s: SceneState
     if (s.hero && p.mat === "light" && matRef.current) {
       // Headlamps light up as the opening sequence begins.
       const k = Math.min(1, Math.max(0, (s.hero.progress.current - 0.08) / 0.1));
-      matRef.current.emissive.set("#cfe0ff");
+      matRef.current.emissive.set("#e3d3bf");
       matRef.current.emissiveIntensity = 0.3 + k * 4;
     }
     if (!m || !p.anim) return;
@@ -131,7 +131,7 @@ function PartMesh({ p, model, s }: { p: Part; model: AnatomyModel; s: SceneState
         if (!cyl || !matRef.current) break;
         const c = cycleDeg(cyl, th);
         const on = c < 25 || c > 712;
-        matRef.current.emissive.set(on ? "#2563eb" : st.highlight ? "#2563eb" : "#000000");
+        matRef.current.emissive.set(on ? "#a8743f" : st.highlight ? "#a8743f" : "#000000");
         matRef.current.emissiveIntensity = on ? 3 : st.highlight ? 0.6 : 0;
         break;
       }
@@ -141,7 +141,7 @@ function PartMesh({ p, model, s }: { p: Part; model: AnatomyModel; s: SceneState
   if (!geometry && p.geom?.kind !== "rbox") return null;
   const opacity = st.xray ? Math.min(st.opacity, 0.22) : Math.min(st.opacity, base.opacity ?? 1);
   const transparent = opacity < 0.999;
-  const color = st.highlight ? "#2563eb" : st.xray ? "#93b4f5" : base.color;
+  const color = st.highlight ? "#a8743f" : st.xray ? "#c9b59b" : base.color;
   const material = (
     <meshPhysicalMaterial
       ref={matRef}
@@ -288,7 +288,7 @@ function Airflow({ model }: { model: AnatomyModel }) {
   });
   return (
     <points ref={ref} geometry={geom}>
-      <pointsMaterial color="#2563eb" size={0.025} transparent opacity={0.6} />
+      <pointsMaterial color="#a8743f" size={0.025} transparent opacity={0.6} />
     </points>
   );
 }
@@ -302,14 +302,14 @@ export default function AnatomyScene({ model, s }: { model: AnatomyModel; s: Sce
   const root = model.parts.find((p) => p.id === "vehicle")!;
   return (
     <Canvas shadows dpr={[1, 2]} camera={{ position: s.camera.pos, fov: 35, near: 0.02, far: 100 }} onPointerMissed={() => s.onSelect(undefined)} gl={{ antialias: true, preserveDrawingBuffer: true, alpha: true }}>
-      {!s.hero && <color attach="background" args={["#f8f9fb"]} />}
+      {!s.hero && <color attach="background" args={["#f3f1ec"]} />}
       <ambientLight intensity={0.5} />
       <directionalLight position={[4, 6, 3]} intensity={1.3} castShadow shadow-mapSize={[1024, 1024]} />
       <Environment resolution={256}>
         <Lightformer form="rect" intensity={3} position={[0, 5, 0]} rotation-x={Math.PI / 2} scale={[10, 4, 1]} />
         <Lightformer form="rect" intensity={1.5} position={[-6, 2, 0]} rotation-y={Math.PI / 2} scale={[8, 2, 1]} />
         <Lightformer form="rect" intensity={1.5} position={[6, 2, 0]} rotation-y={-Math.PI / 2} scale={[8, 2, 1]} />
-        <Lightformer form="ring" color="#eaf2ff" intensity={2} position={[0, 2, 6]} scale={3} />
+        <Lightformer form="ring" color="#f1e9de" intensity={2} position={[0, 2, 6]} scale={3} />
       </Environment>
       <HeroRig s={s}>
         <Node p={root} model={model} s={s} tree={children} />

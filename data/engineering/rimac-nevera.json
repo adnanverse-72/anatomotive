@@ -1,0 +1,203 @@
+{
+  "slug": "rimac-nevera",
+  "name": "Rimac Nevera",
+  "year": 2021,
+  "powertrain": "bev",
+  "sources": {
+    "rimac": {
+      "url": "https://www.rimac-automobili.com/nevera/",
+      "title": "Rimac Nevera technical specification",
+      "kind": "manufacturer",
+      "accessed": "2026-12-04"
+    }
+  },
+  "fields": {
+    "electric.motors": {
+      "value": "4 permanent-magnet motors, one per wheel",
+      "quote": "Each of Nevera's wheels are independently driven by one dedicated electric motor",
+      "source": "rimac",
+      "confidence": "verified"
+    },
+    "electric.motorType": {
+      "value": "surface-mounted, carbon-sleeve PMSM",
+      "quote": "Four independent surface-mounted, carbon-sleeve, permanent-magnet electric motors",
+      "source": "rimac",
+      "confidence": "verified"
+    },
+    "electric.frontMotor": {
+      "value": "2 × 226 kW / 270 Nm",
+      "quote": "226 kW (307 hp) each",
+      "source": "rimac",
+      "confidence": "verified"
+    },
+    "electric.rearMotor": {
+      "value": "2 × 450 kW / 900 Nm",
+      "quote": "450 kW (612 hp) each",
+      "source": "rimac",
+      "confidence": "verified"
+    },
+    "electric.inverters": {
+      "value": "4 inverters, 800 V",
+      "quote": "Four independent inverters and gearboxes",
+      "source": "rimac",
+      "confidence": "verified"
+    },
+    "battery.capacityKwh": {
+      "value": 120,
+      "quote": "120 kWh",
+      "source": "rimac",
+      "confidence": "verified"
+    },
+    "battery.chemistry": {
+      "value": "Lithium manganese nickel",
+      "quote": "Lithium Manganese Nickel",
+      "source": "rimac",
+      "confidence": "verified"
+    },
+    "battery.cells": {
+      "value": "6,960 cylindrical 21700 cells",
+      "quote": "Number of cells 6960",
+      "source": "rimac",
+      "confidence": "verified"
+    },
+    "battery.maxVoltage": {
+      "value": 730,
+      "quote": "730V",
+      "source": "rimac",
+      "confidence": "verified"
+    },
+    "battery.location": {
+      "value": "structural pack integrated in the carbon monocoque",
+      "quote": "integrated structural battery pack",
+      "source": "rimac",
+      "confidence": "verified"
+    },
+    "battery.cooling": {
+      "value": "liquid",
+      "quote": "Liquid",
+      "source": "rimac",
+      "confidence": "verified"
+    },
+    "transmission.front": {
+      "value": "two single-speed gearboxes",
+      "quote": "Two single speed gearboxes",
+      "source": "rimac",
+      "confidence": "verified"
+    },
+    "transmission.rear": {
+      "value": "two single-speed gearboxes in one housing between the rear motors",
+      "quote": "two gearboxes in one housing between the motors",
+      "source": "rimac",
+      "confidence": "verified"
+    },
+    "drivetrain": {
+      "value": "AWD with software torque vectoring",
+      "quote": "Four-wheel drive with software-controlled torque vectoring",
+      "source": "rimac",
+      "confidence": "verified"
+    },
+    "chassis": {
+      "value": "carbon monocoque with structural battery, bonded carbon roof, carbon rear subframe",
+      "quote": "Carbon fibre monocoque with integrated structural battery pack and bonded carbon fibre roof.",
+      "source": "rimac",
+      "confidence": "verified"
+    },
+    "suspension.front": {
+      "value": "double wishbone, electronic dampers, hydraulic lift",
+      "quote": "Double wishbone suspension with electronically adjusted dampers and hydraulic lift system",
+      "source": "rimac",
+      "confidence": "verified"
+    },
+    "suspension.rear": {
+      "value": "double wishbone, electronic dampers",
+      "quote": "Double wishbone suspension with electronically adjusted dampers and hydraulic lift system",
+      "source": "rimac",
+      "confidence": "verified"
+    },
+    "brakes": {
+      "value": "brake-by-wire; carbon-ceramic 390 mm, 6-piston front and rear",
+      "quote": "CCMR 390 mm 6- piston, with ducted cooling",
+      "source": "rimac",
+      "confidence": "verified"
+    },
+    "cooling": {
+      "value": "5 cooling systems, 2 refrigerant circuits",
+      "quote": "5 cooling systems and 2 refrigerant circuits",
+      "source": "rimac",
+      "confidence": "verified"
+    },
+    "aero.active": {
+      "value": "front bonnet profile, front underbody flap, rear diffuser, rear wing",
+      "quote": "front bonnet profile, front underbody flap, rear diffuser, rear wing",
+      "source": "rimac",
+      "confidence": "verified"
+    },
+    "aero.cd": {
+      "value": 0.3,
+      "quote": "CD in low-drag mode 0.3",
+      "source": "rimac",
+      "confidence": "verified"
+    },
+    "powerKw": {
+      "value": 1408,
+      "quote": "1408 kW / 1914hp",
+      "source": "rimac",
+      "confidence": "verified"
+    },
+    "torqueNm": {
+      "value": 2340,
+      "quote": "Motor torque 2340 Nm",
+      "source": "rimac",
+      "confidence": "verified"
+    },
+    "zeroTo100s": {
+      "value": 1.81,
+      "quote": "1.81 s",
+      "source": "rimac",
+      "confidence": "verified"
+    },
+    "topSpeedKmh": {
+      "value": 412,
+      "quote": "412 km/h / 258 mph",
+      "source": "rimac",
+      "confidence": "verified"
+    },
+    "dimensions.lengthMm": {
+      "value": 4745,
+      "quote": "4745 mm",
+      "source": "rimac",
+      "confidence": "verified"
+    },
+    "dimensions.widthMm": {
+      "value": 2052,
+      "quote": "2052 mm",
+      "source": "rimac",
+      "confidence": "verified"
+    },
+    "dimensions.heightMm": {
+      "value": 1240,
+      "quote": "1240 mm",
+      "source": "rimac",
+      "confidence": "verified"
+    },
+    "dimensions.wheelbaseMm": {
+      "value": 2745,
+      "quote": "2745 mm",
+      "source": "rimac",
+      "confidence": "verified"
+    },
+    "massKg": {
+      "value": 2300,
+      "quote": "2300 kg",
+      "source": "rimac",
+      "confidence": "verified"
+    }
+  },
+  "notStated": [
+    "battery pack shape",
+    "suspension anti-roll detail beyond 'front and rear anti-roll bars'"
+  ],
+  "conflicts": [
+    "Collection override uses 2,360 N·m from CarExpert; Rimac's page gives 2,340 N·m motor torque. Rimac's figure is preferred."
+  ]
+}
