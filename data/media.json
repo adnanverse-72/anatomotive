@@ -1026,5 +1026,91 @@
    "modified": false,
    "note": "Resized and converted to WebP by Anatomotive"
   }
+ ],
+ "bugatti-chiron": [
+  {
+   "src": "/media/bugatti-chiron/1.webp",
+   "width": 1600,
+   "height": 853,
+   "blur": "data:image/webp;base64,UklGRpoAAABXRUJQVlA4II4AAABQBACdASoYAA0APu1iqU2ppaQiMAgBMB2JZQDG9Yu4fPhwX+3rb2cxzQAAAP7NFQf+0hGT5bppjCfw2utq43fOhMl9oKrcAE6Reg/CqF2A91ewMs2SYNjymoruyvKOndX4E86UV0+I3A3W1+nOeny4xZ+FG1l++FKcW7G3whOpEd4zTMOn8TD0bC4/swAA",
+   "view": "Exterior",
+   "caption": "Bugatti Chiron auf der IAA 2017",
+   "author": "Alexander Migl",
+   "licence": "CC BY-SA 4.0",
+   "filePage": "https://commons.wikimedia.org/wiki/File:Bugatti_Chiron_IMG_0087.jpg",
+   "lead": false,
+   "modified": false,
+   "note": "Resized and converted to WebP by Anatomotive"
+  },
+  {
+   "src": "/media/bugatti-chiron/2.webp",
+   "width": 1600,
+   "height": 1067,
+   "blur": "data:image/webp;base64,UklGRpIAAABXRUJQVlA4IIYAAADwAwCdASoYABAAPu1iqU2ppaQiMAgBMB2JYwCdACFKWRr0bhTDgjAAAP7xGTtnAYPhuqaeNku1wlzylsPp5P6iY0hesXtUQyIK07H3EFB53fRqhjTfxQh18NoeP9S9HlcOEunahpv3c/iUmmoECHARQJLz29zeFMZ5vx4RqXc7jv4Nh1JAAA==",
+   "view": "Exterior",
+   "caption": "Bugatti Chiron 0-400-0, IAA 2017",
+   "author": "Matti Blume",
+   "licence": "CC BY-SA 4.0",
+   "filePage": "https://commons.wikimedia.org/wiki/File:Bugatti_Chiron,_IAA_2017,_Frankfurt_(1Y7A2856).jpg",
+   "lead": false,
+   "modified": false,
+   "note": "Resized and converted to WebP by Anatomotive"
+  },
+  {
+   "src": "/media/bugatti-chiron/3.webp",
+   "width": 1600,
+   "height": 1067,
+   "blur": "data:image/webp;base64,UklGRroAAABXRUJQVlA4IK4AAABwBACdASoYABAAPu1iqU2ppaOiMAgBMB2JbACAAGUlMpCFkRghenrngCeIAAD+rXCyLFeNRrJsi4yMhWKZAbaHIHYP4fszPnNc9v+xqLb1BP6dtiTzA21Q+wOL36kgs3B7D8eT370gCYuweooxIem3C93NgD2S2YdrrqHL7PH1h9+pAChUMhAH8R/ueq0a7qRp8pQCw/MTUjcJ74NQ00CgKDqJYIjOYmuAV3FHAAA=",
+   "view": "Engine",
+   "caption": "Geneva International Motor Show 2018",
+   "author": "Matti Blume",
+   "licence": "CC BY-SA 4.0",
+   "filePage": "https://commons.wikimedia.org/wiki/File:Bugatti_Chiron,_GIMS_2018,_Le_Grand-Saconnex_(1X7A1765).jpg",
+   "lead": false,
+   "modified": false,
+   "note": "Resized and converted to WebP by Anatomotive"
+  },
+  {
+   "src": "/media/bugatti-chiron/4.webp",
+   "width": 1600,
+   "height": 1067,
+   "blur": "data:image/webp;base64,UklGRooAAABXRUJQVlA4IH4AAAAwBACdASoYABAAPu1iqU2ppaOiMAgBMB2JZQCdAB9OW2AYapx1NIMMcQAAyeRkGrzwQxBiRNcl046Sy4c/GZ2TXqGu5N+RyVR/miD4mZFyKNvBqfU9H65dxhSPb0u1bHJpWwAQRiOAfNbxUy/YELzP37b1ncEGVqPyzx5lYAA=",
+   "view": "Engine",
+   "caption": "Bugatti Chiron engine, DRIVE. Volkswagen Group Forum, Berlin",
+   "author": "Matti Blume",
+   "licence": "CC BY-SA 4.0",
+   "filePage": "https://commons.wikimedia.org/wiki/File:Bugatti_W16,_Berlin_(1X7A3942).jpg",
+   "lead": false,
+   "modified": false,
+   "note": "Resized and converted to WebP by Anatomotive"
+  },
+  {
+   "src": "/media/bugatti-chiron/5.webp",
+   "width": 1600,
+   "height": 1067,
+   "blur": "data:image/webp;base64,UklGRqwAAABXRUJQVlA4IKAAAABwBACdASoYABAAPu1iqU2ppaOiMAgBMB2JYgC7BagBUAwejuLzJliuKHHTGAD+8rTPOgHEj8Pyjve8l//VfDzR77TTRiGYgU3lBxnRJSRyBQVJe4LCKsYJNb0hz4ws4Vvil1CDUl6bv892PVlQE663+BMPqMYru1EfkqjoLYlrTeFxd+j8Wr1/W9VHba+MBAHSvCcAzXpwS+fifzYjhoAA",
+   "view": "Exterior",
+   "caption": "Un véhicule exposé lors de la vente RM Sotheby’s 2018 aux Invalides à Paris.",
+   "author": "Thesupermat",
+   "licence": "CC BY-SA 4.0",
+   "filePage": "https://commons.wikimedia.org/wiki/File:Paris_-_RM_Sotheby%E2%80%99s_2018_-_Bugatti_Chiron_-_2017_-_011.jpg",
+   "lead": false,
+   "modified": false,
+   "note": "Resized and converted to WebP by Anatomotive"
+  },
+  {
+   "src": "/media/bugatti-chiron/6.webp",
+   "width": 1600,
+   "height": 699,
+   "blur": "data:image/webp;base64,UklGRpYAAABXRUJQVlA4IIoAAADwAwCdASoYAAoAPu1iqU2ppaOiMAgBMB2JbADE2BFM1+MLLbbZ0vAAAPVmpLP8zVb+QpiBpynJGoND6emfFjtVo+MlCaw3G30/qK8LDUnq/svGwSXdRwztb3VS9IpOCpks9bXtysFBIRsRZ0crKw3m0Hg6GGZEywaO1dhKppzhUe4xkNLx2ZUgAAA=",
+   "view": "Rear",
+   "caption": "2020 Bugatti Chiron Super Sport 300+ Rear Taken at the Salon Privé Concours d'Elegance 2020, Blenheim Palace",
+   "author": "Joshua Hickey",
+   "licence": "CC BY-SA 4.0",
+   "filePage": "https://commons.wikimedia.org/wiki/File:2020_Bugatti_Chiron_Super_Sport_300%2B_Rear.jpg",
+   "lead": false,
+   "modified": false,
+   "note": "Resized and converted to WebP by Anatomotive"
+  }
  ]
 }
