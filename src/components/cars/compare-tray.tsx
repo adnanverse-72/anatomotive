@@ -45,7 +45,7 @@ function Tray() {
         ))}
         <button onClick={clear} className="text-[12px] text-steel hover:text-graphite">Clear</button>
         <Link href={`/compare?cars=${items.map((i) => i.slug).join(",")}`} aria-disabled={items.length < 2}
-          className={`ml-auto rounded-full px-4 py-1.5 text-[12px] ${items.length < 2 ? "pointer-events-none bg-platinum text-steel" : "bg-graphite text-white hover:bg-black"}`}>
+          className={`ml-auto rounded-full px-4 py-1.5 text-[12px] ${items.length < 2 ? "pointer-events-none bg-platinum text-steel" : "bg-graphite text-white hover:bg-signal"}`}>
           {items.length < 2 ? "Add one more to compare" : "Compare now →"}
         </Link>
       </div>

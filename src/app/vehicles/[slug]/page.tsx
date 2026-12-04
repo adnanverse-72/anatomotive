@@ -63,7 +63,7 @@ export default async function VehiclePage({ params }: PageProps<"/vehicles/[slug
           </div>
           {v.description && <p className="mt-5 max-w-2xl text-[15px] text-steel first-letter:uppercase">{v.description}.</p>}
           {curated && (
-            <Link href={`/cars/${curated.slug}`} className="mt-6 flex max-w-2xl items-center justify-between gap-4 border border-graphite bg-graphite px-5 py-3 text-[13px] text-white hover:bg-black">
+            <Link href={`/cars/${curated.slug}`} className="mt-6 flex max-w-2xl items-center justify-between gap-4 border border-graphite bg-graphite px-5 py-3 text-[13px] text-white hover:bg-signal">
               <span>This car has a researched profile in the Collection, with photographs and cited figures.</span><span className="shrink-0">Open profile →</span>
             </Link>
           )}

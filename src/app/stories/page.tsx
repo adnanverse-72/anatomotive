@@ -23,7 +23,7 @@ export default function Stories() {
           const p = car ? leadPhoto(car) : undefined;
           return (
             <Link key={s.slug} href={`/stories/${s.slug}`} className="group block">
-              <div className="relative aspect-[16/9] overflow-hidden bg-[#111]">
+              <div className="relative aspect-[16/9] overflow-hidden bg-[#2b2926]">
                 {p && <Image src={p.src} alt="" fill sizes="(min-width: 768px) 50vw, 100vw" placeholder="blur" blurDataURL={p.blur} className="object-cover opacity-90 transition-transform duration-700 group-hover:scale-[1.03]" />}
               </div>
               <p className="eyebrow mt-4">{s.kicker} · {s.minutes} min read</p>

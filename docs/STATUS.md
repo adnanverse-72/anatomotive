@@ -52,3 +52,27 @@ Legend: ✅ working and tested · 🟡 partial · ⬜ not started
 - ⬜ Turbo, gearbox, differential, ABS, cooling, EV and hybrid simulators; Engine Sound Studio; wind tunnel;
   What-If simulator; Automotive DNA graph; quizzes; Engineering Intelligence Q&A
 - ⬜ PostgreSQL + Prisma (data currently lives in JSON files behind a typed repository layer, `src/lib/data.ts`)
+
+## Milestone 3: vehicle-specific engineering laboratories and redesign (December 2026)
+- ✅ Redesign: bone / paper grounds, warm greys, graphite type, one oxidised-brass accent (`src/app/globals.css`);
+  Archivo (sans, variable width), Newsreader (serif), IBM Plex Mono. Pure blacks replaced by warm graphite.
+- ✅ Six vehicle-specific labs (`src/lib/lab/vehicles/*.ts`), each with researched specs (value, source ids,
+  confidence), cited engineering facts and per-component notes:
+  SF90 Stradale (twin-turbo V8 + 3 motors), Revuelto (V12 + 3 motors), Chiron (quad-turbo W16),
+  911 GT3 RS 992 (NA flat-six), Jesko (twin-turbo flat-plane V8, LST), Nevera (4 motors, 120 kWh).
+- ✅ Pipeline: TS rig → `scripts/lab/export.ts` → `public/lab/<slug>/*.rig.json` → Blender
+  (`scripts/lab/blender_build.py`) → `vehicle.glb` + `engine.glb` (one node per part id) and studio renders.
+- ✅ Web viewer (`src/components/lab/*`): lazy-loaded GLB, orbit/zoom/pan/reset/focus, 8-stage exploded view with
+  play/pause, progress slider and assembled/exploded toggle, part selection with an information panel (in this car,
+  function, working principle, significance, performance, material, sources, related parts), assembly tree with
+  show/hide, bodywork solid / x-ray / hidden, running engine (pistons, rods, crank, cams, valves, spark) with rpm and
+  slow-motion control and a per-cylinder four-stroke strip, hybrid/EV energy modes and animated flow paths.
+- ✅ Car profile order: overview → specifications → 3D anatomy → exploded view and engine → gallery
+  (exterior / interior / engine / details / cinematic) → history → interior notes → sources.
+- ✅ Renders as imagery, honestly labelled ("Anatomotive render of a conceptual 3D model · not a photograph"),
+  with manifests at `public/assets/vehicles/<marque>/<model>/manifest.json` (provenance, automated QC, missing views).
+- ✅ Progress tracker at `/progress`.
+- 🟡 Geometry is conceptual: silhouettes from published dimensions and reference photos, not manufacturer CAD.
+- 🟡 Imagery: 10 of 24 planned views per car; interiors missing for all six (no cabin modelled; nothing invented).
+  No image-generation tool was available, so no photographic-style imagery was produced.
+- ⬜ Vehicle-specific anatomy for the other 98 cars (they keep the generic laboratory, labelled as such).

@@ -1,0 +1,193 @@
+{
+  "vehicle": "Lamborghini Revuelto",
+  "slug": "lamborghini-revuelto",
+  "provenance": {
+    "type": "render",
+    "statement": "Rendered by Anatomotive in Blender (Cycles) from its own conceptual 3D model of this car. The model is built from published dimensions, specifications and reference photographs. It is not a photograph, not manufacturer imagery and not manufacturer CAD data.",
+    "model": "/lab/lamborghini-revuelto/vehicle.glb",
+    "engineModel": "/lab/lamborghini-revuelto/engine.glb",
+    "renderer": "Blender Cycles, AgX view transform, studio area lights",
+    "generated": "2026-12-04"
+  },
+  "planned": 24,
+  "present": 10,
+  "views": [
+    {
+      "id": "hero",
+      "folder": "hero",
+      "src": "/assets/vehicles/lamborghini/revuelto/hero/hero.webp",
+      "width": 2000,
+      "height": 1125,
+      "blur": "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAADQAQCdASoQAAkAA4BaJQBOgB3Z8r5AAAD+YRAvJZrWjTq3jpdesoRd5X8rIawzDvmXMLnmvMiu2aAQwQFk8ssaNXcY7IWXkn8GFLCfwAA=",
+      "caption": "Studio three-quarter view",
+      "kind": "render",
+      "qc": {
+        "automated": "pass",
+        "issues": [],
+        "contrast": 52,
+        "meanLuma": 165
+      }
+    },
+    {
+      "id": "front34",
+      "folder": "exterior",
+      "src": "/assets/vehicles/lamborghini/revuelto/exterior/front34.webp",
+      "width": 2000,
+      "height": 1250,
+      "blur": "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAADwAQCdASoQAAoAA4BaJQBOgCG5IjM15AAA/o+fv2bCzPEA2qA7+EpV3v/p1Tif9iE/tKzr/CRk0QDTH2nuyPXH9rN7UAdcFMWHpDG7CnmAAAAA",
+      "caption": "Front three-quarter",
+      "kind": "render",
+      "qc": {
+        "automated": "pass",
+        "issues": [],
+        "contrast": 49,
+        "meanLuma": 166
+      }
+    },
+    {
+      "id": "rear34",
+      "folder": "exterior",
+      "src": "/assets/vehicles/lamborghini/revuelto/exterior/rear34.webp",
+      "width": 2000,
+      "height": 1250,
+      "blur": "data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAAAQAgCdASoQAAoAA4BaJQBOgCKV+U9ox9YAAP6OquivXh07EMWjphX9mHyhig5wu2e+T5xnvkl8AU3P4HhqzWJUYSWb30QRE6nDfbpnh2TAAA==",
+      "caption": "Rear three-quarter",
+      "kind": "render",
+      "qc": {
+        "automated": "pass",
+        "issues": [],
+        "contrast": 52,
+        "meanLuma": 164
+      }
+    },
+    {
+      "id": "side",
+      "folder": "exterior",
+      "src": "/assets/vehicles/lamborghini/revuelto/exterior/side.webp",
+      "width": 2000,
+      "height": 1000,
+      "blur": "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAADwAQCdASoQAAgAA4BaJQBOiP/wNIzfEQAA/LSxupeNm9OcNOKNh4g3e6Y8JtHLknZdQ1Bt3jcHJUIL7nt939U2XPRk7O36mtCH1iZlgAA=",
+      "caption": "Profile",
+      "kind": "render",
+      "qc": {
+        "automated": "pass",
+        "issues": [],
+        "contrast": 59,
+        "meanLuma": 156
+      }
+    },
+    {
+      "id": "front",
+      "folder": "exterior",
+      "src": "/assets/vehicles/lamborghini/revuelto/exterior/front.webp",
+      "width": 1600,
+      "height": 1000,
+      "blur": "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAAAQAgCdASoQAAoAA4BaJYwCdADHKiHU4WwAAP6u4fHtty3Hmrp3hIZNxnEiZZgzmI7dVb+7+k49lgPRMTuKmvq+0kZfX3Wait9DC8AA",
+      "caption": "Front",
+      "kind": "render",
+      "qc": {
+        "automated": "pass",
+        "issues": [],
+        "contrast": 50,
+        "meanLuma": 169
+      }
+    },
+    {
+      "id": "rear",
+      "folder": "exterior",
+      "src": "/assets/vehicles/lamborghini/revuelto/exterior/rear.webp",
+      "width": 1600,
+      "height": 1000,
+      "blur": "data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAADwAQCdASoQAAoAA4BaJYgCdADxL8EVkgAA/q7h8JfB9RazDtTVA6hOdRESLkaoTfziLqLgcHfL5A6NIB91BLApOb42jgfpXf5Z3osga+auegOAAAA=",
+      "caption": "Rear",
+      "kind": "render",
+      "qc": {
+        "automated": "pass",
+        "issues": [],
+        "contrast": 60,
+        "meanLuma": 153
+      }
+    },
+    {
+      "id": "top",
+      "folder": "exterior",
+      "src": "/assets/vehicles/lamborghini/revuelto/exterior/top.webp",
+      "width": 1600,
+      "height": 1600,
+      "blur": "data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAABwAgCdASoQABAAA4BaJYwCdH8GJ/gbhiFQBCAAAP7v10bPn0eS80+qu5mN7bkweYpNXP2YS/72wVgXoDLj1Fy6lo/FOoSkJ3mnmR9D5OidNZSzN8Jlvt7xJQAAAA==",
+      "caption": "Plan view",
+      "kind": "render",
+      "qc": {
+        "automated": "pass",
+        "issues": [],
+        "contrast": 49,
+        "meanLuma": 197
+      }
+    },
+    {
+      "id": "exploded",
+      "folder": "engineering",
+      "src": "/assets/vehicles/lamborghini/revuelto/engineering/exploded.webp",
+      "width": 2000,
+      "height": 1125,
+      "blur": "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAAAQAgCdASoQAAkAA4BaJYwCdAYsZSeXQ14QAP7WKGaVbFD9mgATkRQQLRUvEOy+TEUWhp0oy5iLoAH1VyHIISJUifRAVUBpXGme5AAA",
+      "caption": "Exploded vehicle: body, chassis, powertrain and running gear separated",
+      "kind": "render",
+      "qc": {
+        "automated": "pass",
+        "issues": [],
+        "contrast": 49,
+        "meanLuma": 178
+      }
+    },
+    {
+      "id": "engine",
+      "folder": "engineering",
+      "src": "/assets/vehicles/lamborghini/revuelto/engineering/engine.webp",
+      "width": 2000,
+      "height": 1250,
+      "blur": "data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAADwAQCdASoQAAoAA4BaJaQAAuQpAbyjAAAA/vOq6mQpoZ3ocSaa114jguYZizIcfBWYjjeZxejhyP90sG6nLBYUJIAAAA==",
+      "caption": "Engine / powertrain",
+      "kind": "render",
+      "qc": {
+        "automated": "pass",
+        "issues": [],
+        "contrast": 56,
+        "meanLuma": 191
+      }
+    },
+    {
+      "id": "engine-exploded",
+      "folder": "engineering",
+      "src": "/assets/vehicles/lamborghini/revuelto/engineering/engine-exploded.webp",
+      "width": 2000,
+      "height": 1250,
+      "blur": "data:image/webp;base64,UklGRkoAAABXRUJQVlA4ID4AAABwAQCdASoQAAoAA4BaJaQAAmXkAAD+8Bs+cAU5r/EnSuhV/cfb/3L4awdh3a2WHaUpgWATb9c7QV0YIAAAAA==",
+      "caption": "Engine / powertrain, exploded",
+      "kind": "render",
+      "qc": {
+        "automated": "pass",
+        "issues": [],
+        "contrast": 37,
+        "meanLuma": 201
+      }
+    }
+  ],
+  "missing": [
+    "exterior/front34-low",
+    "exterior/side-right",
+    "exterior/detail-wheel",
+    "exterior/detail-lamps",
+    "exterior/detail-aero",
+    "interior/dashboard",
+    "interior/steering-wheel",
+    "interior/seats",
+    "interior/centre-console",
+    "interior/door",
+    "interior/pedals",
+    "engineering/chassis",
+    "engineering/powertrain-bay",
+    "engineering/cutaway"
+  ],
+  "interior": "No interior imagery: the conceptual model has no modelled cabin, and no freely licensed interior photograph is filed for this exact car. Interior views are listed as missing rather than invented."
+}

@@ -23,6 +23,8 @@ export interface Quote { section: string; text: string; refs: string[] }
 export interface Photo {
   src: string; width: number; height: number; blur: string; view: string; caption: string;
   author: string; licence: string; licenceUrl?: string; filePage: string; lead: boolean; note: string;
+  /** "render": an Anatomotive render of its own conceptual 3D model, never a photograph. Default: photo. */
+  kind?: "photo" | "render";
 }
 
 export type CarCategory = "hypercar" | "supercar" | "grand-tourer" | "sports" | "luxury" | "performance" | "suv" | "electric";

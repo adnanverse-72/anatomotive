@@ -37,7 +37,7 @@ export function CompareView({ cars, all }: { cars: CompareCar[]; all: PickerCar[
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {cars.map((c, i) => (
           <div key={c.slug} className="border border-platinum bg-white">
-            <div className="relative aspect-[16/10] bg-[#111]">{c.photo && <Image src={c.photo.src} alt={c.name} fill sizes="25vw" placeholder="blur" blurDataURL={c.photo.blur} className="object-cover" />}</div>
+            <div className="relative aspect-[16/10] bg-[#2b2926]">{c.photo && <Image src={c.photo.src} alt={c.name} fill sizes="25vw" placeholder="blur" blurDataURL={c.photo.blur} className="object-cover" />}</div>
             <div className="flex items-start justify-between gap-2 p-4">
               <div><span aria-hidden className="mr-2 inline-block size-2.5 rounded-full" style={{ background: SERIES[i] }} /><Link href={`/cars/${c.slug}`} className="text-[15px] hover:text-signal">{c.name}</Link><p className="mt-0.5 text-[12px] text-steel">{c.status}</p></div>
               <button onClick={() => { go(cars.filter((x) => x.slug !== c.slug).map((x) => x.slug)); if (items.some((x) => x.slug === c.slug)) toggle({ slug: c.slug, name: c.name }); }} className="text-[12px] text-steel hover:text-graphite" aria-label={`Remove ${c.name}`}>Remove</button>

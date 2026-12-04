@@ -25,9 +25,9 @@ export function SiteHeader() {
       <div className="mx-auto flex h-14 max-w-[1440px] items-center gap-6 px-5 md:px-8">
         <Link href="/" className="flex items-baseline gap-2" aria-label="Anatomotive home">
           <Mark />
-          <span className="text-[15px] font-semibold tracking-[-0.01em]">Anatomotive</span>
+          <span className="headline text-[14px] tracking-[0.04em]">Anatomotive</span>
         </Link>
-        <nav aria-label="Primary" className="hidden items-center gap-5 lg:flex">
+        <nav aria-label="Primary" className="hidden items-center gap-4 lg:flex xl:gap-5">
           {NAV.map((n) => (
             <Link
               key={n.href}
@@ -53,16 +53,16 @@ export function SiteHeader() {
             value={q}
             onChange={(e) => setQ(e.target.value)}
             placeholder="Search cars, marques, “V12 over 700 hp”…"
-            className="w-[260px] rounded-full border border-platinum bg-porcelain px-4 py-1.5 text-[13px] placeholder:text-titanium focus:border-signal focus:bg-white focus:outline-none"
+            className="w-[190px] xl:w-[260px] rounded-full border border-platinum bg-porcelain px-4 py-1.5 text-[13px] placeholder:text-titanium focus:border-signal focus:bg-white focus:outline-none"
           />
         </form>
-        <div className="hidden md:block"><UnitToggle /></div>
-        <button className="ml-auto text-[13px] lg:hidden md:ml-0" aria-expanded={open} aria-controls="mobile-nav" onClick={() => setOpen(!open)}>
+        <div className="hidden xl:block"><UnitToggle /></div>
+        <button className="ml-auto text-[13px] md:ml-0 xl:hidden" aria-expanded={open} aria-controls="mobile-nav" onClick={() => setOpen(!open)}>
           {open ? "Close" : "Menu"}
         </button>
       </div>
       {open && (
-        <nav id="mobile-nav" aria-label="Mobile" className="border-t border-platinum bg-white px-5 py-4 lg:hidden">
+        <nav id="mobile-nav" aria-label="Mobile" className="border-t border-platinum bg-white px-5 py-4 xl:hidden">
           <form
             role="search"
             className="mb-3 md:hidden"
@@ -74,14 +74,14 @@ export function SiteHeader() {
           >
             <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search" aria-label="Search" className="w-full rounded-full border border-platinum bg-porcelain px-4 py-2 text-sm" />
           </form>
-          <ul className="grid grid-cols-2 gap-2">
+          <ul className="grid grid-cols-2 gap-2 lg:hidden">
             {NAV.map((n) => (
               <li key={n.href}>
                 <Link onClick={() => setOpen(false)} href={n.href} className="block py-1.5 text-sm">{n.label}</Link>
               </li>
             ))}
           </ul>
-          <div className="mt-3 md:hidden"><UnitToggle /></div>
+          <div className="mt-3"><UnitToggle /></div>
         </nav>
       )}
     </header>

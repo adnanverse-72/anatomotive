@@ -1,0 +1,193 @@
+{
+  "vehicle": "Rimac Nevera",
+  "slug": "rimac-nevera",
+  "provenance": {
+    "type": "render",
+    "statement": "Rendered by Anatomotive in Blender (Cycles) from its own conceptual 3D model of this car. The model is built from published dimensions, specifications and reference photographs. It is not a photograph, not manufacturer imagery and not manufacturer CAD data.",
+    "model": "/lab/rimac-nevera/vehicle.glb",
+    "engineModel": "/lab/rimac-nevera/engine.glb",
+    "renderer": "Blender Cycles, AgX view transform, studio area lights",
+    "generated": "2026-12-04"
+  },
+  "planned": 24,
+  "present": 10,
+  "views": [
+    {
+      "id": "hero",
+      "folder": "hero",
+      "src": "/assets/vehicles/rimac/nevera/hero/hero.webp",
+      "width": 2000,
+      "height": 1125,
+      "blur": "data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAADwAQCdASoQAAkAA4BaJaQAAvkRuXFIswAA/mEQC9vqpA05q7BW+rnDxTELwjG6CELw/KAX3yjNXDtip2gxNQAA",
+      "caption": "Studio three-quarter view",
+      "kind": "render",
+      "qc": {
+        "automated": "pass",
+        "issues": [],
+        "contrast": 53,
+        "meanLuma": 160
+      }
+    },
+    {
+      "id": "front34",
+      "folder": "exterior",
+      "src": "/assets/vehicles/rimac/nevera/exterior/front34.webp",
+      "width": 2000,
+      "height": 1250,
+      "blur": "data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAADQAQCdASoQAAoAA4BaJZwAApBPjWmoAAD+j51i+sw83NHE6HxysvckZqmwCmjF2eOBvw9zDFoBQ7sABWHyYTYyUQIAAA==",
+      "caption": "Front three-quarter",
+      "kind": "render",
+      "qc": {
+        "automated": "pass",
+        "issues": [],
+        "contrast": 50,
+        "meanLuma": 161
+      }
+    },
+    {
+      "id": "rear34",
+      "folder": "exterior",
+      "src": "/assets/vehicles/rimac/nevera/exterior/rear34.webp",
+      "width": 2000,
+      "height": 1250,
+      "blur": "data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAADQAQCdASoQAAoAA4BaJaQAAjrbfdKgAAD+rx5W4PHC7ipir+ZM4Hqiho1re0Moz6cexWQ1tmhBr+Xv2/Z8fZHOjmcAAA==",
+      "caption": "Rear three-quarter",
+      "kind": "render",
+      "qc": {
+        "automated": "pass",
+        "issues": [],
+        "contrast": 52,
+        "meanLuma": 160
+      }
+    },
+    {
+      "id": "side",
+      "folder": "exterior",
+      "src": "/assets/vehicles/rimac/nevera/exterior/side.webp",
+      "width": 2000,
+      "height": 1000,
+      "blur": "data:image/webp;base64,UklGRkYAAABXRUJQVlA4IDoAAACwAQCdASoQAAgAA4BaJaQAAvlc0juAAPyPmriAIE+VehphSc7zjfgLLscWRlyiP8wRSrtsSwGgAAAA",
+      "caption": "Profile",
+      "kind": "render",
+      "qc": {
+        "automated": "pass",
+        "issues": [],
+        "contrast": 59,
+        "meanLuma": 150
+      }
+    },
+    {
+      "id": "front",
+      "folder": "exterior",
+      "src": "/assets/vehicles/rimac/nevera/exterior/front.webp",
+      "width": 1600,
+      "height": 1000,
+      "blur": "data:image/webp;base64,UklGRk4AAABXRUJQVlA4IEIAAAAQAgCdASoQAAoAA4BaJZwAAsSOTop9zBQAAP6u4eSlEiR4Yaz1Z08TVHrw3GOkQ7Yeld5XTSZt6utaUPdmRlqAAAA=",
+      "caption": "Front",
+      "kind": "render",
+      "qc": {
+        "automated": "pass",
+        "issues": [],
+        "contrast": 50,
+        "meanLuma": 161
+      }
+    },
+    {
+      "id": "rear",
+      "folder": "exterior",
+      "src": "/assets/vehicles/rimac/nevera/exterior/rear.webp",
+      "width": 1600,
+      "height": 1000,
+      "blur": "data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAACwAQCdASoQAAoAA4BaJZwAAqogv89gAP6vZNJWDO6teePcPVFpkDMWphPVsRjpOSTy410PTDmoKl2gBJp/JsAA",
+      "caption": "Rear",
+      "kind": "render",
+      "qc": {
+        "automated": "pass",
+        "issues": [],
+        "contrast": 57,
+        "meanLuma": 147
+      }
+    },
+    {
+      "id": "top",
+      "folder": "exterior",
+      "src": "/assets/vehicles/rimac/nevera/exterior/top.webp",
+      "width": 1600,
+      "height": 1600,
+      "blur": "data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAACwAQCdASoQABAAA4BaJaQAAp0/4R5AAP7v1oSQ1PH3rcxtb6BwprTsb7vTXQ25nhads1YpU7oMLd81IQST7CpE2H5E1bzQgAA=",
+      "caption": "Plan view",
+      "kind": "render",
+      "qc": {
+        "automated": "pass",
+        "issues": [],
+        "contrast": 53,
+        "meanLuma": 192
+      }
+    },
+    {
+      "id": "exploded",
+      "folder": "engineering",
+      "src": "/assets/vehicles/rimac/nevera/engineering/exploded.webp",
+      "width": 2000,
+      "height": 1125,
+      "blur": "data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAADwAQCdASoQAAkAA4BaJaQAD46sFPgvCyAA/tYoZytO5Tytgmo+MHNIOZfE8G0Y9MRRj4h61fRcJQme+2PswIgtMaMIAA==",
+      "caption": "Exploded vehicle: body, chassis, powertrain and running gear separated",
+      "kind": "render",
+      "qc": {
+        "automated": "pass",
+        "issues": [],
+        "contrast": 51,
+        "meanLuma": 176
+      }
+    },
+    {
+      "id": "engine",
+      "folder": "engineering",
+      "src": "/assets/vehicles/rimac/nevera/engineering/engine.webp",
+      "width": 2000,
+      "height": 1250,
+      "blur": "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAADwAQCdASoQAAoAA4BaJaQAD45QxThsGYAA/vI9qcSneu4Chzo14hhOeecnRacqQv9y2hn0v1R9tNWUFAywHkv2k7Iuq+3FndMOXCAA",
+      "caption": "Engine / powertrain",
+      "kind": "render",
+      "qc": {
+        "automated": "pass",
+        "issues": [],
+        "contrast": 54,
+        "meanLuma": 197
+      }
+    },
+    {
+      "id": "engine-exploded",
+      "folder": "engineering",
+      "src": "/assets/vehicles/rimac/nevera/engineering/engine-exploded.webp",
+      "width": 2000,
+      "height": 1250,
+      "blur": "data:image/webp;base64,UklGRj4AAABXRUJQVlA4IDIAAADQAQCdASoQAAoAA4BaJaQAAurW6Ro1QAD+8BQ4DUca7T/sNUh7cB15iWDu9UcKIAAAAA==",
+      "caption": "Engine / powertrain, exploded",
+      "kind": "render",
+      "qc": {
+        "automated": "pass",
+        "issues": [],
+        "contrast": 23,
+        "meanLuma": 215
+      }
+    }
+  ],
+  "missing": [
+    "exterior/front34-low",
+    "exterior/side-right",
+    "exterior/detail-wheel",
+    "exterior/detail-lamps",
+    "exterior/detail-aero",
+    "interior/dashboard",
+    "interior/steering-wheel",
+    "interior/seats",
+    "interior/centre-console",
+    "interior/door",
+    "interior/pedals",
+    "engineering/chassis",
+    "engineering/powertrain-bay",
+    "engineering/cutaway"
+  ],
+  "interior": "No interior imagery: the conceptual model has no modelled cabin, and no freely licensed interior photograph is filed for this exact car. Interior views are listed as missing rather than invented."
+}

@@ -23,8 +23,8 @@ export default async function StoryPage({ params }: PageProps<"/stories/[slug]">
   const p = heroCar ? leadPhoto(heroCar) : undefined;
   return (
     <article>
-      <header className="relative isolate bg-[#0b0b0c] text-white">
-        {p && <div className="absolute inset-0 -z-10"><Image src={p.src} alt={heroCar!.name} fill priority sizes="100vw" className="object-cover opacity-55" placeholder="blur" blurDataURL={p.blur} /><div className="absolute inset-0 bg-[linear-gradient(0deg,#0b0b0c_0%,rgba(11,11,12,0.2)_60%)]" /></div>}
+      <header className="relative isolate bg-[#1d1c1a] text-white">
+        {p && <div className="absolute inset-0 -z-10"><Image src={p.src} alt={heroCar!.name} fill priority sizes="100vw" className="object-cover opacity-55" placeholder="blur" blurDataURL={p.blur} /><div className="absolute inset-0 bg-[linear-gradient(0deg,#1d1c1a_0%,rgba(29,28,26,0.2)_60%)]" /></div>}
         <div className="mx-auto max-w-[920px] px-5 pb-14 pt-36 md:px-8">
           <p className="eyebrow !text-white/60"><Link href="/stories" className="hover:text-white">Stories</Link> · {s.kicker} · {s.minutes} min read</p>
           <h1 className="display mt-4 text-[clamp(2.6rem,6vw,5rem)] leading-[0.98]">{s.title}</h1>

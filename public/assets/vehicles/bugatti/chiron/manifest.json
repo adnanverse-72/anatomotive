@@ -1,0 +1,193 @@
+{
+  "vehicle": "Bugatti Chiron",
+  "slug": "bugatti-chiron",
+  "provenance": {
+    "type": "render",
+    "statement": "Rendered by Anatomotive in Blender (Cycles) from its own conceptual 3D model of this car. The model is built from published dimensions, specifications and reference photographs. It is not a photograph, not manufacturer imagery and not manufacturer CAD data.",
+    "model": "/lab/bugatti-chiron/vehicle.glb",
+    "engineModel": "/lab/bugatti-chiron/engine.glb",
+    "renderer": "Blender Cycles, AgX view transform, studio area lights",
+    "generated": "2026-12-04"
+  },
+  "planned": 24,
+  "present": 10,
+  "views": [
+    {
+      "id": "hero",
+      "folder": "hero",
+      "src": "/assets/vehicles/bugatti/chiron/hero/hero.webp",
+      "width": 2000,
+      "height": 1125,
+      "blur": "data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAADwAQCdASoQAAkAA4BaJZwAAvkTxzs5BAAA/mEVo2QUqHiFK2ZZGDvqvbYHY4qtdGTE/cmYdffmgcJGbpl2SA7YAWQAAA==",
+      "caption": "Studio three-quarter view",
+      "kind": "render",
+      "qc": {
+        "automated": "pass",
+        "issues": [],
+        "contrast": 55,
+        "meanLuma": 158
+      }
+    },
+    {
+      "id": "front34",
+      "folder": "exterior",
+      "src": "/assets/vehicles/bugatti/chiron/exterior/front34.webp",
+      "width": 2000,
+      "height": 1250,
+      "blur": "data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAADQAQCdASoQAAoAA4BaJZwAAtFXgNX44AD+j6yr7LTCD3u0MdovROVl7kjNU2vV4AwqMBvYtxg4Zm8+JPHP0U5SNwaAAA==",
+      "caption": "Front three-quarter",
+      "kind": "render",
+      "qc": {
+        "automated": "pass",
+        "issues": [],
+        "contrast": 51,
+        "meanLuma": 160
+      }
+    },
+    {
+      "id": "rear34",
+      "folder": "exterior",
+      "src": "/assets/vehicles/bugatti/chiron/exterior/rear34.webp",
+      "width": 2000,
+      "height": 1250,
+      "blur": "data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAADwAQCdASoQAAoAA4BaJZwAAtvDBvRLaAAA/o+fs1AWdddqNv5APlYYoII9ay0HoziXfvLek7slk/nL3JWOSMnlyHRCppwaAAA=",
+      "caption": "Rear three-quarter",
+      "kind": "render",
+      "qc": {
+        "automated": "pass",
+        "issues": [],
+        "contrast": 53,
+        "meanLuma": 159
+      }
+    },
+    {
+      "id": "side",
+      "folder": "exterior",
+      "src": "/assets/vehicles/bugatti/chiron/exterior/side.webp",
+      "width": 2000,
+      "height": 1000,
+      "blur": "data:image/webp;base64,UklGRk4AAABXRUJQVlA4IEIAAADwAQCdASoQAAgAA4BaJZwCw7EPdGdLegAA+GOIZsRYNleihivfzelygD4kRWGS6LPhXiwITcgBKiHBP/D/IpwAAAA=",
+      "caption": "Profile",
+      "kind": "render",
+      "qc": {
+        "automated": "pass",
+        "issues": [],
+        "contrast": 61,
+        "meanLuma": 149
+      }
+    },
+    {
+      "id": "front",
+      "folder": "exterior",
+      "src": "/assets/vehicles/bugatti/chiron/exterior/front.webp",
+      "width": 1600,
+      "height": 1000,
+      "blur": "data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAADQAQCdASoQAAoAA4BaJZwAAgc9L1rYAAD+ryRaRoAVy8PXJX04Wf68GGkwKh3egEVf7xgzPcWC40i693J7rl32mugAAA==",
+      "caption": "Front",
+      "kind": "render",
+      "qc": {
+        "automated": "pass",
+        "issues": [],
+        "contrast": 53,
+        "meanLuma": 157
+      }
+    },
+    {
+      "id": "rear",
+      "folder": "exterior",
+      "src": "/assets/vehicles/bugatti/chiron/exterior/rear.webp",
+      "width": 1600,
+      "height": 1000,
+      "blur": "data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAADwAQCdASoQAAoAA4BaJZQCdADwDiAvOAAA/q9k0lXmaLeEL5JX9Uy378uG9Q0JfC7HxHGSzhOEyYWdmiJnI/6vwh9wY1BLuMgAAA==",
+      "caption": "Rear",
+      "kind": "render",
+      "qc": {
+        "automated": "pass",
+        "issues": [],
+        "contrast": 63,
+        "meanLuma": 143
+      }
+    },
+    {
+      "id": "top",
+      "folder": "exterior",
+      "src": "/assets/vehicles/bugatti/chiron/exterior/top.webp",
+      "width": 1600,
+      "height": 1600,
+      "blur": "data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAACwAQCdASoQABAAA4BaJZwAAlwlMemAAP7v1oTA6zxluFfhzVCsRC34qQm3Uei9CRVZ7Nu2iHVtbxY4ttvIQLZAE1a44oAA",
+      "caption": "Plan view",
+      "kind": "render",
+      "qc": {
+        "automated": "pass",
+        "issues": [],
+        "contrast": 52,
+        "meanLuma": 193
+      }
+    },
+    {
+      "id": "exploded",
+      "folder": "engineering",
+      "src": "/assets/vehicles/bugatti/chiron/engineering/exploded.webp",
+      "width": 2000,
+      "height": 1125,
+      "blur": "data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAACwAQCdASoQAAkAA4BaJZwAAn3A6PQAAP7VE4i1apgprWwRkgFrZ4UKOd9nwm5yWZjXs6wmLZjk5JeHAcXBHjbGzYgAAA==",
+      "caption": "Exploded vehicle: body, chassis, powertrain and running gear separated",
+      "kind": "render",
+      "qc": {
+        "automated": "pass",
+        "issues": [],
+        "contrast": 51,
+        "meanLuma": 178
+      }
+    },
+    {
+      "id": "engine",
+      "folder": "engineering",
+      "src": "/assets/vehicles/bugatti/chiron/engineering/engine.webp",
+      "width": 2000,
+      "height": 1250,
+      "blur": "data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAADwAQCdASoQAAoAA4BaJaQAAvyNXPBlvCAA/vOqLDGnzerqlCjO7gONM4y8a8QoKVxjgaLyCbuq9gFTe9X29c9uJ+BPAAAA",
+      "caption": "Engine / powertrain",
+      "kind": "render",
+      "qc": {
+        "automated": "pass",
+        "issues": [],
+        "contrast": 64,
+        "meanLuma": 184
+      }
+    },
+    {
+      "id": "engine-exploded",
+      "folder": "engineering",
+      "src": "/assets/vehicles/bugatti/chiron/engineering/engine-exploded.webp",
+      "width": 2000,
+      "height": 1250,
+      "blur": "data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAADwAQCdASoQAAoAA4BaJaQAD4lvLdudgAAA/tgNrWDSkSPWAYhk+Lan3zBFo/6+S+3tWnAEdozsaX/9ClebQ0BHeIAAAA==",
+      "caption": "Engine / powertrain, exploded",
+      "kind": "render",
+      "qc": {
+        "automated": "pass",
+        "issues": [],
+        "contrast": 47,
+        "meanLuma": 193
+      }
+    }
+  ],
+  "missing": [
+    "exterior/front34-low",
+    "exterior/side-right",
+    "exterior/detail-wheel",
+    "exterior/detail-lamps",
+    "exterior/detail-aero",
+    "interior/dashboard",
+    "interior/steering-wheel",
+    "interior/seats",
+    "interior/centre-console",
+    "interior/door",
+    "interior/pedals",
+    "engineering/chassis",
+    "engineering/powertrain-bay",
+    "engineering/cutaway"
+  ],
+  "interior": "No interior imagery: the conceptual model has no modelled cabin, and no freely licensed interior photograph is filed for this exact car. Interior views are listed as missing rather than invented."
+}

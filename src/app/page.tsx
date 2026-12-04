@@ -8,6 +8,8 @@ import { Hero as EngineeringTeardown } from "@/components/home/hero";
 import { ShowroomHero, type Slide } from "@/components/home/showroom-hero";
 import { Reveal } from "@/components/reveal";
 import { CompareButton } from "@/components/cars/compare-tray";
+import { LABS } from "@/lib/lab";
+import { renderManifest } from "@/lib/lab/media";
 
 const MARQUES = ["Ferrari", "Lamborghini", "Bugatti", "McLaren", "Porsche", "Koenigsegg", "Pagani", "Aston Martin", "Mercedes-Benz", "BMW", "Audi", "Rolls-Royce", "Bentley", "Maserati", "Rimac", "Lotus", "Ford", "Chevrolet", "Nissan", "Toyota", "Lexus", "Dodge", "Cadillac"];
 // Original typographic wordmarks (not logos): each marque set in a voice of its own.
@@ -39,7 +41,7 @@ export default function Home() {
       {slides.length > 0 && <ShowroomHero slides={slides} stats={{ cars: cars.length, marques: new Set(cars.map((c) => c.marque)).size, records: vehicles.length }} />}
 
       {/* ── Featured ── */}
-      <section className="bg-[#0b0b0c] pb-20 pt-16 text-white">
+      <section className="bg-[#1d1c1a] pb-20 pt-16 text-white">
         <div className="mx-auto max-w-[1440px] px-5 md:px-8">
           <Reveal className="flex flex-wrap items-end justify-between gap-4">
             <div><p className="eyebrow !text-white/50">Featured</p><h2 className="display mt-2 text-[clamp(2.2rem,5vw,4.2rem)]">The headline acts.</h2></div>
@@ -69,6 +71,36 @@ export default function Home() {
         </ul>
       </section>
 
+      {/* ── Anatomy laboratory: vehicle-specific 3D models ── */}
+      <section className="border-b border-platinum bg-porcelain">
+        <div className="mx-auto max-w-[1440px] px-5 py-20 md:px-8">
+          <Reveal className="grid gap-6 lg:grid-cols-[1fr_1fr]">
+            <div><p className="eyebrow">Engineering laboratory</p><h2 className="display mt-2 text-[clamp(2.2rem,5vw,4.2rem)]">Six cars, taken apart.</h2></div>
+            <p className="self-end text-[15px] leading-relaxed text-steel">Each of these has its own 3D model, built from published specifications: a twin-turbo V8 hybrid, a V12 hybrid, a quad-turbo W16, a naturally aspirated flat-six, a flex-fuel V8 and a four-motor electric car. Explode them, run the engine, follow the energy. Every part says whether it is documented, approximate or conceptual.</p>
+          </Reveal>
+          <ul className="mt-12 grid gap-px overflow-hidden border border-platinum bg-platinum sm:grid-cols-2 lg:grid-cols-3">
+            {LABS.map((l) => {
+              const hero = renderManifest(l.slug)?.views.find((v) => v.id === "hero" || v.id === "front34");
+              return (
+                <li key={l.slug} className="bg-white">
+                  <Link href={`/cars/${l.slug}#anatomy`} className="group block">
+                    <div className="relative aspect-[16/9] overflow-hidden bg-[#e9e6e0]">
+                      {hero ? <Image src={hero.src} alt={`${l.name}: render of Anatomotive's conceptual 3D model`} fill sizes="(min-width:1024px) 33vw, (min-width:640px) 50vw, 100vw" placeholder="blur" blurDataURL={hero.blur} className="object-cover transition-transform duration-700 group-hover:scale-[1.03] motion-reduce:transition-none" /> : <span className="absolute inset-0 grid place-items-center text-[12px] text-steel">Render pending</span>}
+                      <span className="absolute bottom-2 left-2 rounded-sm bg-graphite/70 px-1.5 py-0.5 text-[10px] text-white">Render · conceptual model</span>
+                    </div>
+                    <div className="p-5">
+                      <p className="eyebrow">{l.marque}</p>
+                      <p className="mt-1 text-[19px] font-semibold tracking-tight group-hover:text-signal">{l.name.replace(l.marque + " ", "")}</p>
+                      <p className="mt-1 text-[13px] leading-snug text-steel">{l.architecture}</p>
+                    </div>
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      </section>
+
       {/* ── Manufacturers ── */}
       <section className="border-b border-platinum bg-white">
         <div className="mx-auto max-w-[1440px] px-5 py-20 md:px-8">
@@ -89,7 +121,7 @@ export default function Home() {
               );
             })}
             <li className="min-w-0 border-b border-r border-platinum">
-              <Link href="/manufacturers" className="flex h-32 flex-col justify-between bg-graphite p-5 text-white hover:bg-black">
+              <Link href="/manufacturers" className="flex h-32 flex-col justify-between bg-graphite p-5 text-white hover:bg-signal">
                 <span className="display text-[clamp(1.5rem,2.4vw,2.1rem)] leading-none">All marques</span>
                 <span className="num text-[11px] text-white/60">{manufacturers.length.toLocaleString()} in the encyclopedia →</span>
               </Link>
@@ -106,7 +138,7 @@ export default function Home() {
         <div className="mx-auto max-w-[1440px] px-5 py-20 md:px-8">
           <Reveal className="flex flex-wrap items-end justify-between gap-4">
             <div><p className="eyebrow">Performance comparison</p><h2 className="display mt-2 text-[clamp(2.2rem,5vw,4.2rem)]">Line them up.</h2></div>
-            <Link href="/compare" className="rounded-full bg-graphite px-5 py-2.5 text-[13px] text-white hover:bg-black">Build your own comparison →</Link>
+            <Link href="/compare" className="rounded-full bg-graphite px-5 py-2.5 text-[13px] text-white hover:bg-signal">Build your own comparison →</Link>
           </Reveal>
           <div className="mt-10 grid gap-5 lg:grid-cols-3">
             {matchups.map((m, i) => {
@@ -167,7 +199,7 @@ export default function Home() {
               return (
                 <Reveal as="li" key={c.slug} delay={(i % 3) * 100}>
                   <Link href={`/cars/${c.slug}`} className="group block">
-                    <div className="relative aspect-[16/10] overflow-hidden bg-[#111]">
+                    <div className="relative aspect-[16/10] overflow-hidden bg-[#2b2926]">
                       {p ? <Image src={p.src} alt={c.name} fill sizes="(min-width:1024px) 33vw, 50vw" placeholder="blur" blurDataURL={p.blur} className="object-cover transition-transform duration-700 group-hover:scale-[1.04]" /> : <span className="absolute inset-0 grid place-items-center text-[12px] text-white/40">No licensed photo yet</span>}
                     </div>
                     <p className="mt-3 text-[11px] uppercase tracking-[0.14em] text-steel">{c.startYear} · {c.marque}</p>

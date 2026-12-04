@@ -1,0 +1,193 @@
+{
+  "vehicle": "Ferrari SF90 Stradale",
+  "slug": "ferrari-sf90-stradale",
+  "provenance": {
+    "type": "render",
+    "statement": "Rendered by Anatomotive in Blender (Cycles) from its own conceptual 3D model of this car. The model is built from published dimensions, specifications and reference photographs. It is not a photograph, not manufacturer imagery and not manufacturer CAD data.",
+    "model": "/lab/ferrari-sf90-stradale/vehicle.glb",
+    "engineModel": "/lab/ferrari-sf90-stradale/engine.glb",
+    "renderer": "Blender Cycles, AgX view transform, studio area lights",
+    "generated": "2026-12-04"
+  },
+  "planned": 24,
+  "present": 10,
+  "views": [
+    {
+      "id": "hero",
+      "folder": "hero",
+      "src": "/assets/vehicles/ferrari/sf90-stradale/hero/hero.webp",
+      "width": 2000,
+      "height": 1125,
+      "blur": "data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAADwAQCdASoQAAkAA4BaJYgCdADM1PsVgEAA/mEQC9v8ax2VYu9Imcg0x0HLNpgv936Fr8feISP45gsWg5dmyl0dMLa5mdoK01MNtxc4AAAAAA==",
+      "caption": "Studio three-quarter view",
+      "kind": "render",
+      "qc": {
+        "automated": "pass",
+        "issues": [],
+        "contrast": 55,
+        "meanLuma": 162
+      }
+    },
+    {
+      "id": "front34",
+      "folder": "exterior",
+      "src": "/assets/vehicles/ferrari/sf90-stradale/exterior/front34.webp",
+      "width": 2000,
+      "height": 1250,
+      "blur": "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAADwAQCdASoQAAoAA4BaJZACdADwfDUwYAAA/o+dYvrMPPqU8XVcutSKdOx2qZqNVohOdpgryjWiX9nynDKS28oNnmXd0IeQrqTlE5nTJUGkAAAA",
+      "caption": "Front three-quarter",
+      "kind": "render",
+      "qc": {
+        "automated": "pass",
+        "issues": [],
+        "contrast": 52,
+        "meanLuma": 164
+      }
+    },
+    {
+      "id": "rear34",
+      "folder": "exterior",
+      "src": "/assets/vehicles/ferrari/sf90-stradale/exterior/rear34.webp",
+      "width": 2000,
+      "height": 1250,
+      "blur": "data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAAAQAgCdASoQAAoAA4BaJYgCdADxNKlkNWgAAP6O/HR8pNTEGb1YhoeUZBu030YvbbEdc8PG/SS5tW6JcoARumpC6WwdOPLYpr7csI9x/hSAAA==",
+      "caption": "Rear three-quarter",
+      "kind": "render",
+      "qc": {
+        "automated": "pass",
+        "issues": [],
+        "contrast": 53,
+        "meanLuma": 163
+      }
+    },
+    {
+      "id": "side",
+      "folder": "exterior",
+      "src": "/assets/vehicles/ferrari/sf90-stradale/exterior/side.webp",
+      "width": 2000,
+      "height": 1000,
+      "blur": "data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAADwAQCdASoQAAgAA4BaJZACdAEVTLSm6SAA999Xc/WGbRSSUC7HlW8z3ioVv5O4c493YmYwobDSNkQoq+/LkgGDlUmpzYAIAAA=",
+      "caption": "Profile",
+      "kind": "render",
+      "qc": {
+        "automated": "pass",
+        "issues": [],
+        "contrast": 63,
+        "meanLuma": 152
+      }
+    },
+    {
+      "id": "front",
+      "folder": "exterior",
+      "src": "/assets/vehicles/ferrari/sf90-stradale/exterior/front.webp",
+      "width": 1600,
+      "height": 1000,
+      "blur": "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAADwAQCdASoQAAoAA4BaJQBOgBozHHByUAAA/q7h6oWDoPM8S/v0JtqmzV/djdGnFBTyfSl2r8VmmWCpZGBs5AQNTvLpcw7J/ZLpoAAA",
+      "caption": "Front",
+      "kind": "render",
+      "qc": {
+        "automated": "pass",
+        "issues": [],
+        "contrast": 52,
+        "meanLuma": 165
+      }
+    },
+    {
+      "id": "rear",
+      "folder": "exterior",
+      "src": "/assets/vehicles/ferrari/sf90-stradale/exterior/rear.webp",
+      "width": 1600,
+      "height": 1000,
+      "blur": "data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAADwAQCdASoQAAoAA4BaJaACdACxssKWQAAA/q7h6nRz3IwRuCvNCrstmE/8NmxdVDG+suMrA/uHUXDdd6gODwlTSVHnniIK7dB3mF4lUL8z5wTAAAA=",
+      "caption": "Rear",
+      "kind": "render",
+      "qc": {
+        "automated": "pass",
+        "issues": [],
+        "contrast": 63,
+        "meanLuma": 150
+      }
+    },
+    {
+      "id": "top",
+      "folder": "exterior",
+      "src": "/assets/vehicles/ferrari/sf90-stradale/exterior/top.webp",
+      "width": 1600,
+      "height": 1600,
+      "blur": "data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAAAwAgCdASoQABAAA4BaJYgCdDiAASjdPp0HAAD+79dIJk80d6krXSrb1m8LAih1InEqeq2wUihd+n9aU6YhFaL1HmFAZPrtACIht40+yToiG/uLb1gaAAAA",
+      "caption": "Plan view",
+      "kind": "render",
+      "qc": {
+        "automated": "pass",
+        "issues": [],
+        "contrast": 49,
+        "meanLuma": 197
+      }
+    },
+    {
+      "id": "exploded",
+      "folder": "engineering",
+      "src": "/assets/vehicles/ferrari/sf90-stradale/engineering/exploded.webp",
+      "width": 2000,
+      "height": 1125,
+      "blur": "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAAAwAgCdASoQAAkAA4BaJYwC7AYuv25ngrkMAAD+1ROBFLAO4/o6ZhLpTZUMbpvvKqlDcc24f8KW9iqHTO4bIqkdfcjg+iqnyy8QJSkrjUCpyMAA",
+      "caption": "Exploded vehicle: body, chassis, powertrain and running gear separated",
+      "kind": "render",
+      "qc": {
+        "automated": "pass",
+        "issues": [],
+        "contrast": 50,
+        "meanLuma": 181
+      }
+    },
+    {
+      "id": "engine",
+      "folder": "engineering",
+      "src": "/assets/vehicles/ferrari/sf90-stradale/engineering/engine.webp",
+      "width": 2000,
+      "height": 1250,
+      "blur": "data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAADwAQCdASoQAAoAA4BaJaQAAurVA5LagAAA/vYS8tfr+/yHdL92jMRVq6iIlChsi0GOx2CMW99B+ImK8K4qBIzLWCjLhLvEAAA=",
+      "caption": "Engine / powertrain",
+      "kind": "render",
+      "qc": {
+        "automated": "pass",
+        "issues": [],
+        "contrast": 55,
+        "meanLuma": 196
+      }
+    },
+    {
+      "id": "engine-exploded",
+      "folder": "engineering",
+      "src": "/assets/vehicles/ferrari/sf90-stradale/engineering/engine-exploded.webp",
+      "width": 2000,
+      "height": 1250,
+      "blur": "data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAADwAQCdASoQAAoAA4BaJaQAD4uu4C9DcAAA/uHyLe51Y9vvNE3mauGokWAXmVZE4arlcGjKCaX4LE1NkmYc14a9wkfRIeZp9FAAAA==",
+      "caption": "Engine / powertrain, exploded",
+      "kind": "render",
+      "qc": {
+        "automated": "pass",
+        "issues": [],
+        "contrast": 43,
+        "meanLuma": 200
+      }
+    }
+  ],
+  "missing": [
+    "exterior/front34-low",
+    "exterior/side-right",
+    "exterior/detail-wheel",
+    "exterior/detail-lamps",
+    "exterior/detail-aero",
+    "interior/dashboard",
+    "interior/steering-wheel",
+    "interior/seats",
+    "interior/centre-console",
+    "interior/door",
+    "interior/pedals",
+    "engineering/chassis",
+    "engineering/powertrain-bay",
+    "engineering/cutaway"
+  ],
+  "interior": "No interior imagery: the conceptual model has no modelled cabin, and no freely licensed interior photograph is filed for this exact car. Interior views are listed as missing rather than invented."
+}

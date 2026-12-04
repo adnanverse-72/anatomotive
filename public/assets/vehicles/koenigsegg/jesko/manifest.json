@@ -1,0 +1,193 @@
+{
+  "vehicle": "Koenigsegg Jesko",
+  "slug": "koenigsegg-jesko",
+  "provenance": {
+    "type": "render",
+    "statement": "Rendered by Anatomotive in Blender (Cycles) from its own conceptual 3D model of this car. The model is built from published dimensions, specifications and reference photographs. It is not a photograph, not manufacturer imagery and not manufacturer CAD data.",
+    "model": "/lab/koenigsegg-jesko/vehicle.glb",
+    "engineModel": "/lab/koenigsegg-jesko/engine.glb",
+    "renderer": "Blender Cycles, AgX view transform, studio area lights",
+    "generated": "2026-12-04"
+  },
+  "planned": 24,
+  "present": 10,
+  "views": [
+    {
+      "id": "hero",
+      "folder": "hero",
+      "src": "/assets/vehicles/koenigsegg/jesko/hero/hero.webp",
+      "width": 2000,
+      "height": 1125,
+      "blur": "data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAADQAQCdASoQAAkAA4BaJaQAD4rvF0MFAAD+jfL+aj7mIU97/Yha8ETuA+ihqpFN7NU01Uwd14vFqnN+x8TRiHNI1kCAAA==",
+      "caption": "Studio three-quarter view",
+      "kind": "render",
+      "qc": {
+        "automated": "pass",
+        "issues": [],
+        "contrast": 49,
+        "meanLuma": 177
+      }
+    },
+    {
+      "id": "front34",
+      "folder": "exterior",
+      "src": "/assets/vehicles/koenigsegg/jesko/exterior/front34.webp",
+      "width": 2000,
+      "height": 1250,
+      "blur": "data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAABwAQCdASoQAAoAA4BaJaQAARXnAAD+jxmRTJQPi7biuNJGg+KUzzZGItq5p+DwND25uoGYMovQ4kkiVLReH0x8EFVT7YQA",
+      "caption": "Front three-quarter",
+      "kind": "render",
+      "qc": {
+        "automated": "pass",
+        "issues": [],
+        "contrast": 47,
+        "meanLuma": 177
+      }
+    },
+    {
+      "id": "rear34",
+      "folder": "exterior",
+      "src": "/assets/vehicles/koenigsegg/jesko/exterior/rear34.webp",
+      "width": 2000,
+      "height": 1250,
+      "blur": "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAACwAQCdASoQAAoAA4BaJaQAAkn8mVkAAP5Xxut+xH1sh3E+0j5JrQQKbgf6cjGww+1c4JZCa8Oi7LbFen6XF0uTsKhUV220KXnQIAAA",
+      "caption": "Rear three-quarter",
+      "kind": "render",
+      "qc": {
+        "automated": "pass",
+        "issues": [],
+        "contrast": 51,
+        "meanLuma": 176
+      }
+    },
+    {
+      "id": "side",
+      "folder": "exterior",
+      "src": "/assets/vehicles/koenigsegg/jesko/exterior/side.webp",
+      "width": 2000,
+      "height": 1000,
+      "blur": "data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAACwAQCdASoQAAgAA4BaJaQAAl1rwYAAAPx5CEJRAve6z/VkikwD9EFpfsx7Wd8wB8tnUd1/6v66fyW4n3amDsMrJMIAAA==",
+      "caption": "Profile",
+      "kind": "render",
+      "qc": {
+        "automated": "pass",
+        "issues": [],
+        "contrast": 55,
+        "meanLuma": 169
+      }
+    },
+    {
+      "id": "front",
+      "folder": "exterior",
+      "src": "/assets/vehicles/koenigsegg/jesko/exterior/front.webp",
+      "width": 1600,
+      "height": 1000,
+      "blur": "data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAADQAQCdASoQAAoAA4BaJZwAAizLgZMCAAD+r2S7Hbkqkb1vPv66OmUt8X+phHriOhFL1LpXlxZYN/Tu7cgfCAAA",
+      "caption": "Front",
+      "kind": "render",
+      "qc": {
+        "automated": "pass",
+        "issues": [],
+        "contrast": 49,
+        "meanLuma": 178
+      }
+    },
+    {
+      "id": "rear",
+      "folder": "exterior",
+      "src": "/assets/vehicles/koenigsegg/jesko/exterior/rear.webp",
+      "width": 1600,
+      "height": 1000,
+      "blur": "data:image/webp;base64,UklGRk4AAABXRUJQVlA4IEIAAADQAQCdASoQAAoAA4BaJaQAAtuXLqv4AAD+lKOLBY2Qupj41/NMV5vqOuL9+4zL2dvx+1RX4lWhfg2NPO0VvK29AAA=",
+      "caption": "Rear",
+      "kind": "render",
+      "qc": {
+        "automated": "pass",
+        "issues": [],
+        "contrast": 59,
+        "meanLuma": 170
+      }
+    },
+    {
+      "id": "top",
+      "folder": "exterior",
+      "src": "/assets/vehicles/koenigsegg/jesko/exterior/top.webp",
+      "width": 1600,
+      "height": 1600,
+      "blur": "data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAADQAQCdASoQABAAA4BaJaQAAqseUdIgGAD+79dHvxugsRrDpIIQuBgxzvuE5IkZ4ZIbN/DGPX0LJYUabobvo3mIZc0hBzgAAAA=",
+      "caption": "Plan view",
+      "kind": "render",
+      "qc": {
+        "automated": "pass",
+        "issues": [],
+        "contrast": 47,
+        "meanLuma": 203
+      }
+    },
+    {
+      "id": "exploded",
+      "folder": "engineering",
+      "src": "/assets/vehicles/koenigsegg/jesko/engineering/exploded.webp",
+      "width": 2000,
+      "height": 1125,
+      "blur": "data:image/webp;base64,UklGRkoAAABXRUJQVlA4ID4AAADQAQCdASoQAAkAA4BaJaQAAn/W2T8TAAD+1RNgCXkiYjgweonPcoUXKIp8D61Mo5hct3n25RTb1RMrSEAAAA==",
+      "caption": "Exploded vehicle: body, chassis, powertrain and running gear separated",
+      "kind": "render",
+      "qc": {
+        "automated": "pass",
+        "issues": [],
+        "contrast": 42,
+        "meanLuma": 188
+      }
+    },
+    {
+      "id": "engine",
+      "folder": "engineering",
+      "src": "/assets/vehicles/koenigsegg/jesko/engineering/engine.webp",
+      "width": 2000,
+      "height": 1250,
+      "blur": "data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAADQAQCdASoQAAoAA4BaJaQAAp0SZyWvAAD+9Od8kVfWORqLn/pzf/n7ltdipMZ+O/8PIAZ41TfRzT6MXlra0IkEHzM24Y4/EAA=",
+      "caption": "Engine / powertrain",
+      "kind": "render",
+      "qc": {
+        "automated": "pass",
+        "issues": [],
+        "contrast": 57,
+        "meanLuma": 194
+      }
+    },
+    {
+      "id": "engine-exploded",
+      "folder": "engineering",
+      "src": "/assets/vehicles/koenigsegg/jesko/engineering/engine-exploded.webp",
+      "width": 2000,
+      "height": 1250,
+      "blur": "data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAADwAQCdASoQAAoAA4BaJaQAD4/ReHSMsAAA/uHz5d9oNKEc2OQBlVMUfSHBngD7ayFmdpAhwJ4otfKZRPGe2t23eBMJVPUoAAA=",
+      "caption": "Engine / powertrain, exploded",
+      "kind": "render",
+      "qc": {
+        "automated": "pass",
+        "issues": [],
+        "contrast": 43,
+        "meanLuma": 200
+      }
+    }
+  ],
+  "missing": [
+    "exterior/front34-low",
+    "exterior/side-right",
+    "exterior/detail-wheel",
+    "exterior/detail-lamps",
+    "exterior/detail-aero",
+    "interior/dashboard",
+    "interior/steering-wheel",
+    "interior/seats",
+    "interior/centre-console",
+    "interior/door",
+    "interior/pedals",
+    "engineering/chassis",
+    "engineering/powertrain-bay",
+    "engineering/cutaway"
+  ],
+  "interior": "No interior imagery: the conceptual model has no modelled cabin, and no freely licensed interior photograph is filed for this exact car. Interior views are listed as missing rather than invented."
+}

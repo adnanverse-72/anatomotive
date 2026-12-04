@@ -88,7 +88,7 @@ export function CarBrowser({ cars }: { cars: CarLite[] }) {
             return (
               <li key={c.slug} className="group">
                 <Link href={`/cars/${c.slug}`} className="block">
-                  <div className="relative aspect-[16/10] overflow-hidden bg-[#111]">
+                  <div className="relative aspect-[16/10] overflow-hidden bg-[#2b2926]">
                     {c.photo ? <Image src={c.photo.src} alt={c.name} fill sizes="(min-width: 1280px) 30vw, (min-width: 640px) 45vw, 100vw" placeholder="blur" blurDataURL={c.photo.blur} className="object-cover transition-transform duration-700 ease-[var(--ease-precise)] group-hover:scale-[1.04] motion-reduce:transition-none" />
                       : <span className="absolute inset-0 grid place-items-center px-6 text-center text-[12px] text-white/45">No freely licensed photo of this exact model yet</span>}
                     <span className="absolute left-3 top-3 rounded-sm bg-black/55 px-2 py-0.5 text-[10px] uppercase tracking-[0.14em] text-white backdrop-blur-sm">{c.categoryLabel}</span>

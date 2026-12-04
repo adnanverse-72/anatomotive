@@ -16,14 +16,14 @@ export function ShowroomHero({ slides, stats }: { slides: Slide[]; stats: { cars
   }, [paused, slides.length]);
   const s = slides[i];
   return (
-    <section aria-label="Featured cars" className="relative isolate h-[100svh] min-h-[620px] overflow-hidden bg-[#0b0b0c] text-white">
+    <section aria-label="Featured cars" className="relative isolate h-[100svh] min-h-[620px] overflow-hidden bg-[#1d1c1a] text-white">
       {slides.map((x, n) => (
         <div key={x.slug} aria-hidden={n !== i} className={`absolute inset-0 -z-10 transition-opacity duration-[1600ms] ease-[var(--ease-precise)] ${n === i ? "opacity-100" : "opacity-0"}`}>
           <Image src={x.src} alt={n === i ? x.name : ""} fill priority={n === 0} sizes="100vw" placeholder="blur" blurDataURL={x.blur}
             className={`object-cover ${n === i ? "animate-[hero-zoom_9s_linear_both] motion-reduce:animate-none" : ""}`} />
         </div>
       ))}
-      <div className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(11,11,12,0.78)_0%,rgba(11,11,12,0.35)_45%,rgba(11,11,12,0)_70%),linear-gradient(0deg,rgba(11,11,12,0.85)_0%,rgba(11,11,12,0)_40%)]" />
+      <div className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(29,28,26,0.78)_0%,rgba(29,28,26,0.35)_45%,rgba(29,28,26,0)_70%),linear-gradient(0deg,rgba(29,28,26,0.85)_0%,rgba(29,28,26,0)_40%)]" />
       <div className="mx-auto flex h-full max-w-[1440px] flex-col justify-end px-5 pb-12 md:px-8 md:pb-16">
         <p className="eyebrow !text-white/60 animate-[rise_1s_var(--ease-precise)_both] motion-reduce:animate-none">Anatomotive · automobile encyclopedia &amp; engineering laboratory</p>
         <h1 className="display mt-5 max-w-4xl text-[clamp(3.2rem,8.5vw,8rem)] leading-[0.9] animate-[rise_1.2s_var(--ease-precise)_0.1s_both] motion-reduce:animate-none">The automobile,<br /><em>from bodywork to bearing.</em></h1>

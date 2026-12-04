@@ -1,4 +1,5 @@
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
+import { getLab } from "@/lib/lab";
 import Link from "next/link";
 import { collection } from "@/lib/collection";
 import { buildAnatomy, type AnatomyInput } from "@/lib/anatomy/build";
@@ -52,6 +53,8 @@ export default async function CarAnatomyPage({ params }: PageProps<"/cars/[slug]
   const { slug } = await params;
   const c = collection().bySlug.get(slug);
   if (!c) notFound();
+  // Cars with a vehicle-specific model use it instead of the generic representative laboratory.
+  if (getLab(slug)) redirect(`/cars/${slug}#anatomy`);
   const { input, documented } = inputOf(c);
   const model = buildAnatomy(input);
   const level = input.layout !== "unknown" && input.layout !== "electric" && input.cylinders ? "configuration" : input.kind !== "unknown" ? "class" : "architecture";
