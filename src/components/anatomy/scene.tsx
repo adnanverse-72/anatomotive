@@ -1,7 +1,7 @@
 "use client";
 /* eslint-disable react-hooks/immutability -- three.js buffers and objects are mutated per frame inside useFrame by design */
 import { Canvas, useFrame, useThree, type ThreeEvent } from "@react-three/fiber";
-import { ContactShadows, Environment, Html, Lightformer, OrbitControls, RoundedBox } from "@react-three/drei";
+import { ContactShadows, Environment, Lightformer, OrbitControls, RoundedBox } from "@react-three/drei";
 import { useMemo, useRef, useEffect } from "react";
 import * as THREE from "three";
 import type { AnatomyModel, Part, Mat } from "@/lib/anatomy/build";
@@ -22,7 +22,7 @@ export interface SceneState {
   focusKey: number; // bump to refocus on the selected part
   airflow: boolean;
   floor: boolean;
-  hero?: { progress: React.MutableRefObject<number>; labels: { id: string; text: string; at: [number, number, number]; from: number; to: number }[] };
+  hero?: { progress: React.MutableRefObject<number>; labels: { id: string; text: string; at: [number, number, number]; from: number; to: number }[]; labelEls?: React.MutableRefObject<(HTMLDivElement | null)[]> };
 }
 
 const MAT: Record<Mat, { color: string; metalness: number; roughness: number; opacity?: number; emissive?: string }> = {
@@ -333,8 +333,8 @@ export default function AnatomyScene({ model, s }: { model: AnatomyModel; s: Sce
 
 function HeroRig({ s, children }: { s: SceneState; children: React.ReactNode }) {
   const g = useRef<THREE.Group>(null!);
-  const { camera } = useThree();
-  const [, force] = useStateTick();
+  const { camera, size } = useThree();
+  const v = useMemo(() => new THREE.Vector3(), []);
   useFrame(() => {
     if (!s.hero) return;
     const p = s.hero.progress.current;
@@ -342,30 +342,17 @@ function HeroRig({ s, children }: { s: SceneState; children: React.ReactNode }) 
     const dist = 9.2 - Math.sin(Math.min(p, 0.9) * Math.PI) * 1.2;
     camera.position.set(dist * 0.8, 2.2 + Math.sin(p * Math.PI) * 2.2, dist * 0.6);
     camera.lookAt(0, 0.55 + Math.sin(p * Math.PI) * 0.5, 0);
-    force();
+    camera.updateMatrixWorld();
+    g.current.updateMatrixWorld();
+    // Labels are plain DOM elements owned by the page; project each anchor to screen space here.
+    s.hero.labels.forEach((l, i) => {
+      const el = s.hero!.labelEls?.current[i];
+      if (!el) return;
+      v.set(...l.at).applyMatrix4(g.current.matrixWorld).project(camera);
+      const x = (v.x * 0.5 + 0.5) * size.width, y = (-v.y * 0.5 + 0.5) * size.height;
+      el.style.transform = `translate(-50%, -50%) translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`;
+      el.style.opacity = p >= l.from && p <= l.to && v.z < 1 ? "1" : "0";
+    });
   });
-  return (
-    <group ref={g}>
-      {children}
-      {s.hero?.labels.map((l) => {
-        const p = s.hero!.progress.current;
-        const vis = p >= l.from && p <= l.to;
-        return (
-          <Html key={l.id} position={l.at} center zIndexRange={[10, 0]} style={{ pointerEvents: "none", opacity: vis ? 1 : 0, transition: "opacity 300ms" }}>
-            <div className="whitespace-nowrap rounded-full border border-platinum bg-white/90 px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.14em] text-graphite shadow-sm">
-              <span className="mr-1.5 inline-block h-1.5 w-1.5 rounded-full bg-signal align-middle" />{l.text}
-            </div>
-          </Html>
-        );
-      })}
-    </group>
-  );
+  return <group ref={g}>{children}</group>;
 }
-
-function useStateTick(): [number, () => void] {
-  // Re-render at most ~10×/s so Html labels can fade with scroll without per-frame React work.
-  const last = useRef(0);
-  const [n, setN] = useStateSafe(0);
-  return [n, () => { const now = performance.now(); if (now - last.current > 100) { last.current = now; setN((x) => x + 1); } }];
-}
-import { useState as useStateSafe } from "react";

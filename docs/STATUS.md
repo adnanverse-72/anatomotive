@@ -22,6 +22,27 @@ Legend: ✅ working and tested · 🟡 partial · ⬜ not started
 - ✅ Engine library, collections, timeline, comparison, virtual garage (browser storage)
 - ✅ Coverage dashboard computed from live records
 
+## Milestone 2: curated collection (premium publication layer)
+- ✅ Curated collection of 104 models from 24 marques (`scripts/curated/list.ts`), each from one pinned
+  Wikipedia revision (CC BY-SA 4.0), with its Wikidata QID linking it to the wider encyclopedia
+- ✅ Figures extracted with their exact source line and citations (`scripts/curated/build.ts`):
+  infobox, two-column spec tables and prose, each marked manufacturer-claimed / independently tested / reported
+- ✅ Accuracy guards: prose figures only from whole-car sections; sentences naming another curated car or a
+  derivative (Super Sport, Roadster, Black Badge, …) are rejected; tested figures kept apart from claims
+- ✅ Manual research overrides with their own source URL (`data/collection-overrides.json`): five derivatives
+  (750S, 812 Competizione, Aventador SVJ, 911 GT3 RS, Taycan Turbo GT) and headline figures for W1, AMG One,
+  Tourbillon, Jesko, Senna, 296 GTB, Nevera; plus removals of figures found to be wrong on review
+- ✅ Photographs: Wikimedia Commons only, CC BY / BY-SA / CC0 / public domain, filename or description must name
+  the model; credited on every image and on /credits (`scripts/curated/images.ts`)
+- ✅ Car profiles (overview, performance, independently measured, engineering, interior, gallery, specs, sources),
+  collection browser with URL filters, compare 2–4 cars with charts and measurement-standard notes, stories
+- ✅ Per-car anatomy lab (/cars/[slug]/anatomy) driven by documented engine position, induction, gearbox type,
+  driven wheels, carbon monocoque and front e-axle; undocumented parts drawn generically and labelled
+- 🟡 Coverage gaps are shown as "Not yet confirmed" rather than filled: many cars still lack a sourced 0–100 or top
+  speed because family-level articles mix variants
+- ⬜ No price filter: no reliable, licensable price source
+- ⬜ Original imagery: no image-generation tool is available in this environment
+
 ## Not done yet (next milestones)
 - ⬜ Model year / variant / technical configuration level (next source: EPA fueleconomy.gov, NHTSA vPIC)
 - ⬜ Cross-referencing a second source for each spec; manufacturer press-kit ingestion

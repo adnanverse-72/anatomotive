@@ -77,6 +77,15 @@ export interface AnatomyInput {
   lengthMm?: number; widthMm?: number; heightMm?: number; wheelbaseMm?: number;
   kind: PowertrainKind; layout: EngineLayout; cylinders?: number;
   boreMm?: number; strokeMm?: number;
+  // Optional documented architecture (curated collection). Each one, when given, replaces a generic
+  // assumption; when absent the generic layout is drawn and labelled as such.
+  position?: "front" | "mid" | "rear";
+  aspiration?: "na" | "turbo" | "twin-turbo" | "quad-turbo" | "supercharged";
+  drive?: "AWD" | "RWD" | "FWD";
+  gearbox?: "dct" | "manual" | "automatic" | "single-speed";
+  gearboxText?: string;
+  carbonTub?: boolean;
+  frontEAxle?: boolean; // hybrid/EV with documented front-axle motor(s)
 }
 
 const FIRING: Record<string, number[]> = {
@@ -179,6 +188,7 @@ export function buildAnatomy(input: AnatomyInput): AnatomyModel {
   add({ id: "chassis", name: "Chassis", def: "chassis", system: "chassis", parent: "vehicle", explode: [0, -0.5, 0] });
   add({ id: "floor", name: "Floor pan", def: "chassis", system: "chassis", parent: "chassis", geom: { kind: "box", size: [L * 0.85, 0.02, W * 0.9] }, pos: [0, floorY - 0.06, 0], mat: "steel" });
   for (const side of [1, -1]) add({ id: `rail-${side}`, name: `Longitudinal rail (${side === 1 ? "left" : "right"})`, def: "chassis", system: "chassis", parent: "chassis", geom: { kind: "box", size: [L * 0.9, 0.08, 0.07] }, pos: [0, floorY - 0.02, side * (W / 2 - 0.25)], mat: "steel" });
+  if (input.carbonTub) add({ id: "monocoque", name: "Carbon-fibre monocoque (tub)", def: "monocoque", system: "chassis", parent: "chassis", geom: { kind: "rbox", size: [WB * 0.62, (beltY - floorY) * 0.55, W * 0.84], radius: 0.06 }, pos: [cowlX - WB * 0.3, floorY + (beltY - floorY) * 0.25, 0], mat: "dark", explode: [0, -0.15, 0], note: "The source documents a carbon-fibre monocoque for this car. Its shape here is a simplified tub, not the real moulding." });
   add({ id: "firewall", name: "Bulkhead (firewall)", def: "firewall", system: "chassis", parent: "chassis", geom: { kind: "box", size: [0.02, beltY - floorY, W * 0.86] }, pos: [cowlX - 0.05, (beltY + floorY) / 2, 0], mat: "steel", explode: [0, 0.2, 0] });
 
   // ── Wheels, suspension, brakes, steering ──
@@ -231,7 +241,8 @@ export function buildAnatomy(input: AnatomyInput): AnatomyModel {
 
   // ── Powertrain ──
   let engine: EngineGeo | undefined;
-  const bayX = (cowlX + frontX) / 2 - 0.05;
+  const pos = input.position ?? "front";
+  const bayX = pos === "mid" ? rx + 0.72 : pos === "rear" ? rx - 0.2 : (cowlX + frontX) / 2 - 0.05;
   const kind = input.kind;
   const hasIce = kind === "ice" || kind === "hybrid" || kind === "plug-in-hybrid";
   const isElectric = kind === "bev" || kind === "hybrid" || kind === "plug-in-hybrid" || kind === "fuel-cell";
@@ -249,7 +260,8 @@ export function buildAnatomy(input: AnatomyInput): AnatomyModel {
       buildPistonEngine(add, engine);
       buildCommonIce(add, engine, bayX, floorY);
     }
-    assumptions.push("Engine position is not yet sourced: shown front-mounted, longitudinal.");
+    assumptions.push(input.position ? `Engine position follows the documented layout (${pos}-mounted); the engine is drawn longitudinal.` : "Engine position is not yet sourced: shown front-mounted, longitudinal.");
+    if (engine) buildInduction(add, engine, input.aspiration, bayX, floorY, frontX, W, pos);
   } else if (hasIce) {
     // Documented as a combustion engine, but no layout: show one principle cylinder, clearly labelled.
     engine = engineGeometry("single", 1, bayX, floorY + 0.25);
@@ -259,26 +271,62 @@ export function buildAnatomy(input: AnatomyInput): AnatomyModel {
   } else if (!isElectric) {
     add({ id: "engine", name: "Powertrain bay (undocumented)", def: "undocumented", system: "engine", parent: "powertrain", geom: { kind: "box", size: [hoodLenUsed * 0.7, 0.4, W * 0.6] }, pos: [bayX, floorY + 0.35, 0], mat: "ghost" });
   }
-  if (isElectric) buildElectric(add, { L, W, fx, rx, floorY, wheelR, hybrid: hasIce, cx: hasIce ? rx + 0.1 : rx + 0.05 });
+  if (isElectric) buildElectric(add, { L, W, fx, rx, floorY, wheelR, hybrid: hasIce, cx: hasIce ? (input.frontEAxle ? fx : pos === "front" ? rx + 0.1 : rx + 0.3) : rx + 0.05, front: !!input.frontEAxle && hasIce, documentedFront: !!input.frontEAxle });
 
-  // Transmission & drivetrain (combustion): generic rear-drive path, labelled.
+  // Transmission & drivetrain (combustion). Documented layout, gearbox type and driven wheels are
+  // used when known; anything else is drawn generically and labelled.
   if (hasIce) {
-    add({ id: "drivetrain", name: "Transmission & drivetrain", def: "transmission", system: "transmission", parent: "vehicle", explode: [0, 0.35, 0], note: "Transmission type and driven wheels are not yet sourced. A rear-drive path is drawn for illustration." });
-    const gx = bayX - 0.55;
-    add({ id: "clutch", name: "Clutch assembly", def: "clutch", system: "transmission", parent: "drivetrain", geom: { kind: "cyl", r: 0.13, h: 0.05, seg: 32 }, pos: [gx + 0.22, floorY + 0.22, 0], rot: [0, 0, Math.PI / 2], mat: "steel", anim: { type: "crank" }, explode: [0.15, 0, 0] });
-    add({ id: "gearbox", name: "Transmission case", def: "transmission", system: "transmission", parent: "drivetrain", geom: { kind: "rbox", size: [0.42, 0.24, 0.26], radius: 0.06 }, pos: [gx, floorY + 0.2, 0], mat: "ghost" });
-    add({ id: "gear-in", name: "Input shaft gear", def: "gears", system: "transmission", parent: "gearbox", geom: { kind: "cyl", r: 0.05, h: 0.03, seg: 18 }, pos: [gx, floorY + 0.24, 0], rot: [0, 0, Math.PI / 2], mat: "signal", anim: { type: "shaft", ratio: 1 }, explode: [0, 0.15, 0] });
-    add({ id: "gear-out", name: "Output shaft gear", def: "gears", system: "transmission", parent: "gearbox", geom: { kind: "cyl", r: 0.075, h: 0.03, seg: 26 }, pos: [gx, floorY + 0.115, 0], rot: [0, 0, Math.PI / 2], mat: "steel", anim: { type: "shaft", ratio: -0.66 }, explode: [0, -0.1, 0] });
-    add({ id: "propshaft", name: "Propeller shaft", def: "driveshaft", system: "drivetrain", parent: "drivetrain", geom: { kind: "cyl", r: 0.03, h: Math.abs(gx - 0.2 - (rx + 0.15)) }, pos: [(gx - 0.2 + rx + 0.15) / 2, floorY + 0.12, 0], rot: [0, 0, Math.PI / 2], mat: "steel", anim: { type: "shaft", ratio: 0.66 } });
-    add({ id: "diff", name: "Differential", def: "differential", system: "drivetrain", parent: "drivetrain", geom: { kind: "sphere", r: 0.12 }, pos: [rx, wheelR, 0], mat: "alu", explode: [0, 0.2, 0] });
-    for (const side of [1, -1]) {
-      add({ id: `axle-${side}`, name: `Drive axle (${side === 1 ? "left" : "right"})`, def: "axle", system: "drivetrain", parent: "drivetrain", geom: { kind: "cyl", r: 0.02, h: track / 2 - 0.25 }, pos: [rx, wheelR, side * (track / 4 + 0.02)], rot: [Math.PI / 2, 0, 0], mat: "steel", anim: { type: "wheel" }, explode: [0, 0, side * 0.25] });
-      add({ id: `cv-${side}`, name: `CV joint (${side === 1 ? "left, outer" : "right, outer"})`, def: "cvjoint", system: "drivetrain", parent: `axle-${side}`, geom: { kind: "sphere", r: 0.045 }, pos: [rx, wheelR, side * (track / 2 - 0.2)], mat: "dark" });
+    const drive = input.drive ?? "RWD";
+    const gbName = input.gearbox === "dct" ? "Dual-clutch transmission" : input.gearbox === "manual" ? "Manual gearbox" : input.gearbox === "automatic" ? "Automatic transmission" : "Transmission case";
+    add({ id: "drivetrain", name: "Transmission & drivetrain", def: "transmission", system: "transmission", parent: "vehicle", explode: [0, 0.35, 0],
+      note: [input.gearboxText ? `Documented transmission: ${input.gearboxText}.` : "Transmission type is not yet sourced.", input.drive ? `Documented driven wheels: ${input.drive}.` : "Driven wheels are not yet sourced; a rear-drive path is drawn.", "Gear and shaft geometry is representative."].join(" ") });
+    const transaxle = pos !== "front";
+    const gx = transaxle ? rx - 0.05 : bayX - 0.55;
+    const gy = transaxle ? wheelR + 0.02 : floorY + 0.2;
+    const clutches = input.gearbox === "dct" ? 2 : 1;
+    for (let i = 0; i < clutches; i++)
+      add({ id: i ? "clutch-2" : "clutch", name: clutches > 1 ? `Clutch ${i + 1} (${i ? "even" : "odd"} gears)` : "Clutch assembly", def: input.gearbox === "dct" ? "dct" : "clutch", system: "transmission", parent: "drivetrain", geom: { kind: "cyl", r: 0.13 - i * 0.025, h: 0.04, seg: 32 }, pos: [gx + 0.22 - i * 0.05, gy + 0.02, 0], rot: [0, 0, Math.PI / 2], mat: i ? "alu" : "steel", anim: { type: "crank" }, explode: [0.15 + i * 0.1, 0, 0] });
+    add({ id: "gearbox", name: transaxle ? `${gbName} (transaxle)` : gbName, def: transaxle ? "transaxle" : "transmission", system: "transmission", parent: "drivetrain", geom: { kind: "rbox", size: [0.42, 0.24, 0.26], radius: 0.06 }, pos: [gx, gy, 0], mat: "ghost" });
+    add({ id: "gear-in", name: "Input shaft gear", def: "gears", system: "transmission", parent: "gearbox", geom: { kind: "cyl", r: 0.05, h: 0.03, seg: 18 }, pos: [gx, gy + 0.04, 0], rot: [0, 0, Math.PI / 2], mat: "signal", anim: { type: "shaft", ratio: 1 }, explode: [0, 0.15, 0] });
+    add({ id: "gear-out", name: "Output shaft gear", def: "gears", system: "transmission", parent: "gearbox", geom: { kind: "cyl", r: 0.075, h: 0.03, seg: 26 }, pos: [gx, gy - 0.085, 0], rot: [0, 0, Math.PI / 2], mat: "steel", anim: { type: "shaft", ratio: -0.66 }, explode: [0, -0.1, 0] });
+    if (drive !== "FWD") {
+      if (!transaxle) add({ id: "propshaft", name: "Propeller shaft", def: "driveshaft", system: "drivetrain", parent: "drivetrain", geom: { kind: "cyl", r: 0.03, h: Math.abs(gx - 0.2 - (rx + 0.15)) }, pos: [(gx - 0.2 + rx + 0.15) / 2, floorY + 0.12, 0], rot: [0, 0, Math.PI / 2], mat: "steel", anim: { type: "shaft", ratio: 0.66 } });
+      add({ id: "diff", name: transaxle ? "Rear differential (in transaxle)" : "Rear differential", def: "differential", system: "drivetrain", parent: "drivetrain", geom: { kind: "sphere", r: 0.12 }, pos: [rx, wheelR, 0], mat: "alu", explode: [0, 0.2, 0] });
+      for (const side of [1, -1]) {
+        add({ id: `axle-${side}`, name: `Rear drive axle (${side === 1 ? "left" : "right"})`, def: "axle", system: "drivetrain", parent: "drivetrain", geom: { kind: "cyl", r: 0.02, h: track / 2 - 0.25 }, pos: [rx, wheelR, side * (track / 4 + 0.02)], rot: [Math.PI / 2, 0, 0], mat: "steel", anim: { type: "wheel" }, explode: [0, 0, side * 0.25] });
+        add({ id: `cv-${side}`, name: `CV joint (rear ${side === 1 ? "left" : "right"}, outer)`, def: "cvjoint", system: "drivetrain", parent: `axle-${side}`, geom: { kind: "sphere", r: 0.045 }, pos: [rx, wheelR, side * (track / 2 - 0.2)], mat: "dark" });
+      }
+    }
+    if ((drive === "AWD" && !input.frontEAxle) || drive === "FWD") {
+      if (drive === "AWD") add({ id: "transfer", name: "Front drive shaft (to front axle)", def: "driveshaft", system: "drivetrain", parent: "drivetrain", geom: { kind: "cyl", r: 0.025, h: Math.abs(fx - 0.15 - (gx + 0.25)) }, pos: [(fx - 0.15 + gx + 0.25) / 2, floorY + 0.1, 0.08], rot: [0, 0, Math.PI / 2], mat: "steel", anim: { type: "shaft", ratio: 0.66 }, note: "Documented all-wheel drive. How torque reaches the front axle (centre coupling, separate front gearbox) is not sourced; a shaft is drawn." });
+      add({ id: "diff-f", name: "Front differential", def: "differential", system: "drivetrain", parent: "drivetrain", geom: { kind: "sphere", r: 0.1 }, pos: [fx, wheelR, 0], mat: "alu", explode: [0, 0.2, 0] });
+      for (const side of [1, -1]) add({ id: `faxle-${side}`, name: `Front drive axle (${side === 1 ? "left" : "right"})`, def: "axle", system: "drivetrain", parent: "drivetrain", geom: { kind: "cyl", r: 0.02, h: track / 2 - 0.25 }, pos: [fx, wheelR, side * (track / 4 + 0.02)], rot: [Math.PI / 2, 0, 0], mat: "steel", anim: { type: "wheel" }, explode: [0, 0, side * 0.25] });
     }
     add({ id: "cooling", name: "Cooling system", def: "radiator", system: "cooling", parent: "vehicle", explode: [0.6, 0.3, 0] });
-    add({ id: "radiator", name: "Radiator", def: "radiator", system: "cooling", parent: "cooling", geom: { kind: "box", size: [0.05, 0.42, W * 0.6] }, pos: [frontX - 0.22, floorY + 0.25, 0], mat: "alu" });
-    add({ id: "fan", name: "Cooling fan", def: "fan", system: "cooling", parent: "radiator", geom: { kind: "cyl", r: 0.17, h: 0.04, seg: 7 }, pos: [frontX - 0.28, floorY + 0.25, 0], rot: [0, 0, Math.PI / 2], mat: "dark", anim: { type: "shaft", ratio: 0.5 } });
-    add({ id: "hoses", name: "Coolant hoses & reservoir", def: "hoses", system: "cooling", parent: "cooling", geom: { kind: "cyl", r: 0.02, h: 0.6 }, pos: [frontX - 0.5, floorY + 0.45, W * 0.15], rot: [0, 0, Math.PI / 2], mat: "dark" });
+    if (pos === "front") {
+      add({ id: "radiator", name: "Radiator", def: "radiator", system: "cooling", parent: "cooling", geom: { kind: "box", size: [0.05, 0.42, W * 0.6] }, pos: [frontX - 0.22, floorY + 0.25, 0], mat: "alu" });
+      add({ id: "fan", name: "Cooling fan", def: "fan", system: "cooling", parent: "radiator", geom: { kind: "cyl", r: 0.17, h: 0.04, seg: 7 }, pos: [frontX - 0.28, floorY + 0.25, 0], rot: [0, 0, Math.PI / 2], mat: "dark", anim: { type: "shaft", ratio: 0.5 } });
+    } else {
+      for (const side of [1, -1]) {
+        add({ id: `radiator-${side}`, name: `Side radiator (${side === 1 ? "left" : "right"})`, def: "radiator", system: "cooling", parent: "cooling", geom: { kind: "box", size: [0.38, 0.34, 0.05] }, pos: [bayX + 0.15, floorY + 0.3, side * (W / 2 - 0.2)], rot: [0, side * 0.35, 0], mat: "alu", explode: [0, 0, side * 0.5], note: "Mid- and rear-engined cars usually place radiators in the flanks or nose. Their real position on this car is not sourced." });
+        add({ id: `fan-${side}`, name: `Radiator fan (${side === 1 ? "left" : "right"})`, def: "fan", system: "cooling", parent: `radiator-${side}`, geom: { kind: "cyl", r: 0.13, h: 0.03, seg: 7 }, pos: [bayX + 0.15, floorY + 0.3, side * (W / 2 - 0.26)], rot: [Math.PI / 2, 0, 0], mat: "dark", anim: { type: "shaft", ratio: 0.5 } });
+      }
+    }
+    add({ id: "hoses", name: "Coolant hoses & reservoir", def: "hoses", system: "cooling", parent: "cooling", geom: { kind: "cyl", r: 0.02, h: 0.6 }, pos: [pos === "front" ? frontX - 0.5 : bayX + 0.2, floorY + 0.45, W * 0.15], rot: [0, 0, Math.PI / 2], mat: "dark" });
+
+    // Fuel system: tank, pump and feed line. Positions are representative.
+    add({ id: "fuel", name: "Fuel system", def: "fueltank", system: "engine", parent: "vehicle", explode: [0, -0.3, 0] });
+    const tankX = pos === "front" ? rx + 0.35 : cowlX - WB * 0.62;
+    add({ id: "fueltank", name: "Fuel tank", def: "fueltank", system: "engine", parent: "fuel", geom: { kind: "rbox", size: [0.32, 0.22, W * 0.55], radius: 0.05 }, pos: [tankX, floorY + 0.12, 0], mat: "ghost", explode: [0, -0.25, 0], note: "Tank capacity and position are not sourced; it is drawn in a typical place for this engine layout." });
+    add({ id: "fuelpump", name: "In-tank fuel pump", def: "fuelpump", system: "engine", parent: "fueltank", geom: { kind: "cyl", r: 0.035, h: 0.14 }, pos: [tankX, floorY + 0.14, W * 0.12], mat: "alu", explode: [0, 0.25, 0] });
+    add({ id: "fuelline", name: "Fuel feed line", def: "fuelline", system: "engine", parent: "fuel", geom: { kind: "cyl", r: 0.008, h: Math.abs(bayX - tankX) }, pos: [(bayX + tankX) / 2, floorY + 0.03, W * 0.3], rot: [0, 0, Math.PI / 2], mat: "copper" });
+
+    // Exhaust after-treatment and silencing (generic, labelled).
+    add({ id: "exhaust-sys", name: "Exhaust system", def: "muffler", system: "engine", parent: "vehicle", explode: [0, -0.45, 0] });
+    const exStart = pos === "front" ? bayX - 0.4 : bayX - 0.1;
+    add({ id: "catalyst", name: "Catalytic converter", def: "catalyst", system: "engine", parent: "exhaust-sys", geom: { kind: "rbox", size: [0.3, 0.12, 0.16], radius: 0.05 }, pos: [pos === "front" ? exStart - 0.2 : rx + 0.2, floorY + 0.02, -0.2], mat: "steel", explode: [0, -0.2, 0], note: "Number and position of catalysts are not sourced." });
+    add({ id: "muffler", name: "Silencer (muffler)", def: "muffler", system: "engine", parent: "exhaust-sys", geom: { kind: "rbox", size: [0.3, 0.16, W * 0.5], radius: 0.06 }, pos: [rearX + 0.32, floorY + 0.1, 0], mat: "steel", explode: [-0.3, -0.2, 0] });
+    for (const side of [1, -1]) add({ id: `tailpipe-${side}`, name: `Tailpipe (${side === 1 ? "left" : "right"})`, def: "muffler", system: "engine", parent: "muffler", geom: { kind: "cyl", r: 0.04, h: 0.16 }, pos: [rearX + 0.1, floorY + 0.1, side * W * 0.18], rot: [0, 0, Math.PI / 2], mat: "hot" });
   }
   return { parts: P, engine, dims: { L, W, H, WB, documented }, powertrainKind: kind, assumptions: [...assumptions, ...(engine?.representative.map((r) => `Engine: ${r}.`) ?? [])] };
 }
@@ -343,6 +391,36 @@ function buildCommonIce(add: Add, e: EngineGeo, bayX: number, floorY: number) {
   void e;
 }
 
+// Forced induction: turbochargers, wastegates, intercoolers and charge piping, or a supercharger.
+function buildInduction(add: Add, e: EngineGeo, asp: AnatomyInput["aspiration"], bayX: number, floorY: number, frontX: number, W: number, pos: string) {
+  if (!asp || asp === "na") return;
+  const banks = [...new Set(e.cylinders3d.map((c) => c.bank))];
+  const [, cy] = e.crankCenter;
+  const xs = e.cylinders3d.map((c) => c.x);
+  const len = Math.max(...xs) - Math.min(...xs) + 0.16;
+  add({ id: "induction", name: asp === "supercharged" ? "Supercharging system" : "Turbocharging system", def: asp === "supercharged" ? "supercharger" : "turbo", system: "engine", parent: "engine", explode: [0, 0.2, 0], note: `Documented induction: ${asp.replace("-", " ")}. Unit sizes and routing are representative.` });
+  if (asp === "supercharged") {
+    add({ id: "supercharger", name: "Supercharger", def: "supercharger", system: "engine", parent: "induction", geom: { kind: "rbox", size: [len * 0.7, 0.1, 0.16], radius: 0.04 }, pos: [bayX, cy + e.r + e.l + 0.3, 0], mat: "alu", explode: [0, 0.4, 0] });
+  } else {
+    const n = asp === "quad-turbo" ? 4 : asp === "twin-turbo" ? 2 : 1;
+    for (let i = 0; i < n; i++) {
+      const side = banks.length > 1 ? (i % 2 ? -1 : 1) : (i % 2 ? -1 : 1) * 0.6;
+      const tx = bayX + (n > 2 ? (i < 2 ? 0.12 : -0.12) : 0) - (pos === "front" ? 0 : 0.05);
+      const tz = n === 1 ? 0.28 : side * 0.3;
+      add({ id: `turbo-${i}`, name: `Turbocharger ${n > 1 ? i + 1 : ""}`.trim(), def: "turbo", system: "engine", parent: "induction", geom: { kind: "torus", r: 0.055, tube: 0.03 }, pos: [tx - len / 2 - 0.05, cy + 0.05, tz], rot: [0, Math.PI / 2, 0], mat: "hot", explode: [-0.15, 0.1, Math.sign(tz) * 0.35] });
+      add({ id: `turbo-${i}-wheel`, name: `Turbine & compressor wheels ${n > 1 ? i + 1 : ""}`.trim(), def: "turbo", system: "engine", parent: `turbo-${i}`, geom: { kind: "cyl", r: 0.04, h: 0.05, seg: 9 }, pos: [tx - len / 2 - 0.05, cy + 0.05, tz], rot: [Math.PI / 2, 0, 0], mat: "alu", anim: { type: "shaft", ratio: 6 }, explode: [0, 0.12, 0] });
+      add({ id: `wastegate-${i}`, name: `Wastegate ${n > 1 ? i + 1 : ""}`.trim(), def: "wastegate", system: "engine", parent: `turbo-${i}`, geom: { kind: "cyl", r: 0.02, h: 0.05 }, pos: [tx - len / 2 - 0.05, cy - 0.04, tz], mat: "steel", explode: [0, -0.12, 0] });
+    }
+    const icX = pos === "front" ? frontX - 0.12 : bayX;
+    const icY = pos === "front" ? floorY + 0.12 : cy + e.r + e.l + 0.3;
+    for (let i = 0; i < (banks.length > 1 || n > 1 ? 2 : 1); i++) {
+      const side = i ? -1 : 1;
+      add({ id: `intercooler-${i}`, name: `Intercooler${banks.length > 1 || n > 1 ? ` (${side === 1 ? "left" : "right"})` : ""}`, def: "intercooler", system: "cooling", parent: "induction", geom: { kind: "box", size: pos === "front" ? [0.05, 0.18, W * 0.3] : [0.3, 0.05, 0.22] }, pos: [icX, icY, pos === "front" ? side * W * 0.17 : side * 0.17], mat: "alu", explode: [pos === "front" ? 0.4 : 0, 0.35, side * 0.2], note: "Air-to-air or air-to-water, and its position, are not sourced for this car." });
+    }
+    add({ id: "chargepipe", name: "Charge-air piping", def: "intercooler", system: "engine", parent: "induction", geom: { kind: "cyl", r: 0.025, h: Math.max(0.3, Math.abs(icX - bayX) + 0.2) }, pos: [(icX + bayX) / 2, cy + e.r + e.l + 0.18, 0.12], rot: [0, 0, Math.PI / 2], mat: "trim", explode: [0, 0.3, 0] });
+  }
+}
+
 function buildRotary(add: Add, x: number, y: number) {
   add({ id: "engine", name: "Rotary (Wankel) engine", def: "engine", system: "engine", parent: "powertrain", explode: [0, 0.4, 0], note: "Two rotors drawn (most common arrangement). This engine's rotor count is not sourced." });
   add({ id: "eshaft", name: "Eccentric shaft", def: "crankshaft", system: "engine", parent: "engine", geom: { kind: "cyl", r: 0.02, h: 0.45 }, pos: [x, y, 0], rot: [0, 0, Math.PI / 2], mat: "steel", anim: { type: "crank" } });
@@ -353,18 +431,19 @@ function buildRotary(add: Add, x: number, y: number) {
   }
 }
 
-function buildElectric(add: Add, o: { L: number; W: number; fx: number; rx: number; floorY: number; wheelR: number; hybrid: boolean; cx: number }) {
+function buildElectric(add: Add, o: { L: number; W: number; fx: number; rx: number; floorY: number; wheelR: number; hybrid: boolean; cx: number; front: boolean; documentedFront: boolean }) {
   const { W, fx, rx, floorY, wheelR } = o;
-  add({ id: "edrive", name: o.hybrid ? "Hybrid electric drive" : "Electric drive unit", def: "motor", system: "ev", parent: "powertrain", explode: [0, 0.3, 0], note: "Motor count and position are not yet sourced. One rear drive unit is shown." });
+  const axX = o.front ? fx : rx;
+  add({ id: "edrive", name: o.front ? "Front electric axle (hybrid)" : o.hybrid ? "Hybrid electric drive" : "Electric drive unit", def: "motor", system: "ev", parent: "powertrain", explode: [0, 0.3, 0], note: o.documentedFront ? "The source documents electric drive at the front axle. One motor unit is drawn; the real motor count and packaging are simplified." : "Motor count and position are not yet sourced. One drive unit is shown." });
   add({ id: "motor", name: "Traction motor", def: "motor", system: "ev", parent: "edrive", explode: [0, 0.25, 0] });
   add({ id: "stator", name: "Stator & windings", def: "stator", system: "ev", parent: "motor", geom: { kind: "cyl", r: 0.13, h: 0.2, seg: 36 }, pos: [o.cx, wheelR, 0.22], rot: [Math.PI / 2, 0, 0], mat: "ghost" });
   add({ id: "windings", name: "Copper windings", def: "stator", system: "ev", parent: "stator", geom: { kind: "torus", r: 0.11, tube: 0.02 }, pos: [o.cx, wheelR, 0.13], mat: "copper", explode: [0, 0, 0.12] });
   add({ id: "rotor", name: "Rotor", def: "rotor", system: "ev", parent: "motor", geom: { kind: "cyl", r: 0.08, h: 0.19, seg: 8 }, pos: [o.cx, wheelR, 0.22], rot: [Math.PI / 2, 0, 0], mat: "steel", anim: { type: "rotor" }, explode: [0, 0, 0.35] });
   add({ id: "inverter", name: "Inverter", def: "inverter", system: "ev", parent: "edrive", geom: { kind: "box", size: [0.25, 0.08, 0.3] }, pos: [o.cx, wheelR + 0.2, 0.15], mat: "alu", explode: [0, 0.3, 0] });
   add({ id: "reduction", name: "Reduction gear & differential", def: "reduction", system: "ev", parent: "edrive", geom: { kind: "cyl", r: 0.1, h: 0.12, seg: 24 }, pos: [o.cx, wheelR, -0.08], rot: [Math.PI / 2, 0, 0], mat: "alu", anim: { type: "shaft", ratio: 0.11 }, explode: [0, 0, -0.25] });
-  for (const side of [1, -1]) add({ id: `eaxle-${side}`, name: `Drive axle (${side === 1 ? "left" : "right"})`, def: "axle", system: "drivetrain", parent: "edrive", geom: { kind: "cyl", r: 0.02, h: W / 2 - 0.4 }, pos: [rx, wheelR, side * (W / 4 + 0.02)], rot: [Math.PI / 2, 0, 0], mat: "steel", anim: { type: "wheel" } });
+  for (const side of [1, -1]) add({ id: `eaxle-${side}`, name: `${o.front ? "Front e-axle" : "Drive axle"} (${side === 1 ? "left" : "right"})`, def: "axle", system: "drivetrain", parent: "edrive", geom: { kind: "cyl", r: 0.02, h: W / 2 - 0.4 }, pos: [axX, wheelR, side * (W / 4 + 0.02)], rot: [Math.PI / 2, 0, 0], mat: "steel", anim: { type: "wheel" } });
   const packL = (fx - rx) * (o.hybrid ? 0.3 : 0.85), packW = W * 0.78;
-  const packX = o.hybrid ? rx + 0.5 : (fx + rx) / 2;
+  const packX = o.hybrid ? (o.front ? (fx + rx) / 2 - 0.1 : rx + 0.5) : (fx + rx) / 2;
   add({ id: "pack", name: o.hybrid ? "Hybrid battery" : "Traction battery pack", def: "pack", system: "ev", parent: "powertrain", geom: { kind: "box", size: [packL, 0.12, packW] }, pos: [packX, floorY - 0.0, 0], mat: "ghost", explode: [0, -0.6, 0], note: "Battery chemistry, capacity and module count are not yet sourced. The modules shown are representative." });
   const nx = o.hybrid ? 2 : 6, nz = 2;
   for (let i = 0; i < nx; i++)

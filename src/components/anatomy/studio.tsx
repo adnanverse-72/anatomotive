@@ -21,6 +21,7 @@ export interface VehicleNotes {
   powerKw?: number;
   massKg?: number;
   basisNote: string;
+  facts?: Record<string, string[]>; // documented, sourced statements keyed by ontology def
 }
 
 type Mode = "showroom" | "exterior" | "interior" | "underbody" | "engine" | "chassis" | "transparent" | "xray" | "exploded" | "electrical" | "aero" | "cooling" | "isolation" | "simulation";
@@ -392,6 +393,7 @@ function vehicleSpecific(part: Part, n: VehicleNotes, engineLabel?: string): str
   if (part.def === "engine" && n.displacementCc) out.push(`Sourced displacement: ${n.displacementCc.toLocaleString()} cc.`);
   if ((part.def === "engine" || part.def === "motor") && n.powerKw) out.push(`Sourced power: ${Math.round(n.powerKw)} kW (${Math.round(n.powerKw / 0.7457)} hp).`);
   if (part.def === "vehicle" && n.massKg) out.push(`Sourced mass: ${Math.round(n.massKg)} kg (basis not stated by source).`);
+  for (const f of n.facts?.[part.def] ?? []) out.push(f);
   if (part.def === "disc" && n.massKg) out.push(`Kinetic energy to dissipate from 100 km/h at the sourced mass: ${Math.round((0.5 * n.massKg * (100 / 3.6) ** 2) / 1000)} kJ (computed).`);
   return out;
 }

@@ -1,0 +1,648 @@
+{
+ "mclaren-750s": {
+  "production": "2023–present",
+  "status": "in production",
+  "layout": "Longitudinal mid-engine, rear-wheel drive",
+  "bodyStyle": "2-door coupé / Spider",
+  "engine": {
+   "config": "V8",
+   "aspiration": "Twin-turbocharged",
+   "cylinders": 8,
+   "text": "M840T 4.0-litre twin-turbo V8, 3,994 cc",
+   "refs": [
+    "https://www.zawya.com/en/press-release/companies-news/the-new-mclaren-750s-peak-supercar-performance-pure-exhilaration-fui1us3j"
+   ]
+  },
+  "transmission": "7-speed SSG (seamless-shift gearbox)",
+  "drivetrain": "RWD",
+  "figures": {
+   "powerKw": {
+    "value": 552,
+    "unit": "kW",
+    "origin": "research",
+    "quote": "Power PS (bhp/kW) @ rpm: 750 (740/552) @ 7,500rpm",
+    "refs": [],
+    "claim": "manufacturer-claimed",
+    "sourceUrl": "https://www.zawya.com/en/press-release/companies-news/the-new-mclaren-750s-peak-supercar-performance-pure-exhilaration-fui1us3j",
+    "sourceTitle": "McLaren 750S launch press release (via Zawya)"
+   },
+   "torqueNm": {
+    "value": 800,
+    "unit": "N·m",
+    "origin": "research",
+    "quote": "Torque Nm (lb ft) @ rpm: 800 (590) @ 5,500rpm",
+    "refs": [],
+    "claim": "manufacturer-claimed",
+    "sourceUrl": "https://www.zawya.com/en/press-release/companies-news/the-new-mclaren-750s-peak-supercar-performance-pure-exhilaration-fui1us3j",
+    "sourceTitle": "McLaren 750S launch press release (via Zawya)"
+   },
+   "zeroTo100s": {
+    "value": 2.8,
+    "unit": "s",
+    "origin": "research",
+    "quote": "0-100km/h (0-62mph) – coupe and Spider: 2.8 seconds",
+    "refs": [],
+    "claim": "manufacturer-claimed",
+    "sourceUrl": "https://www.zawya.com/en/press-release/companies-news/the-new-mclaren-750s-peak-supercar-performance-pure-exhilaration-fui1us3j",
+    "sourceTitle": "McLaren 750S launch press release (via Zawya)"
+   },
+   "zeroTo200s": {
+    "value": 7.2,
+    "unit": "s",
+    "origin": "research",
+    "quote": "0-200km/h: 7.2 seconds (coupe); 7.3 seconds (Spider)",
+    "refs": [],
+    "claim": "manufacturer-claimed",
+    "note": "Coupé",
+    "sourceUrl": "https://www.zawya.com/en/press-release/companies-news/the-new-mclaren-750s-peak-supercar-performance-pure-exhilaration-fui1us3j",
+    "sourceTitle": "McLaren 750S launch press release (via Zawya)"
+   },
+   "topSpeedKmh": {
+    "value": 332,
+    "unit": "km/h",
+    "origin": "research",
+    "quote": "332 km/h (206 mph) – coupe and Spider",
+    "refs": [],
+    "claim": "manufacturer-claimed",
+    "sourceUrl": "https://www.zawya.com/en/press-release/companies-news/the-new-mclaren-750s-peak-supercar-performance-pure-exhilaration-fui1us3j",
+    "sourceTitle": "McLaren 750S launch press release (via Zawya)"
+   },
+   "massKg": {
+    "value": 1389,
+    "unit": "kg",
+    "origin": "research",
+    "quote": "DIN weight [fluids + 90% fuel], kg (lbs) – coupe: 1,389 (3,062). Lightest dry weight – coupe: 1,277 (2,815)",
+    "refs": [],
+    "claim": "manufacturer-claimed",
+    "note": "Kerb weight (DIN, fluids and 90% fuel), coupé. Lightest dry weight is 1,277 kg",
+    "sourceUrl": "https://www.zawya.com/en/press-release/companies-news/the-new-mclaren-750s-peak-supercar-performance-pure-exhilaration-fui1us3j",
+    "sourceTitle": "McLaren 750S launch press release (via Zawya)"
+   },
+   "displacementCc": {
+    "value": 3994,
+    "unit": "cc",
+    "origin": "research",
+    "quote": "M840T engine, 4.0-litre twin-turbo V8, 3,994cc",
+    "refs": [],
+    "claim": "manufacturer-claimed",
+    "sourceUrl": "https://www.zawya.com/en/press-release/companies-news/the-new-mclaren-750s-peak-supercar-performance-pure-exhilaration-fui1us3j",
+    "sourceTitle": "McLaren 750S launch press release (via Zawya)"
+   }
+  }
+ },
+ "ferrari-812-competizione": {
+  "production": "2021–2022 (limited series)",
+  "status": "discontinued",
+  "bodyStyle": "2-door berlinetta (Competizione A: targa)",
+  "layout": "Front mid-engine, rear-wheel drive",
+  "engine": {
+   "config": "V12",
+   "cylinders": 12,
+   "text": "65° V12, 6,496 cc",
+   "refs": [
+    "https://autointernational.com.my/WebNews/Overseas/Year%202021/May%2021/Ferrari%20812%20Competizione%20and%20812%20Competizione%20A%20%20-%20%2019%20May%2021/812%20COMPETIZIONE%20AND%20812%20COMPETIZIONE%20A.%20specs.pdf"
+   ]
+  },
+  "transmission": "7-speed F1 dual-clutch (DCT)",
+  "drivetrain": "RWD",
+  "figures": {
+   "powerKw": {
+    "value": 610,
+    "unit": "kW",
+    "origin": "research",
+    "quote": "Max. power output: 610 kW (830 cv) at 9,250 rpm (includes 5 cv of dynamic ram effect)",
+    "refs": [],
+    "claim": "manufacturer-claimed",
+    "sourceUrl": "https://autointernational.com.my/WebNews/Overseas/Year%202021/May%2021/Ferrari%20812%20Competizione%20and%20812%20Competizione%20A%20%20-%20%2019%20May%2021/812%20COMPETIZIONE%20AND%20812%20COMPETIZIONE%20A.%20specs.pdf",
+    "sourceTitle": "Ferrari technical specification sheet (distributor copy)"
+   },
+   "torqueNm": {
+    "value": 692,
+    "unit": "N·m",
+    "origin": "research",
+    "quote": "Max. torque: 692 Nm at 7,000 rpm",
+    "refs": [],
+    "claim": "manufacturer-claimed",
+    "sourceUrl": "https://autointernational.com.my/WebNews/Overseas/Year%202021/May%2021/Ferrari%20812%20Competizione%20and%20812%20Competizione%20A%20%20-%20%2019%20May%2021/812%20COMPETIZIONE%20AND%20812%20COMPETIZIONE%20A.%20specs.pdf",
+    "sourceTitle": "Ferrari technical specification sheet (distributor copy)"
+   },
+   "zeroTo100s": {
+    "value": 2.85,
+    "unit": "s",
+    "origin": "research",
+    "quote": "0-100 km/h: 2.85 sec",
+    "refs": [],
+    "claim": "manufacturer-claimed",
+    "sourceUrl": "https://autointernational.com.my/WebNews/Overseas/Year%202021/May%2021/Ferrari%20812%20Competizione%20and%20812%20Competizione%20A%20%20-%20%2019%20May%2021/812%20COMPETIZIONE%20AND%20812%20COMPETIZIONE%20A.%20specs.pdf",
+    "sourceTitle": "Ferrari technical specification sheet (distributor copy)"
+   },
+   "zeroTo200s": {
+    "value": 7.5,
+    "unit": "s",
+    "origin": "research",
+    "quote": "0-200 km/h: 7.5 sec",
+    "refs": [],
+    "claim": "manufacturer-claimed",
+    "sourceUrl": "https://autointernational.com.my/WebNews/Overseas/Year%202021/May%2021/Ferrari%20812%20Competizione%20and%20812%20Competizione%20A%20%20-%20%2019%20May%2021/812%20COMPETIZIONE%20AND%20812%20COMPETIZIONE%20A.%20specs.pdf",
+    "sourceTitle": "Ferrari technical specification sheet (distributor copy)"
+   },
+   "topSpeedKmh": {
+    "value": 340,
+    "unit": "km/h",
+    "origin": "research",
+    "quote": "Max. speed: > 340 km/h",
+    "refs": [],
+    "claim": "manufacturer-claimed",
+    "note": "Published as “more than 340 km/h”",
+    "sourceUrl": "https://autointernational.com.my/WebNews/Overseas/Year%202021/May%2021/Ferrari%20812%20Competizione%20and%20812%20Competizione%20A%20%20-%20%2019%20May%2021/812%20COMPETIZIONE%20AND%20812%20COMPETIZIONE%20A.%20specs.pdf",
+    "sourceTitle": "Ferrari technical specification sheet (distributor copy)"
+   },
+   "massKg": {
+    "value": 1487,
+    "unit": "kg",
+    "origin": "research",
+    "quote": "Dry weight: 1,487 kg (with optional equipment)",
+    "refs": [],
+    "claim": "manufacturer-claimed",
+    "note": "Dry weight (no fluids), with optional equipment",
+    "sourceUrl": "https://autointernational.com.my/WebNews/Overseas/Year%202021/May%2021/Ferrari%20812%20Competizione%20and%20812%20Competizione%20A%20%20-%20%2019%20May%2021/812%20COMPETIZIONE%20AND%20812%20COMPETIZIONE%20A.%20specs.pdf",
+    "sourceTitle": "Ferrari technical specification sheet (distributor copy)"
+   },
+   "displacementCc": {
+    "value": 6496,
+    "unit": "cc",
+    "origin": "research",
+    "quote": "Type: V12 - 65°. Overall displacement: 6496 cc",
+    "refs": [],
+    "claim": "manufacturer-claimed",
+    "sourceUrl": "https://autointernational.com.my/WebNews/Overseas/Year%202021/May%2021/Ferrari%20812%20Competizione%20and%20812%20Competizione%20A%20%20-%20%2019%20May%2021/812%20COMPETIZIONE%20AND%20812%20COMPETIZIONE%20A.%20specs.pdf",
+    "sourceTitle": "Ferrari technical specification sheet (distributor copy)"
+   }
+  }
+ },
+ "lamborghini-aventador-svj": {
+  "status": "discontinued",
+  "bodyStyle": "2-door coupé / roadster",
+  "engine": {
+   "config": "V12",
+   "cylinders": 12,
+   "text": "V12, 6,498 cm³",
+   "refs": [
+    "https://www.lamborghini.com/en-en/history/aventador-svj"
+   ]
+  },
+  "transmission": "ISR (Independent Shifting Rods) automated manual",
+  "drivetrain": "AWD",
+  "figures": {
+   "powerKw": {
+    "value": 566,
+    "unit": "kW",
+    "origin": "research",
+    "quote": "566 kW (770 CV) at 8,500 rpm",
+    "refs": [],
+    "claim": "manufacturer-claimed",
+    "sourceUrl": "https://www.lamborghini.com/en-en/history/aventador-svj",
+    "sourceTitle": "Lamborghini, Aventador SVJ history page"
+   },
+   "zeroTo100s": {
+    "value": 2.8,
+    "unit": "s",
+    "origin": "research",
+    "quote": "0-100 km/h in 2.8 seconds",
+    "refs": [],
+    "claim": "manufacturer-claimed",
+    "sourceUrl": "https://www.lamborghini.com/en-en/history/aventador-svj",
+    "sourceTitle": "Lamborghini, Aventador SVJ history page"
+   },
+   "topSpeedKmh": {
+    "value": 350,
+    "unit": "km/h",
+    "origin": "research",
+    "quote": "Top speed: >350 km/h",
+    "refs": [],
+    "claim": "manufacturer-claimed",
+    "note": "Published as “more than 350 km/h”",
+    "sourceUrl": "https://www.lamborghini.com/en-en/history/aventador-svj",
+    "sourceTitle": "Lamborghini, Aventador SVJ history page"
+   },
+   "displacementCc": {
+    "value": 6498,
+    "unit": "cc",
+    "origin": "research",
+    "quote": "Displacement: 6,498 cm³",
+    "refs": [],
+    "claim": "manufacturer-claimed",
+    "sourceUrl": "https://www.lamborghini.com/en-en/history/aventador-svj",
+    "sourceTitle": "Lamborghini, Aventador SVJ history page"
+   }
+  }
+ },
+ "porsche-911-gt3-rs": {
+  "production": "2022–present",
+  "status": "in production",
+  "bodyStyle": "2-door coupé",
+  "layout": "Rear-engine, rear-wheel drive",
+  "engine": {
+   "config": "Flat-6",
+   "cylinders": 6,
+   "aspiration": "Naturally aspirated",
+   "text": "4.0-litre high-revving naturally aspirated six-cylinder boxer",
+   "refs": [
+    "https://newsroom.porsche.com/en/2022/products/porsche-911-gt3-rs-world-premiere-29177.html"
+   ]
+  },
+  "transmission": "7-speed Porsche Doppelkupplung (PDK)",
+  "figures": {
+   "powerKw": {
+    "value": 386,
+    "unit": "kW",
+    "origin": "research",
+    "quote": "The increase in power to 386 kW (525 PS)",
+    "refs": [],
+    "claim": "manufacturer-claimed",
+    "sourceUrl": "https://newsroom.porsche.com/en/2022/products/porsche-911-gt3-rs-world-premiere-29177.html",
+    "sourceTitle": "Porsche Newsroom, 911 GT3 RS world premiere (2022)"
+   },
+   "zeroTo100s": {
+    "value": 3.2,
+    "unit": "s",
+    "origin": "research",
+    "quote": "accelerates from zero to 100 km/h in 3.2 seconds",
+    "refs": [],
+    "claim": "manufacturer-claimed",
+    "sourceUrl": "https://newsroom.porsche.com/en/2022/products/porsche-911-gt3-rs-world-premiere-29177.html",
+    "sourceTitle": "Porsche Newsroom, 911 GT3 RS world premiere (2022)"
+   },
+   "topSpeedKmh": {
+    "value": 296,
+    "unit": "km/h",
+    "origin": "research",
+    "quote": "a top speed of 296 km/h in seventh gear",
+    "refs": [],
+    "claim": "manufacturer-claimed",
+    "sourceUrl": "https://newsroom.porsche.com/en/2022/products/porsche-911-gt3-rs-world-premiere-29177.html",
+    "sourceTitle": "Porsche Newsroom, 911 GT3 RS world premiere (2022)"
+   },
+   "massKg": {
+    "value": 1450,
+    "unit": "kg",
+    "origin": "research",
+    "quote": "weighs in at only 1,450 kg (kerb weight according to DIN)",
+    "refs": [],
+    "claim": "manufacturer-claimed",
+    "note": "Kerb weight (DIN)",
+    "sourceUrl": "https://newsroom.porsche.com/en/2022/products/porsche-911-gt3-rs-world-premiere-29177.html",
+    "sourceTitle": "Porsche Newsroom, 911 GT3 RS world premiere (2022)"
+   }
+  }
+ },
+ "porsche-taycan-turbo-gt": {
+  "production": "2024–present",
+  "status": "in production",
+  "bodyStyle": "4-door saloon",
+  "engine": {
+   "electric": true,
+   "hybrid": false,
+   "text": "",
+   "motorText": "Permanent-magnet synchronous motors; two-speed transmission at the rear axle",
+   "batteryText": "105 kWh high-voltage battery",
+   "refs": [
+    "https://newsroom.porsche.com/en_AU/2025/products/porsche-taycan-turbo-gt-most-powerful-poduction-porsche-38490.html"
+   ]
+  },
+  "transmission": "Two-speed transmission at the rear axle",
+  "figures": {
+   "powerKw": {
+    "value": 815,
+    "unit": "kW",
+    "origin": "research",
+    "quote": "815 kW (1,108 PS) with Launch Control and Overboost, for a maximum of two seconds. Sustained output: 580 kW (789 PS)",
+    "refs": [],
+    "claim": "manufacturer-claimed",
+    "note": "Peak with Overboost for up to two seconds. Without Overboost 760 kW at launch; continuous 580 kW",
+    "sourceUrl": "https://newsroom.porsche.com/en_AU/2025/products/porsche-taycan-turbo-gt-most-powerful-poduction-porsche-38490.html",
+    "sourceTitle": "Porsche Newsroom, Taycan Turbo GT (2025)"
+   },
+   "zeroTo100s": {
+    "value": 2.2,
+    "unit": "s",
+    "origin": "research",
+    "quote": "[Weissach package] reaches 100 kmh in 2.2 seconds",
+    "refs": [],
+    "claim": "manufacturer-claimed",
+    "note": "With Weissach package; the standard car is stated to be a tenth slower",
+    "sourceUrl": "https://newsroom.porsche.com/en_AU/2025/products/porsche-taycan-turbo-gt-most-powerful-poduction-porsche-38490.html",
+    "sourceTitle": "Porsche Newsroom, Taycan Turbo GT (2025)"
+   },
+   "zeroTo200s": {
+    "value": 6.4,
+    "unit": "s",
+    "origin": "research",
+    "quote": "6.4 seconds to reach a speed of 200 km/h (on a suitable closed track)",
+    "refs": [],
+    "claim": "manufacturer-claimed",
+    "note": "Weissach package context",
+    "sourceUrl": "https://newsroom.porsche.com/en_AU/2025/products/porsche-taycan-turbo-gt-most-powerful-poduction-porsche-38490.html",
+    "sourceTitle": "Porsche Newsroom, Taycan Turbo GT (2025)"
+   },
+   "topSpeedKmh": {
+    "value": 305,
+    "unit": "km/h",
+    "origin": "research",
+    "quote": "top speed of 305 km/h (on a suitable closed track)",
+    "refs": [],
+    "claim": "manufacturer-claimed",
+    "sourceUrl": "https://newsroom.porsche.com/en_AU/2025/products/porsche-taycan-turbo-gt-most-powerful-poduction-porsche-38490.html",
+    "sourceTitle": "Porsche Newsroom, Taycan Turbo GT (2025)"
+   }
+  }
+ },
+ "porsche-959": {
+  "removeTested": [
+   "topSpeedKmh"
+  ],
+  "reviewNote": "Article text gives 339 km/h only for 'some variants'."
+ },
+ "maserati-mc12": {
+  "removeTested": [
+   "zeroTo100s"
+  ],
+  "reviewNote": "3.8 s is Maserati's claim; the Motor Trend 3.7 s shares the sentence and is not kept as a separate value."
+ },
+ "mercedes-benz-300-sl": {
+  "removeFigures": [
+   "powerKw"
+  ],
+  "reviewNote": "Prose power figure was the pre-uprate SAE gross rating."
+ },
+ "lotus-esprit": {
+  "removeFigures": [
+   "powerKw",
+   "torqueNm"
+  ],
+  "reviewNote": "Prose figures describe an early 4-cylinder range, not one model."
+ },
+ "aston-martin-valkyrie": {
+  "removeFigures": [
+   "torqueNm"
+  ],
+  "reviewNote": "280 N·m is the hybrid system's contribution, not total torque."
+ },
+ "nissan-skyline-gt-r": {
+  "removeFigures": [
+   "zeroTo100s"
+  ],
+  "reviewNote": "4.4 s refers to the R34 only; the article spans R32–R34."
+ },
+ "ferrari-812-superfast": {
+  "removeFigures": [
+   "zeroTo60mphS"
+  ],
+  "reviewNote": "0–60 mph figure in the sentence is a Motor Trend test mixed with Ferrari's claim."
+ },
+ "lexus-lfa": {
+  "removeTested": [
+   "topSpeedKmh"
+  ]
+ },
+ "mercedes-amg-one": {
+  "figures": {
+   "zeroTo100s": {
+    "value": 2.9,
+    "unit": "s",
+    "origin": "research",
+    "quote": "near-three-second (2.9 seconds, to be exact) zero-to-100 km/h sprint time",
+    "refs": [
+     "https://paultan.org/2022/06/01/mercedes-amg-one-finally-revealed-1063-ps-f1-1-6l-turbo-hybrid-v6-0-100-km-h-in-2-9-secs-352-km-h-top"
+    ],
+    "claim": "manufacturer-claimed",
+    "sourceUrl": "https://paultan.org/2022/06/01/mercedes-amg-one-finally-revealed-1063-ps-f1-1-6l-turbo-hybrid-v6-0-100-km-h-in-2-9-secs-352-km-h-top",
+    "sourceTitle": "Paul Tan, reporting Mercedes-AMG's launch figures (2022)"
+   },
+   "zeroTo200s": {
+    "value": 7,
+    "unit": "s",
+    "origin": "research",
+    "quote": "It takes just seven seconds flat for it to hit 200 km/h",
+    "refs": [
+     "https://paultan.org/2022/06/01/mercedes-amg-one-finally-revealed-1063-ps-f1-1-6l-turbo-hybrid-v6-0-100-km-h-in-2-9-secs-352-km-h-top"
+    ],
+    "claim": "manufacturer-claimed",
+    "sourceUrl": "https://paultan.org/2022/06/01/mercedes-amg-one-finally-revealed-1063-ps-f1-1-6l-turbo-hybrid-v6-0-100-km-h-in-2-9-secs-352-km-h-top",
+    "sourceTitle": "Paul Tan, reporting Mercedes-AMG's launch figures (2022)"
+   },
+   "topSpeedKmh": {
+    "value": 352,
+    "unit": "km/h",
+    "origin": "research",
+    "quote": "its electronically-limited top speed of 352 km/h",
+    "refs": [
+     "https://paultan.org/2022/06/01/mercedes-amg-one-finally-revealed-1063-ps-f1-1-6l-turbo-hybrid-v6-0-100-km-h-in-2-9-secs-352-km-h-top"
+    ],
+    "claim": "manufacturer-claimed",
+    "sourceUrl": "https://paultan.org/2022/06/01/mercedes-amg-one-finally-revealed-1063-ps-f1-1-6l-turbo-hybrid-v6-0-100-km-h-in-2-9-secs-352-km-h-top",
+    "sourceTitle": "Paul Tan, reporting Mercedes-AMG's launch figures (2022)",
+    "note": "Electronically limited"
+   }
+  }
+ },
+ "mclaren-w1": {
+  "figures": {
+   "torqueNm": {
+    "value": 1340,
+    "unit": "N·m",
+    "origin": "research",
+    "quote": "The combined output of the HPH powertrain is 1275PS and 1340Nm",
+    "refs": [
+     "https://www.automotiveworld.com/news-releases/new-mclaren-w1-the-real-supercar/"
+    ],
+    "claim": "manufacturer-claimed",
+    "sourceUrl": "https://www.automotiveworld.com/news-releases/new-mclaren-w1-the-real-supercar/",
+    "sourceTitle": "McLaren press release, via Automotive World (2024)",
+    "note": "Combined system torque"
+   },
+   "zeroTo100s": {
+    "value": 2.7,
+    "unit": "s",
+    "origin": "research",
+    "quote": "0-100km/h takes 2.7 seconds",
+    "refs": [
+     "https://www.automotiveworld.com/news-releases/new-mclaren-w1-the-real-supercar/"
+    ],
+    "claim": "manufacturer-claimed",
+    "sourceUrl": "https://www.automotiveworld.com/news-releases/new-mclaren-w1-the-real-supercar/",
+    "sourceTitle": "McLaren press release, via Automotive World (2024)"
+   },
+   "zeroTo200s": {
+    "value": 5.8,
+    "unit": "s",
+    "origin": "research",
+    "quote": "0–200km/h (124mph) is possible in just 5.8 seconds",
+    "refs": [
+     "https://www.automotiveworld.com/news-releases/new-mclaren-w1-the-real-supercar/"
+    ],
+    "claim": "manufacturer-claimed",
+    "sourceUrl": "https://www.automotiveworld.com/news-releases/new-mclaren-w1-the-real-supercar/",
+    "sourceTitle": "McLaren press release, via Automotive World (2024)"
+   }
+  }
+ },
+ "bugatti-tourbillon": {
+  "figures": {
+   "powerKw": {
+    "value": 1324,
+    "unit": "kW",
+    "origin": "research",
+    "quote": "total system output of 1,800 PS",
+    "refs": [
+     "https://paultan.org/2024/06/21/bugatti-tourbillon-1800-ps-phev-chiron-successor-gets-8-3l-na-v16-0-100-km-h-2-0-secs-445-km-h-top"
+    ],
+    "claim": "manufacturer-claimed",
+    "sourceUrl": "https://paultan.org/2024/06/21/bugatti-tourbillon-1800-ps-phev-chiron-successor-gets-8-3l-na-v16-0-100-km-h-2-0-secs-445-km-h-top",
+    "sourceTitle": "Paul Tan, reporting Bugatti's launch figures (2024)",
+    "note": "Combined system output (1,800 PS)"
+   },
+   "zeroTo100s": {
+    "value": 2.0,
+    "unit": "s",
+    "origin": "research",
+    "quote": "zero to 100 km/h in just two seconds flat",
+    "refs": [
+     "https://paultan.org/2024/06/21/bugatti-tourbillon-1800-ps-phev-chiron-successor-gets-8-3l-na-v16-0-100-km-h-2-0-secs-445-km-h-top"
+    ],
+    "claim": "manufacturer-claimed",
+    "sourceUrl": "https://paultan.org/2024/06/21/bugatti-tourbillon-1800-ps-phev-chiron-successor-gets-8-3l-na-v16-0-100-km-h-2-0-secs-445-km-h-top",
+    "sourceTitle": "Paul Tan, reporting Bugatti's launch figures (2024)"
+   },
+   "topSpeedKmh": {
+    "value": 445,
+    "unit": "km/h",
+    "origin": "research",
+    "quote": "only capable of just 445 km/h",
+    "refs": [
+     "https://paultan.org/2024/06/21/bugatti-tourbillon-1800-ps-phev-chiron-successor-gets-8-3l-na-v16-0-100-km-h-2-0-secs-445-km-h-top"
+    ],
+    "claim": "manufacturer-claimed",
+    "sourceUrl": "https://paultan.org/2024/06/21/bugatti-tourbillon-1800-ps-phev-chiron-successor-gets-8-3l-na-v16-0-100-km-h-2-0-secs-445-km-h-top",
+    "sourceTitle": "Paul Tan, reporting Bugatti's launch figures (2024)",
+    "note": "With the Speed Key; limited to 380 km/h otherwise"
+   }
+  }
+ },
+ "koenigsegg-jesko": {
+  "figures": {
+   "torqueNm": {
+    "value": 1500,
+    "unit": "N·m",
+    "origin": "research",
+    "quote": "Max torque: 1500 Nm at 5100 rpm",
+    "refs": [
+     "https://www.koenigsegg.com/technical-specifications-jesko-attack"
+    ],
+    "claim": "manufacturer-claimed",
+    "sourceUrl": "https://www.koenigsegg.com/technical-specifications-jesko-attack",
+    "sourceTitle": "Koenigsegg, Jesko Attack technical specifications",
+    "note": "Jesko Attack"
+   }
+  }
+ },
+ "mclaren-senna": {
+  "figures": {
+   "zeroTo100s": {
+    "value": 2.8,
+    "unit": "s",
+    "origin": "research",
+    "quote": "from standstill to 62mph in 2.8sec",
+    "refs": [
+     "https://www.autocar.co.uk/car-news/new-cars/mclaren-senna-full-technical-breakdown-789bhp-track-hypercar"
+    ],
+    "claim": "manufacturer-claimed",
+    "sourceUrl": "https://www.autocar.co.uk/car-news/new-cars/mclaren-senna-full-technical-breakdown-789bhp-track-hypercar",
+    "sourceTitle": "Autocar, reporting McLaren's figures (2018)",
+    "note": "Published as 0–62 mph"
+   },
+   "topSpeedKmh": {
+    "value": 340,
+    "unit": "km/h",
+    "origin": "research",
+    "quote": "the car tops out at 211mph",
+    "refs": [
+     "https://www.autocar.co.uk/car-news/new-cars/mclaren-senna-full-technical-breakdown-789bhp-track-hypercar"
+    ],
+    "claim": "manufacturer-claimed",
+    "sourceUrl": "https://www.autocar.co.uk/car-news/new-cars/mclaren-senna-full-technical-breakdown-789bhp-track-hypercar",
+    "sourceTitle": "Autocar, reporting McLaren's figures (2018)",
+    "note": "Converted from 211 mph"
+   }
+  }
+ },
+ "ferrari-296-gtb": {
+  "figures": {
+   "zeroTo100s": {
+    "value": 2.9,
+    "unit": "s",
+    "origin": "research",
+    "quote": "0-100 km/h 2.9 s",
+    "refs": [
+     "https://corporate.ferrari.com/en/296-gtb-defining-fun-drive"
+    ],
+    "claim": "manufacturer-claimed",
+    "sourceUrl": "https://corporate.ferrari.com/en/296-gtb-defining-fun-drive",
+    "sourceTitle": "Ferrari press release (24 June 2021)"
+   },
+   "zeroTo200s": {
+    "value": 7.3,
+    "unit": "s",
+    "origin": "research",
+    "quote": "0-200 km/h 7.3 s",
+    "refs": [
+     "https://corporate.ferrari.com/en/296-gtb-defining-fun-drive"
+    ],
+    "claim": "manufacturer-claimed",
+    "sourceUrl": "https://corporate.ferrari.com/en/296-gtb-defining-fun-drive",
+    "sourceTitle": "Ferrari press release (24 June 2021)"
+   },
+   "topSpeedKmh": {
+    "value": 330,
+    "unit": "km/h",
+    "origin": "research",
+    "quote": "Max. speed > 330 km/h",
+    "refs": [
+     "https://corporate.ferrari.com/en/296-gtb-defining-fun-drive"
+    ],
+    "claim": "manufacturer-claimed",
+    "sourceUrl": "https://corporate.ferrari.com/en/296-gtb-defining-fun-drive",
+    "sourceTitle": "Ferrari press release (24 June 2021)",
+    "note": "Published as more than 330 km/h"
+   }
+  }
+ },
+ "rimac-nevera": {
+  "figures": {
+   "torqueNm": {
+    "value": 2360,
+    "unit": "N·m",
+    "origin": "research",
+    "quote": "2360Nm",
+    "refs": [
+     "https://carexpert.com.au/car-news/rimac-nevera-unveiled"
+    ],
+    "claim": "manufacturer-claimed",
+    "sourceUrl": "https://carexpert.com.au/car-news/rimac-nevera-unveiled",
+    "sourceTitle": "CarExpert, reporting Rimac's launch figures (2021)"
+   },
+   "topSpeedKmh": {
+    "value": 412,
+    "unit": "km/h",
+    "origin": "research",
+    "quote": "Top speed is said to be 412km/h",
+    "refs": [
+     "https://carexpert.com.au/car-news/rimac-nevera-unveiled"
+    ],
+    "claim": "manufacturer-claimed",
+    "sourceUrl": "https://carexpert.com.au/car-news/rimac-nevera-unveiled",
+    "sourceTitle": "CarExpert, reporting Rimac's launch figures (2021)"
+   }
+  }
+ }
+}

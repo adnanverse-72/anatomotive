@@ -6,14 +6,13 @@ import { UnitToggle } from "./units";
 
 // Only sections that exist and work are listed. Planned sections are tracked in docs/STATUS.md.
 const NAV = [
+  { href: "/cars", label: "Collection" },
   { href: "/manufacturers", label: "Manufacturers" },
-  { href: "/vehicles", label: "Vehicles" },
-  { href: "/collections", label: "Collections" },
-  { href: "/engines", label: "Engine Library" },
-  { href: "/timeline", label: "Timeline" },
   { href: "/compare", label: "Compare" },
+  { href: "/stories", label: "Stories" },
+  { href: "/vehicles", label: "Encyclopedia" },
+  { href: "/engines", label: "Engines" },
   { href: "/garage", label: "Garage" },
-  { href: "/coverage", label: "Coverage" },
 ];
 
 export function SiteHeader() {
@@ -53,8 +52,8 @@ export function SiteHeader() {
             id="global-search"
             value={q}
             onChange={(e) => setQ(e.target.value)}
-            placeholder="Search: “V12 Ferrari 1990–2010”, “over 1000 hp”…"
-            className="w-[300px] rounded-full border border-platinum bg-porcelain px-4 py-1.5 text-[13px] placeholder:text-titanium focus:border-signal focus:bg-white focus:outline-none"
+            placeholder="Search cars, marques, “V12 over 700 hp”…"
+            className="w-[260px] rounded-full border border-platinum bg-porcelain px-4 py-1.5 text-[13px] placeholder:text-titanium focus:border-signal focus:bg-white focus:outline-none"
           />
         </form>
         <div className="hidden md:block"><UnitToggle /></div>

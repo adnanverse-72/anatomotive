@@ -1,3 +1,4 @@
+import { collection } from "@/lib/collection";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { db, primary } from "@/lib/data";
@@ -35,6 +36,7 @@ export default async function VehiclePage({ params }: PageProps<"/vehicles/[slug
   const { vehicleBySlug, vehicleByQid, sources, engines, variantsBySlug } = db();
   const v = vehicleBySlug.get(slug);
   if (!v) notFound();
+  const curated = collection().cars.find((c) => c.article.wikidata === v.qid);
   const family = v.family ? vehicleByQid.get(v.family.id) : undefined;
   const siblings = family ? family.generations.filter((g) => g.id !== v.qid) : [];
   const engineObjs = v.engines.map((e) => engines.find((x) => x.id === e.id)).filter(Boolean);
@@ -60,11 +62,16 @@ export default async function VehiclePage({ params }: PageProps<"/vehicles/[slug
             {v.classes.map((c) => <Badge key={c.id}>{c.name}</Badge>)}
           </div>
           {v.description && <p className="mt-5 max-w-2xl text-[15px] text-steel first-letter:uppercase">{v.description}.</p>}
+          {curated && (
+            <Link href={`/cars/${curated.slug}`} className="mt-6 flex max-w-2xl items-center justify-between gap-4 border border-graphite bg-graphite px-5 py-3 text-[13px] text-white hover:bg-black">
+              <span>This car has a researched profile in the Collection, with photographs and cited figures.</span><span className="shrink-0">Open profile →</span>
+            </Link>
+          )}
           <div className="mt-8 flex flex-wrap gap-3">
             <Link href={`/vehicles/${v.slug}/anatomy`} className="inline-flex items-center gap-2 rounded-full bg-graphite px-5 py-2.5 text-[13px] text-white transition-colors hover:bg-signal">
               Enter the anatomy laboratory →
             </Link>
-            <Link href={`/compare?a=${v.slug}`} className="rounded-full border border-platinum bg-white px-4 py-2 text-[13px] hover:border-graphite">Compare</Link>
+            <Link href={`/compare/records?a=${v.slug}`} className="rounded-full border border-platinum bg-white px-4 py-2 text-[13px] hover:border-graphite">Compare</Link>
             <SaveButton item={{ slug: v.slug, name: v.name, brand: v.brand?.name }} />
           </div>
         </div>

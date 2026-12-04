@@ -15,6 +15,14 @@ const CHAPTERS = [
   { at: 0.8, title: "Then back together.", body: "Every indexed vehicle gets its own anatomy laboratory, built from its documented configuration." },
 ];
 
+const LABELS: { id: string; text: string; at: [number, number, number]; from: number; to: number }[] = [
+  { id: "e", text: "Engine · 8 cylinders, 90° V", at: [1.2, 1.9, 0], from: 0.42, to: 0.76 },
+  { id: "s", text: "Double-wishbone suspension", at: [1.35, 0.9, 1.4], from: 0.46, to: 0.76 },
+  { id: "b", text: "Brake disc & caliper", at: [-1.35, 0.6, 1.4], from: 0.5, to: 0.76 },
+  { id: "d", text: "Differential & drive axles", at: [-1.35, 0.1, 0], from: 0.54, to: 0.76 },
+  { id: "c", text: "Cooling: radiator & fan", at: [2.2, 0.8, 0], from: 0.58, to: 0.76 },
+];
+
 export function Hero({ stats }: { stats: { vehicles: number; manufacturers: number; specs: number } }) {
   const model = useMemo(() => buildAnatomy({ kind: "ice", layout: "v", cylinders: 8, lengthMm: 4600, widthMm: 1950, heightMm: 1250, wheelbaseMm: 2700 }), []);
   const progress = useRef(0);
@@ -22,6 +30,7 @@ export function Hero({ stats }: { stats: { vehicles: number; manufacturers: numb
   const [p, setP] = useState(0);
   const [reduced, setReduced] = useState(false);
   const thetaRef = useRef(0), wheelRef = useRef(0);
+  const labelEls = useRef<(HTMLDivElement | null)[]>([]);
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect -- one-time read of browser-only state after hydration
     setReduced(window.matchMedia("(prefers-reduced-motion: reduce)").matches);
@@ -42,23 +51,26 @@ export function Hero({ stats }: { stats: { vehicles: number; manufacturers: numb
     styleOf: (part) => ({ visible: true, opacity: part.system === "body" && p > 0.45 && p < 0.8 ? 0.35 : 1, highlight: false, xray: false }),
     explode: reduced ? 0 : explode, assemblyExplode: { body: 1.2 }, open: {}, onSelect: () => {}, thetaRef, wheelRef,
     camera: { pos: [6, 2, 4], target: [0, 0.6, 0], key: 0 }, focusKey: 0, airflow: false, floor: true,
-    hero: { progress, labels: [
-      { id: "e", text: "Engine · 8 cylinders, 90° V", at: [1.2, 1.9, 0], from: 0.42, to: 0.76 },
-      { id: "s", text: "Double-wishbone suspension", at: [1.35, 0.9, 1.4], from: 0.46, to: 0.76 },
-      { id: "b", text: "Brake disc & caliper", at: [-1.35, 0.6, 1.4], from: 0.5, to: 0.76 },
-      { id: "d", text: "Differential & drive axles", at: [-1.35, 0.1, 0], from: 0.54, to: 0.76 },
-      { id: "c", text: "Cooling: radiator & fan", at: [2.2, 0.8, 0], from: 0.58, to: 0.76 },
-    ] },
+    hero: { progress, labelEls, labels: LABELS },
   };
   const chapter = [...CHAPTERS].reverse().find((c) => p >= c.at) ?? CHAPTERS[0];
   return (
-    <section ref={box} className="relative h-[420vh] bg-porcelain" aria-label="Introduction">
+    <section ref={box} className="relative h-[420vh] bg-porcelain" aria-label="Explore engineering">
       <div className="sticky top-14 h-[calc(100dvh-56px)] overflow-hidden">
-        <div className="absolute inset-0 lg:left-[28%]"><Scene model={model} s={s} /></div>
+        <div className="absolute inset-0 lg:left-[28%]">
+          <Scene model={model} s={s} />
+          <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden>
+            {LABELS.map((l, i) => (
+              <div key={l.id} ref={(el) => { labelEls.current[i] = el; }} className="absolute left-0 top-0 whitespace-nowrap rounded-full border border-platinum bg-white/90 px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.14em] text-graphite opacity-0 shadow-sm transition-opacity duration-300">
+                <span className="mr-1.5 inline-block h-1.5 w-1.5 rounded-full bg-signal align-middle" />{l.text}
+              </div>
+            ))}
+          </div>
+        </div>
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_55%,rgba(248,249,251,0.9))]" />
         <div className="pointer-events-none absolute left-5 top-8 max-w-xl md:left-10 md:top-14">
-          <p className="eyebrow">Anatomotive · an automobile encyclopedia and anatomy laboratory</p>
-          <h1 key={chapter.title} className="display mt-4 text-[clamp(2.6rem,6.5vw,6.2rem)] transition-opacity duration-500">{chapter.title}</h1>
+          <p className="eyebrow">Explore engineering · interactive anatomy</p>
+          <h2 key={chapter.title} className="display mt-4 text-[clamp(2.6rem,6.5vw,6.2rem)] transition-opacity duration-500">{chapter.title}</h2>
           <p className="mt-4 max-w-md text-[15px] leading-relaxed text-steel">{chapter.body}</p>
         </div>
         <div className="absolute bottom-6 left-5 right-5 flex flex-wrap items-end justify-between gap-4 md:left-10 md:right-10">
